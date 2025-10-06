@@ -8,12 +8,16 @@ aboutButtons.forEach((b)=>{
         if(buttonsStates.get(b))
         {
             b.parentElement.classList.add("expanded");
-            b.parentElement.querySelector(".job-desc").innerHTML = "There should be displayed the "
+            // Change the inner html property to change the text
+            //b.parentElement.querySelector(".job-desc").innerHTML = "";
+            b.innerHTML = "Shrinken";
         }
         else
         {
-            b.parentElement.classList.remove("expanded")
-            b.parentElement.querySelector(".job-desc").innerHTML = "with database this should display clamped text"
+            b.parentElement.classList.remove("expanded");
+            // Change the inner html property to change the text
+            //b.parentElement.querySelector(".job-desc").innerHTML = "";
+            b.innerHTML = "LearnMore";
         }
     });
 });
