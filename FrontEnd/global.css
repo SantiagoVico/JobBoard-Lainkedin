@@ -16,6 +16,9 @@ body {
                 border-radius: 12px;
                 margin-bottom: 2.5vh;
             }
+            .expanded{
+                height: fit-content;
+            }
             .job-ad:last-child {
                 border-bottom: none;
             }
