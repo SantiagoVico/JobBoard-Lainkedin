@@ -1,7 +1,15 @@
 import os
 
 from flask import Flask
-from flask import Flask, render_template
+from flask import Flask, render_template, jsonify
+import mysql.connector
+
+con=mysql.connector.connect(
+    host='127.0.0.1',
+    user='frapps',
+    password='passwd123',
+    database='lainkedin'
+)
 
 def create_app(test_config=None):
     # create and configure the app
@@ -28,6 +36,16 @@ def create_app(test_config=None):
     @app.route('/')
     def home():
         return render_template('home.html')
+    
+    @app.route('/getTable',methods=['GET'])
+    def get_tables():
+        cursor=con.cursor()
+        cursor.execute("SHOW TABLES;")
+        tables=cursor.fetchall()
+        cursor.close()
+        table_names=[table[0] for table in tables]
+        return jsonify({"tables":table_names}),200
+    
     if __name__ == '__main__':
         app.run()
 
