@@ -86,7 +86,7 @@ def create_app(test_config=None):
     @app.route('/company', methods=['GET','POST'])
     def company() :
         if request.method=='POST':
-            title=request.form.get('firstNameInput')
+            firstname=request.form.get('firstNameInput')
             lastname=request.form.get('lastNameInput')
             password=request.form.get('passwordInput')
             email=request.form.get('mailInput')

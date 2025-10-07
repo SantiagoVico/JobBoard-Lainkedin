@@ -7,29 +7,27 @@ var b_Is_SignInMode;
 signUpButton.classList.add("selectedButton");
 
 //#region hide/display
-function selectedButton(b_isSignInMode){
-    if(b_isSignInMode)
-    {
+function selectedButton(b_isSignInMode) {
+    if (b_isSignInMode) {
         signInButton.classList.add("selectedButton");
         signUpButton.classList.remove("selectedButton");
 
         b_Is_SignInMode = true;
 
-        hideInSignInElements.forEach((e)=>{
-            e.style.display="none";
+        hideInSignInElements.forEach((e) => {
+            e.style.display = "none";
         });
-    }
-    else
-    {
+    } else {
 
         signUpButton.classList.add("selectedButton");
         signInButton.classList.remove("selectedButton");
 
-        hideInSignInElements.forEach((e)=>{
-            e.style.display="block";
+        hideInSignInElements.forEach((e) => {
+            e.style.display = "block";
         });
         b_Is_SignInMode = false;
     }
 }
 signInButton.addEventListener("click",()=>selectedButton(true))
 signUpButton.addEventListener("click",()=>selectedButton(false))
+
