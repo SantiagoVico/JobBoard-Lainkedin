@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Company Panel - Lainkedin</title>
+    <!-- Link to external CSS file for styling -->
+    <link rel="stylesheet" href="../static/global.css">
+</head>
+<body class="container">
+    <!-- Admin welcome message -->
+    <h2>Welcome to enterprise management page</h2>
+        <div class="job-ad twoBytwoCentered">
+        <!-- Admin action buttons -->
+        <div>
+            <button class="admin-button" id="applicationsBtn">Manage Applications</button><br>
+            <button class="admin-button" id="postsBtn">New Posts</button><br>
+            <button class="admin-button" id="reportsBtn">Manage Post</button>
+        </div>
+        <!-- New Job Post form, hidden/shown by button -->
+        <div class="admin-menu" id="newPostMenu">
+            <h3>Create New Job Post</h3>
+            <form id="newPostForm">
+                <!-- Job name input -->
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" maxlength="100" required>
+
+                <!-- Beginning date input -->
+                <label for="beginningDate">Beginning Date</label>
+                <input type="date" id="beginningDate" name="beginningDate" required>
+
+                <!-- Location input -->
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" maxlength="100" required>
+
+                
+                <!-- Salary input -->
+                <label for="salary">Salary</label>
+                <input type="text" id="salary" name="salary" required>
+
+                <!-- Skills input -->
+                <label for="skills">Skills (max 200 characters)</label>
+                <input type="text" id="skills" name="skills" maxlength="200" required>
+
+                <!-- Job type input -->
+                <label for="jobType">Job Type</label>
+                <input type="text" id="jobType" name="jobType" maxlength="50" required>
+
+                <!-- Contract type input -->
+                <label for="contractType">Contract Type</label>
+                <input type="text" id="contractType" name="contractType" maxlength="50" required>
+                
+                <!-- Description textarea -->
+                <label for="description">Description (max 500 characters)</label>
+                <textarea id="description" name="description" maxlength="500"></textarea>
+                <!-- Submit button -->
+                <button type="submit" class="learn-more-btn">Submit</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        // Get references to the "New Posts" button and the new post form menu
+        const postsBtn = document.getElementById('postsBtn');
+        const newPostMenu = document.getElementById('newPostMenu');
+        newPostMenu.classList.add("menu-visible");
+        // Toggle visibility of the new post form when "New Posts" button is clicked
+        postsBtn.addEventListener('click', () => {
+            newPostMenu.classList.toggle('menu-visible');
+        });
+
+        // Handle form submission for new job post
+        const newPostForm = document.getElementById('newPostForm');
+        newPostForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Prevent default form submission
+            alert("New Job Post Submitted !"); // Show confirmation alert
+            newPostForm.reset(); // Reset the form fields
+        });
+    </script>
+</body>
+</html>
