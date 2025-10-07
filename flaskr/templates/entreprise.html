@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Company Panel - Lainkedin</title>
+    <link rel="stylesheet" href="../static/entreprise.css">
+    <style>
+        /* Style du menu / formulaire */
+        
+        .admin-menu {
+            display: none;
+            /* caché par défaut */
+            margin-top: 10px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            background-color: #000000;
+            width: 400px;
+        }
+        
+        .menu-visible {
+            display: block;
+            /* visible quand activé */
+        }
+        
+        .admin-menu input,
+        .admin-menu textarea,
+        .admin-menu select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            box-sizing: border-box;
+        }
+        
+        .admin-menu label {
+            font-weight: bold;
+        }
+        
+        .admin-menu button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .admin-menu button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-info">
+        <h2>Welcome, Admin!</h2>
+    </div>
+    <div class="admin-container">
+        <div class="admin-actions">
+            <button class="admin-btn" id="applicationsBtn">Manage Applications</button>
+            <button class="admin-btn" id="postsBtn">New Posts</button>
+            <button class="admin-btn" id="reportsBtn">Manage Post</button>
+        </div>
+
+        <!-- Formulaire pour les nouveaux posts -->
+        <div class="admin-menu" id="newPostMenu">
+            <h3>Create New Job Post</h3>
+            <form id="newPostForm">
+                <label for="name">Name (max 100 characters)</label>
+                <input type="text" id="name" name="name" maxlength="100" required>
+
+                <label for="beginningDate">Beginning Date</label>
+                <input type="date" id="beginningDate" name="beginningDate" required>
+
+                <label for="location">Location (max 100 characters)</label>
+                <input type="text" id="location" name="location" maxlength="100" required>
+
+                <label for="description">Description (max 500 characters)</label>
+                <textarea id="description" name="description" maxlength="500"></textarea>
+
+                <label for="salary">Salary</label>
+                <input type="text" id="salary" name="salary" required>
+
+                <label for="skills">Skills (max 200 characters)</label>
+                <input type="text" id="skills" name="skills" maxlength="200" required>
+
+                <label for="jobType">Job Type (max 50 characters)</label>
+                <input type="text" id="jobType" name="jobType" maxlength="50" required>
+
+                <label for="contractType">Contract Type (max 50 characters)</label>
+                <input type="text" id="contractType" name="contractType" maxlength="50" required>
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const postsBtn = document.getElementById('postsBtn');
+        const newPostMenu = document.getElementById('newPostMenu');
+
+        // Afficher / cacher le formulaire New Post
+        postsBtn.addEventListener('click', () => {
+            newPostMenu.classList.toggle('menu-visible');
+        });
+
+        // Exemple de gestion du formulaire
+        const newPostForm = document.getElementById('newPostForm');
+        newPostForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Empêche le rechargement de la page
+            alert("New Job Post Submitted !");
+            newPostForm.reset(); // Réinitialise le formulaire
+        });
+    </script>
+</body>
+
+</html>
