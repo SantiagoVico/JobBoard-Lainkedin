@@ -78,6 +78,7 @@ body {
     justify-content: center;
     grid-auto-flow: row;
     row-gap: 1vh;
+    column-gap: 1vw;
 }
 .signButton{
      background-color:transparent;
@@ -93,6 +94,7 @@ body {
     text-align:center;
 }
 .dividerLeft{
+    margin-left: -.4vh;
     border-left: .4vw solid #B9936C;
 }
 label{
@@ -103,12 +105,16 @@ input{
     border-color: #B9936C;
     border-style: solid;
 
-    height: 2.5vh;
+    height: 2.8vh;
     border-radius: 4px;
 
     transition: all 0.2s ease-in-out;
 }
 input:focus{
     height: 3vh;
+}
+input:not(.hideInSignIn)
+{
+    min-width: 50vw;
 }
 /*#endregion Login*/
