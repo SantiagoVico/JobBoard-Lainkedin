@@ -11,8 +11,11 @@
                 <div class="textAlignCenter">
                     <h1>Welcome!</h1>
                 </div>
+                {% for message in get_flashed_messages()%}
+                    {{message}}
+                {% endfor %}
                 <div class="twoBytwoCentered">
-                    <button class="signButton" id="signIn" type="button">Sign in</button>
+                    <button class="signButton" id="signIn" id="signIn"type="button">Sign in</button>
                     <button class="signButton dividerLeft" id="signUp" type="button">Sign up</button>
                 </div>
                     <br>

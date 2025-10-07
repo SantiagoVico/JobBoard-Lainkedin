@@ -33,17 +33,3 @@ function selectedButton(b_isSignInMode){
 }
 signInButton.addEventListener("click",()=>selectedButton(true))
 signUpButton.addEventListener("click",()=>selectedButton(false))
-//#endregion hide/display
-//#region passwords
-document.getElementById("SignUpInButton").addEventListener("click",()=>passwordsMatch());
-function passwordsMatch(){
-    if(passwordsInputs[0].value==passwordsInputs[1].value && passwordsInputs[1].value!=""){
-        window.alert("Passwords match");
-        return true;
-    }
-    else{ 
-        window.alert("Passwords dont match or empty");
-        return false;
-    }
-}
-//#endregion passwords
