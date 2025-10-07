@@ -56,5 +56,16 @@ body {
 
 /*#endregion RegionName*/
 /*#region Login*/
+.centered{
+    align-items: center;
+    justify-content: center;
+}
+.twoBytwoCentered{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-auto-rows: minmax(100px,auto);
 
+    justify-content: center;
+    align-content: center;
+}
 /*#endregion Login*/
