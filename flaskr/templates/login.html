@@ -5,27 +5,35 @@
         <link rel="stylesheet" href="../static/global.css">     
     </head>
     <body>
-        <div class="container">
+        <div class="welcomeBox">
         <div class="job-ad">
-            <h1>Welcome!</h1>
-            <form>
-                <div class="twoBytwoCentered">
-                    <button>Sign in</button><button>Sign up</button>
+            <form class="formGrid">
+                <div class="textAlignCenter">
+                    <h1>Welcome!</h1>
                 </div>
                 <div class="twoBytwoCentered">
-                    <label for="firstNameInput">FirstName</label>
-                    <label for="lastNameInput">LastName</label>
-                    <input type="text" id="firstNameInput">
-                    <input type="text" id="lastNameInput">
+                    <button class="signButton" id="signIn" type="button">Sign in</button>
+                    <button class="signButton dividerLeft" id="signUp" type="button">Sign up</button>
+                </div>
+                    <br>
+                <div class="twoBytwoCentered">
+                    <label for="firstNameInput" class="hideInSignIn">First Name</label>
+                    <label for="lastNameInput" class="hideInSignIn">Last Name</label>
+                    
+                    <input type="text" id="firstNameInput" class="hideInSignIn">
+                    <input type="text" id="lastNameInput" class="hideInSignIn">
                 </div>
                 <label for="mailInput">Email</label>
                 <input type="email" id="mailInput">
                 <label for="passwordInput">Password</label>
-                <input type="text" id="passwordInput">
-                <button class="learn-more-btn" id="SignUpInButton">Sign up</button>
+                <input type="password" id="passwordInput" class="passwordInput">
+                <label for="confirmPasswordInput" class="hideInSignIn">Confirm password</label>
+                <input type="password" id="confirmPasswordInput" class="hideInSignIn passwordInput">
+                <button class="learn-more-btn" id="SignUpInButton" type="button">Sign up</button>
             </form>
         </div>
         </div>
         <script src="../static/register.js"></script>
+        <script src="../static/registerForm.js"></script>
     </body>
 </html>

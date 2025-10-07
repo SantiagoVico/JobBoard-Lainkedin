@@ -56,6 +56,11 @@ body {
 /*#endregion RegionName*/
 
 /*#region Login*/
+.welcomeBox{
+    max-width: 85vw;
+    margin: 2vh auto;
+    padding: 10vh 2vw;
+}
 .centered{
     align-items: center;
     justify-content: center;
@@ -63,9 +68,47 @@ body {
 .twoBytwoCentered{
     display: grid;
     grid-template-columns: repeat(2,1fr);
-    grid-auto-rows: minmax(100px,auto);
+    gap: 1vh 1vw;
 
     justify-content: center;
     align-content: center;
+}
+.formGrid{
+    display: grid;
+    justify-content: center;
+    grid-auto-flow: row;
+    row-gap: 1vh;
+}
+.signButton{
+     background-color:transparent;
+     border:none;
+     font-size: 2vh;
+}
+.selectedButton{
+    text-decoration: underline;
+    text-decoration-color: #B9936C;
+    text-decoration-thickness: 2.5px;
+}
+.textAlignCenter{
+    text-align:center;
+}
+.dividerLeft{
+    border-left: .4vw solid #B9936C;
+}
+label{
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+input{
+    background-color: transparent;
+    border-color: #B9936C;
+    border-style: solid;
+
+    height: 2.5vh;
+    border-radius: 4px;
+
+    transition: all 0.2s ease-in-out;
+}
+input:focus{
+    height: 3vh;
 }
 /*#endregion Login*/
