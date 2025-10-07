@@ -7,41 +7,38 @@ var b_Is_SignInMode;
 signUpButton.classList.add("selectedButton");
 
 //#region hide/display
-function selectedButton(b_isSignInMode){
-    if(b_isSignInMode)
-    {
+function selectedButton(b_isSignInMode) {
+    if (b_isSignInMode) {
         signInButton.classList.add("selectedButton");
         signUpButton.classList.remove("selectedButton");
 
         b_Is_SignInMode = true;
 
-        hideInSignInElements.forEach((e)=>{
-            e.style.display="none";
+        hideInSignInElements.forEach((e) => {
+            e.style.display = "none";
         });
-    }
-    else
-    {
+    } else {
 
         signUpButton.classList.add("selectedButton");
         signInButton.classList.remove("selectedButton");
 
-        hideInSignInElements.forEach((e)=>{
-            e.style.display="block";
+        hideInSignInElements.forEach((e) => {
+            e.style.display = "block";
         });
         b_Is_SignInMode = false;
     }
 }
-signInButton.addEventListener("click",()=>selectedButton(true))
-signUpButton.addEventListener("click",()=>selectedButton(false))
-//#endregion hide/display
-//#region passwords
-document.getElementById("SignUpInButton").addEventListener("click",()=>passwordsMatch());
-function passwordsMatch(){
-    if(passwordsInputs[0].value==passwordsInputs[1].value && passwordsInputs[1].value!=""){
+signInButton.addEventListener("click", () => selectedButton(true))
+signUpButton.addEventListener("click", () => selectedButton(false))
+    //#endregion hide/display
+    //#region passwords
+document.getElementById("SignUpInButton").addEventListener("click", () => passwordsMatch());
+
+function passwordsMatch() {
+    if (passwordsInputs[0].value == passwordsInputs[1].value && passwordsInputs[1].value != "") {
         window.alert("Passwords match");
         return true;
-    }
-    else{ 
+    } else {
         window.alert("Passwords dont match or empty");
         return false;
     }

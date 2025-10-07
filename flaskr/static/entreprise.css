@@ -42,7 +42,7 @@ html {
     padding: 20px;
     border: 1px solid #ccc;
     background-color: #ffcf68;
-    color: #ffcf68;
+    color: #ffffff;
     width: 400px;
 }
 
@@ -60,8 +60,7 @@ html {
 }
 
 .admin-menu label {
-    font-weight: bold;
-    color: #ffcf68;
+    color: #000000;
 }
 
 .admin-menu button {
