@@ -9,13 +9,15 @@ import uuid
 from datetime import datetime,timezone,timedelta
 from functools import wraps
 from datetime import datetime
+from dotenv import load_dotenv
 
 bcrypt = Bcrypt()
+load_dotenv()
 con=mysql.connector.connect(
-    host='127.0.0.1',
-    user='frapps',
-    password='passwd123',
-    database='lainkedin'
+    host=os.getenv('MYSQL_HOST'),
+    user=os.getenv('MYSQL_USER'),
+    password=os.getenv('MYSQL_PASSWORD'),
+    database=os.getenv('MYSQL_DB'),
 )
 cursor=con.cursor()
 
@@ -82,7 +84,7 @@ def create_app(test_config=None):
             signinbutton = request.form.get('SignUpInButton')
 
             if password != "" :
-                hashed_password = bcrypt.generate_password_hash(password).decode()
+                hashed_password = bcrypt.generate_password_hash(password)
                 id.append(hashed_password)
 
             if con :
@@ -156,7 +158,8 @@ def create_app(test_config=None):
             return redirect("http://127.0.0.1:5000/")
     
     @app.route('/company', methods=['GET','POST'])
-    def company() :
+    @token_required
+    def company(current_user) :
         if request.method=='POST':
             title=request.form.get('name')
             beginingDate=request.form.get('beginningDate')
@@ -171,8 +174,9 @@ def create_app(test_config=None):
                 if con:
                     cursor=con.cursor()
                     date_post = datetime.now()
-                    id = [title,beginingDate,location,description,salary,skills,jobType,contracttype,date_post]
-                    insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE,post_date) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
+                    owner_id = current_user[0][0]
+                    id = [title,beginingDate,location,description,salary,skills,jobType,contracttype,date_post,owner_id]
+                    insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE,post_date,id_owner) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
                     cursor.execute(insert_query, id)
                     con.commit()
                     cursor.close()
