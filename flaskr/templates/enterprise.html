@@ -5,11 +5,13 @@
     <title>Company Panel - Lainkedin</title>
     <!-- Link to external CSS file for styling -->
     <link rel="stylesheet" href="../static/global.css">
+
 </head>
+
 <body class="welcomeBox">
     <!-- Admin welcome message -->
     <h2>Welcome to enterprise management page</h2>
-        <div class="job-ad twoBytwoCentered">
+    <div class="job-ad twoBytwoCentered">
         <!-- Admin action buttons -->
         <div>
             <button class="admin-button" id="applicationsBtn">Manage Applications</button><br>
@@ -32,14 +34,33 @@
                 <label for="location">Location</label>
                 <input type="text" id="location" name="location" maxlength="100" required>
 
-                
                 <!-- Salary input -->
                 <label for="salary">Salary</label>
                 <input type="number" id="salary" name="salary" required>
 
-                <!-- Skills input -->
+                <!-- Skills dropdown -->
                 <label for="skills">Skills (max 200 characters)</label>
-                <input type="text" id="skills" name="skills" maxlength="200" required>
+                <div class="dropdown-container">
+                    <input type="text" class="skills-search" id="skillsSearch" placeholder="Search or select skills...">
+                    <input type="hidden" id="skills" name="skills" maxlength="200" required>
+                    <div class="dropdown-menu" id="skillsMenu">
+                        <div class="dropdown-item" data-value="JavaScript">JavaScript</div>
+                        <div class="dropdown-item" data-value="Python">Python</div>
+                        <div class="dropdown-item" data-value="Java">Java</div>
+                        <div class="dropdown-item" data-value="SQL">SQL</div>
+                        <div class="dropdown-item" data-value="HTML">HTML</div>
+                        <div class="dropdown-item" data-value="CSS">CSS</div>
+                        <div class="dropdown-item" data-value="React">React</div>
+                        <div class="dropdown-item" data-value="Node.js">Node.js</div>
+                        <div class="dropdown-item" data-value="Git">Git</div>
+                        <div class="dropdown-item" data-value="AWS">AWS</div>
+                        <div class="dropdown-item" data-value="Other">Other</div>
+                    </div>
+                    <div class="add-skill-container" id="addSkillContainer">
+                        <input type="text" class="add-skill-input" id="addSkillInput" placeholder="Enter custom skill...">
+                    </div>
+                    <div class="selected-skills" id="selectedSkillsDisplay"></div>
+                </div>
 
                 <!-- Job type input -->
                 <label for="jobType">Job Type</label>
@@ -48,7 +69,7 @@
                 <!-- Contract type input -->
                 <label for="contractType">Contract Type</label>
                 <input type="text" id="contractType" name="contractType" maxlength="50" required>
-                
+
                 <!-- Description textarea -->
                 <label for="description">Description (max 500 characters)</label>
                 <textarea id="description" name="description" maxlength="500"></textarea>
@@ -57,15 +78,7 @@
             </form>
         </div>
     </div>
-    <script>
-        // Get references to the "New Posts" button and the new post form menu
-        const postsBtn = document.getElementById('postsBtn');
-        const newPostMenu = document.getElementById('newPostMenu');
-        newPostMenu.classList.add("menu-visible");
-        // Toggle visibility of the new post form when "New Posts" button is clicked
-        postsBtn.addEventListener('click', () => {
-            newPostMenu.classList.toggle('menu-visible');
-        });
-    </script>
+    <script src="../static/entreprise.js"></script>
 </body>
+
 </html>

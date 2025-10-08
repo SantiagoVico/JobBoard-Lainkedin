@@ -133,10 +133,14 @@ input:focus {
 input:not(.hideInSignIn) {
     min-width: 50vw;
 }
+
+
 /*#endregion Login*/
 
+
 /*#region Enterprise*/
-.admin-button{
+
+.admin-button {
     color: #fff;
     background: #B9936C;
     box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
@@ -152,17 +156,128 @@ input:not(.hideInSignIn) {
 .admin-button:hover {
     background: #8883DC;
 }
-.menu-visible{
+
+.menu-visible {
     display: none;
 }
-textarea{
+
+textarea {
     background-color: transparent;
     border-color: #B9936C;
     border-style: solid;
     height: 8vh;
     width: 100%;
     border-radius: 4px;
-    
     resize: none;
 }
+
+
+/*#Skill dropdown*/
+
+.dropdown-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+.skills-search {
+    width: 100%;
+    padding: 10px;
+    background-color: #ffffff;
+    border: 2px solid #007bff;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #333;
+    box-sizing: border-box;
+    transition: background-color 0.2s;
+}
+
+.skills-search:hover,
+.skills-search:focus {
+    background-color: #e7f1ff;
+    outline: none;
+    border-color: #0056b3;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-height: 250px;
+    overflow-y: auto;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+}
+
+.dropdown-item:hover {
+    background-color: #f0f0f0;
+}
+
+.dropdown-item.selected {
+    background-color: #d0e3ff;
+    font-weight: bold;
+}
+
+.selected-skills {
+    margin-top: 8px;
+    font-size: 0.9em;
+    color: #555;
+    font-style: italic;
+}
+
+.add-skill-container {
+    margin-top: 8px;
+    display: none;
+    gap: 8px;
+}
+
+.add-skill-container.show {
+    display: flex;
+}
+
+.add-skill-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.add-skill-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.add-skill-btn {
+    padding: 10px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.add-skill-btn:hover {
+    background-color: #0056b3;
+}
+
+
 /*#endregion Enterprise*/
