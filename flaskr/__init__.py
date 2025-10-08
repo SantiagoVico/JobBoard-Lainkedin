@@ -1,8 +1,14 @@
 import os
 
-from flask import jsonify, flash, Flask, request,render_template, redirect
+from flask import jsonify, flash, Flask, request,render_template, redirect, url_for, make_response
 import mysql.connector
 from flask_bcrypt import Bcrypt
+from werkzeug.security import generate_password_hash, check_password_hash
+import jwt
+import uuid
+from datetime import datetime,timezone,timedelta
+from functools import wraps
+
 
 bcrypt = Bcrypt()
 con=mysql.connector.connect(
@@ -11,6 +17,7 @@ con=mysql.connector.connect(
     password='passwd123',
     database='lainkedin'
 )
+cursor=con.cursor()
 
 def create_app(test_config=None):
     # create and configure the app
@@ -33,10 +40,30 @@ def create_app(test_config=None):
     except OSError:
         pass
 
+    def token_required(f):
+        @wraps(f)
+        def decorated(*args, **kwargs):
+            token = request.cookies.get('jwt_token')
+
+            if not token:
+                return jsonify({'message': 'Token is missing!'}), 401
+
+            try:
+                data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS256"])
+                user_query = """SELECT * FROM user WHERE public_id=%s"""
+                tmp = data["public_id"][0]
+                cursor.execute(user_query, (tmp[0],))
+                current_user = cursor.fetchall()
+            except:
+                return jsonify({'message': 'Token is invalid!'}), 401
+
+            return f(current_user, *args, **kwargs)
+
+        return decorated
+
     @app.route('/')
     def home():
         if con:
-            cursor=con.cursor()
             fetch_job = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement;"""
             cursor.execute(fetch_job)
             fetch_job = cursor.fetchall()
@@ -50,43 +77,83 @@ def create_app(test_config=None):
             lastname=request.form.get('lastNameInput')
             password=request.form.get('passwordInput')
             email=request.form.get('mailInput')
-            confirm=request.form.get('confirmPasswordInput')
-            signupbutton = request.form.get('signUp')
-            try:
-                if firstname!= "" and lastname!="" and email!="" and password!="":
-                    hashed_password = bcrypt.generate_password_hash(password).decode()
-                    if con:
-                        cursor=con.cursor()
-                        id = (firstname,lastname,email,hashed_password)
+            confirm=request.form.get('confirmPasswordInput') 
+            id = [firstname,lastname,email]
+            signinbutton = request.form.get('SignUpInButton')
 
-                        check_exist = """SELECT * FROM user WHERE email=%s;"""
-                        cursor.execute(check_exist, (id[2],))
-                        exist = cursor.fetchall()
-                        
-                        if (exist == [] and confirm == password) :
-                            insert_query="""INSERT INTO user (name,lastname,email,password) VALUES(%s,%s,%s,%s)"""
-                            cursor.execute(insert_query, id)
-                            con.commit()
-                            cursor.close()
-                            return redirect("http://127.0.0.1:5000/")
-                        elif (exist!= []) :
-                            flash("Email already exists!")
-                        elif(confirm!=password) :
-                            flash("password don't match")
+            if password != "" :
+                hashed_password = bcrypt.generate_password_hash(password).decode()
+                id.append(hashed_password)
+
+            if con :
+                cursor = con.cursor()     
+                if signinbutton=='SignIn' and id[2] != "" and password != "":
+                    check_exist = """SELECT * FROM user WHERE email=%s;"""
+                    cursor.execute(check_exist, (id[2],))
+                    exist = cursor.fetchall()
+
+                    check_password ="""SELECT password FROM user WHERE email=%s"""
+                    cursor.execute(check_password, (id[2],))
+                    db_hashed_password = cursor.fetchall()
+
+                    if exist != [] or hashed_password==db_hashed_password:
+                        query_public_id = """SELECT public_id FROM user WHERE email=%s"""
+                        cursor.execute(query_public_id ,(id[2],))
+                        user_public_id = cursor.fetchall()
+                        token = jwt.encode({'public_id': user_public_id, 'exp': datetime.now(timezone.utc) + timedelta(hours=1)},app.config['SECRET_KEY'], algorithm="HS256")
+                        response = make_response(redirect('http://127.0.0.1:5000/profile'))
+                        response.set_cookie('jwt_token', token)
+                        return response
+                    
                     else :
-                        return jsonify({"message":"Failed to connect to database"}),500
-                
-                else:
-                    jsonify({"error":"Username and password are required"}),400
-            except Exception as e :
-                print("Error:",e)
-                jsonify({"error":"Internal server"}),500
+                        flash("Incorrect email or password")
+
+                elif signinbutton=='SignIn' :
+                    flash("Incorrect email or password")
+
+                else :
+                    try:
+                        if firstname!= "" and lastname!="" and email!="" and password!="":
+                            check_exist = """SELECT * FROM user WHERE email=%s;"""
+                            cursor.execute(check_exist, (id[2],))
+                            exist = cursor.fetchall()
+                            public_id = str(uuid.uuid4())
+                            id.append(public_id)
+                            
+                            if (exist == [] and confirm == password) :
+                                insert_query="""INSERT INTO user (name,lastname,email,password, public_id) VALUES(%s,%s,%s,%s,%s)"""
+                                cursor.execute(insert_query, id)
+                                con.commit()
+                                cursor.close()
+                                return redirect("http://127.0.0.1:5000/")
+                            
+                            elif (exist!= []) :
+                                flash("Email already exists!")
+
+                            elif(confirm!=password) :
+                                flash("password don't match")
+            
+                        else:
+                            flash("Username and password are required")
+
+                    except Exception as e :
+                        print("Error:",e)
+                        jsonify({"error":"Internal server"}),500
+
+            else :
+                cursor.close()
+                return jsonify({"message":"Failed to connect to database"}),500
         
         return render_template('login.html')
         
     @app.route('/admin', methods=['GET','POST'])
-    def admin() :
-        return render_template('admin.html')
+    @token_required
+    def admin(current_user) :
+        type_user = current_user[0][9]
+        if type_user == 'admin' :
+            return render_template('admin.html')
+        else :
+            return redirect("http://127.0.0.1:5000/")
     
     @app.route('/company', methods=['GET','POST'])
     def company() :
@@ -112,6 +179,14 @@ def create_app(test_config=None):
                 print("Error:",e)
                 jsonify({"error":"Internal server"}),500
         return render_template('enterprise.html')
+    
+    @app.route('/profile',methods=['GET','POST'])
+    @token_required
+    def profile(current_user) :
+        return current_user
+        
+            
+
 
     if __name__ == '__main__':
         app.run()
