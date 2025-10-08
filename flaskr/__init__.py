@@ -8,7 +8,7 @@ import jwt
 import uuid
 from datetime import datetime,timezone,timedelta
 from functools import wraps
-
+from datetime import datetime
 
 bcrypt = Bcrypt()
 con=mysql.connector.connect(
@@ -170,8 +170,9 @@ def create_app(test_config=None):
             try:
                 if con:
                     cursor=con.cursor()
-                    id = (title,beginingDate,location,description,salary,skills,jobType,contracttype)
-                    insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE) VALUES(%s,%s,%s,%s,%s,%s,%s,%s)"""
+                    date_post = datetime.now()
+                    id = [title,beginingDate,location,description,salary,skills,jobType,contracttype,date_post]
+                    insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE,post_date) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
                     cursor.execute(insert_query, id)
                     con.commit()
                     cursor.close()
