@@ -1,0 +1,15 @@
+.date{
+    float: right;
+}
+
+.jobTagsGrid{
+    display: flex;
+    flex-direction: row;
+}
+
+.jobTags{
+    background-color: #B9936CBF;
+    border-radius: 12px;
+    margin-right: 2vw;
+    padding: 2px 12px;
+}
