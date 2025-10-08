@@ -35,7 +35,12 @@ def create_app(test_config=None):
 
     @app.route('/')
     def home():
-        return render_template('home.html')
+        if con:
+            cursor=con.cursor()
+            fetch_job = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement;"""
+            cursor.execute(fetch_job)
+            fetch_job = cursor.fetchall()
+            return render_template('home.html', info_job=fetch_job)
     
     @app.route('/login', methods=['GET','POST'])
     #token jwt : https://www.geeksforgeeks.org/python/using-jwt-for-user-authentication-in-flask/
@@ -86,42 +91,27 @@ def create_app(test_config=None):
     @app.route('/company', methods=['GET','POST'])
     def company() :
         if request.method=='POST':
-            firstname=request.form.get('firstNameInput')
-            lastname=request.form.get('lastNameInput')
-            password=request.form.get('passwordInput')
-            email=request.form.get('mailInput')
-            confirm=request.form.get('confirmPasswordInput')
-            signupbutton = request.form.get('signUp')
+            title=request.form.get('name')
+            beginingDate=request.form.get('beginningDate')
+            location=request.form.get('location')
+            salary=request.form.get('salary')
+            skills=request.form.get('skills')
+            jobType = request.form.get('jobType')
+            contracttype = request.form.get('contractType')
+            description = request.form.get('description')
+            
             try:
-                if firstname!= "" and lastname!="" and email!="" and password!="":
-                    hashed_password = bcrypt.generate_password_hash(password).decode()
-                    if con:
-                        cursor=con.cursor()
-                        id = (firstname,lastname,email,hashed_password)
-
-                        check_exist = """SELECT * FROM user WHERE email=%s;"""
-                        cursor.execute(check_exist, (id[2],))
-                        exist = cursor.fetchall()
-                        
-                        if (exist == [] and confirm == password) :
-                            insert_query="""INSERT INTO user (name,lastname,email,password) VALUES(%s,%s,%s,%s)"""
-                            cursor.execute(insert_query, id)
-                            con.commit()
-                            cursor.close()
-                            return redirect("http://127.0.0.1:5000/")
-                        elif (exist!= []) :
-                            flash("Email already exists!")
-                        elif(confirm!=password) :
-                            flash("password don't match")
-                    else :
-                        return jsonify({"message":"Failed to connect to database"}),500
-                
-                else:
-                    jsonify({"error":"Username and password are required"}),400
+                if con:
+                    cursor=con.cursor()
+                    id = (title,beginingDate,location,description,salary,skills,jobType,contracttype)
+                    insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE) VALUES(%s,%s,%s,%s,%s,%s,%s,%s)"""
+                    cursor.execute(insert_query, id)
+                    con.commit()
+                    cursor.close()
             except Exception as e :
                 print("Error:",e)
                 jsonify({"error":"Internal server"}),500
-        return render_template('entreprise.html')
+        return render_template('enterprise.html')
 
     if __name__ == '__main__':
         app.run()

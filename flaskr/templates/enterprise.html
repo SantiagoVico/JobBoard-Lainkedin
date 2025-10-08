@@ -19,7 +19,7 @@
         <!-- New Job Post form, hidden/shown by button -->
         <div class="admin-menu" id="newPostMenu">
             <h3>Create New Job Post</h3>
-            <form id="newPostForm">
+            <form id="newPostForm" method="POST">
                 <!-- Job name input -->
                 <label for="name">Name</label>
                 <input type="text" id="name" name="name" maxlength="100" required>
@@ -35,7 +35,7 @@
                 
                 <!-- Salary input -->
                 <label for="salary">Salary</label>
-                <input type="text" id="salary" name="salary" required>
+                <input type="number" id="salary" name="salary" required>
 
                 <!-- Skills input -->
                 <label for="skills">Skills (max 200 characters)</label>
@@ -65,14 +65,6 @@
         // Toggle visibility of the new post form when "New Posts" button is clicked
         postsBtn.addEventListener('click', () => {
             newPostMenu.classList.toggle('menu-visible');
-        });
-
-        // Handle form submission for new job post
-        const newPostForm = document.getElementById('newPostForm');
-        newPostForm.addEventListener('submit', (e) => {
-            e.preventDefault(); // Prevent default form submission
-            alert("New Job Post Submitted !"); // Show confirmation alert
-            newPostForm.reset(); // Reset the form fields
         });
     </script>
 </body>

@@ -21,6 +21,14 @@
                 <div class="job-desc">Design intuitive interfaces and improve user experience for our mobile and web products. Portfolio required.</div>
                 <button class="learn-more-btn">Learn More</button>
             </div>
+
+            {% for row in info_job %}
+            <div class="job-ad">
+                <div class="job-title">{{row[0]}}</div>
+                <div class="job-desc">{{row[4]}}</div>
+                <button class="learn-more-btn">Learn More</button>
+            </div>
+            {% endfor %}
         </div>
         <script src="../static/AboutButton.js"></script>
     </body>
