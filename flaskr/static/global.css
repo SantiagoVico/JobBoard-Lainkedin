@@ -4,11 +4,13 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
+
+    z-index: -100;
+    background-color: #DEBBBB;
 }
 
 .container {
-    max-width: 800px;
-    margin: 40px auto;
+    margin: 40px 15vw;
     padding: 20px;
 }
 
@@ -19,6 +21,7 @@ body {
     padding: 24px 24px;
     border-radius: 12px;
     margin-bottom: 2.5vh;
+    min-width: 350px;
 }
 
 .expanded {
@@ -308,7 +311,6 @@ textarea {
 
 
 /*#region Search Bar*/
-
 .search-bar {
     position: fixed;
     width: 50vw;

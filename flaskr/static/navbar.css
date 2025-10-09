@@ -1,7 +1,10 @@
  nav {
-     background: #B9936CBF;
+    position: fixed;
+     background: #EFEAE4;
      padding: 1rem;
      display: flex;
+
+     width: 100%;
      justify-content: space-between;
      align-items: center;
  }
@@ -32,6 +35,7 @@
      background: #B9936CBF;
      color: white;
      border: none;
+     margin-right: 3vw;
      padding: 0.5rem 1rem;
      font-family: Arial, sans-serif;
      transition: background 0.3s;
