@@ -1,6 +1,7 @@
 const aboutButtons = document.querySelectorAll(".learn-more-btn");
 var buttonsStates = new Map();
 
+document.querySelectorAll(".blablaLong").forEach((inel)=>inel.style.display="none");
 aboutButtons.forEach((b)=>{
     buttonsStates.set(b,false);
     b.addEventListener("click", ()=>{
@@ -9,14 +10,15 @@ aboutButtons.forEach((b)=>{
         {
             b.parentElement.classList.add("expanded");
             // Change the inner html property to change the text
-            //b.parentElement.querySelector(".job-desc").innerHTML = "";
+            b.parentElement.querySelectorAll(".blablaLong").forEach((inel)=>inel.style.display="block");
             b.innerHTML = "Shrinken";
         }
         else
-        {
-            b.parentElement.classList.remove("expanded");
-            // Change the inner html property to change the text
-            //b.parentElement.querySelector(".job-desc").innerHTML = "";
+            {
+                b.parentElement.classList.remove("expanded");
+                // Change the inner html property to change the text
+                //b.parentElement.querySelector(".job-desc").innerHTML = "";
+                b.parentElement.querySelectorAll(".blablaLong").forEach((inel)=>inel.style.display="none");
             b.innerHTML = "LearnMore";
         }
     });

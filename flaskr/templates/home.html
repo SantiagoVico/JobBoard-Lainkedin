@@ -1,31 +1,23 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Lainkedin</title>
-        <link rel="stylesheet" href="../static/global.css">     
+        <title>Lainkedin</title>        <title>Lainkedin</title>
+        <link rel="stylesheet" href="../static/global.css">        
+        <link rel="stylesheet" href="../static/temp.css">
     </head>
     <body>
         <div class="container">
-            <div class="job-ad">
-                <div class="job-title">Frontend Developer</div>
-                <div class="job-desc">Join our dynamic team to build modern web applications using React and TypeScript. Remote work available.</div>
-                <button class="learn-more-btn">Learn More</button>
-            </div>
-            <div class="job-ad">
-                <div class="job-title">Data Scientist</div>
-                <div class="job-desc">Analyze large datasets and develop predictive models for our fintech platform. Python and ML experience required.</div>
-                <button class="learn-more-btn">Learn More</button>
-            </div>
-            <div class="job-ad">
-                <div class="job-title">UI/UX Designer</div>
-                <div class="job-desc">Design intuitive interfaces and improve user experience for our mobile and web products. Portfolio required.</div>
-                <button class="learn-more-btn">Learn More</button>
-            </div>
-
             {% for row in info_job %}
             <div class="job-ad">
+                <div class="job-desc date">{{row[2]}}</div>
                 <div class="job-title">{{row[0]}}</div>
                 <div class="job-desc">{{row[4]}}</div>
+                <div class="jobTagsGrid">
+                    <div class="job-desc jobTags">{{row[11]}}</div>
+                    <div class="job-desc jobTags">{{row[9]}}</div>
+                    <div class="job-desc jobTags">{{row[5]}}-{{row[6]}}</div>
+                </div>
+                <div class="job-desc blablaLong">Insérez ici une description longue</div>
                 <button class="learn-more-btn">Learn More</button>
             </div>
             {% endfor %}
