@@ -16,6 +16,14 @@
             <button class="admin-button">Manage Users</button><br>
             <button class="admin-button">View Reports</button>
         </div>
+
+        {% for row in unchecked %}
+        <div class="job-ad">
+            <div class="job-title">{{row[0]}}</div>
+            <div class="job-desc">{{row[4]}}</div>
+            <button class="learn-more-btn">Learn More</button>
+        </div>
+        {% endfor %}
     </div>
 </body>
 
