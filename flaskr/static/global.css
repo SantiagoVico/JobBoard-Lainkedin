@@ -58,28 +58,31 @@ body {
 .learn-more-btn:hover {
     background: #8883DC;
 }
-.date{
+
+.date {
     float: right;
 }
 
-.jobTagsGrid{
+.jobTagsGrid {
     display: flex;
     flex-direction: row;
 }
 
-.jobTags{
+.jobTags {
     background-color: #B9936CBF;
     border-radius: 12px;
     margin-right: 2vw;
     padding: 2px 12px;
 }
 
-.skillTags{
+.skillTags {
     background-color: #8CB3DBB8;
     border-radius: 12px;
     margin-left: 2vw;
     padding: 2px 12px;
 }
+
+
 /*#endregion Homepage*/
 
 
@@ -303,32 +306,33 @@ textarea {
 
 /*#endregion Enterprise*/
 
+
 /*#region Search Bar*/
+
 .search-bar {
     position: fixed;
     width: 50vw;
     height: 5vh;
-
     margin: 0 25vw;
-
     display: block;
-
     border: 2px solid #B9936C;
     border-radius: 4px;
-
     font-size: 16px;
     transition: all 0.2s ease-in-out;
 }
+
 .search-bar:focus {
     width: 60vw;
     height: 6vh;
     margin: 0 20vw;
-
     border-color: #8883DC;
     box-shadow: 0 0 5px rgba(136, 131, 220, 0.3);
     outline: none;
 }
-.temporarySpacer{
+
+.temporarySpacer {
     height: 7vh;
 }
+
+
 /*#endregion Search*/
