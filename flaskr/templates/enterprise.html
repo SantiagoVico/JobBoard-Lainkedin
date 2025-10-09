@@ -4,7 +4,7 @@
 <head>
     <title>Company Panel - Lainkedin</title>
     <!-- Link to external CSS file for styling -->
-    <link rel="stylesheet" href="../static/global.css">
+    <link rel="stylesheet" href="../static/test.css">
 
 </head>
 
@@ -36,8 +36,19 @@
 
                 <!-- Salary input -->
                 <label for="salary">Salary</label>
-                <input type="number" id="salary" name="salary" required>
+                <div class="salary-container">
+                    <div class="salary-box">
+                        <label for="minSalary">Min</label>
+                        <input type="text" id="minSalary" name="minSalary" required>
+                        <span class="brut mensuel">€ brut / mois</span>
+                    </div>
+                    <div class="salary-box">
+                        <label for="maxSalary">Max</label>
+                        <input type="text" id="maxSalary" name="maxSalary" required>
+                        <span class="brut mensuel">€ brut / mois</span>
+                    </div>
 
+                </div>
                 <!-- Skills dropdown -->
                 <label for="skills">Skills (max 200 characters)</label>
                 <div class="dropdown-container">
@@ -68,7 +79,23 @@
 
                 <!-- Contract type input -->
                 <label for="contractType">Contract Type</label>
-                <input type="text" id="contractType" name="contractType" maxlength="50" required>
+                <div class="dropdown-container">
+                    <input type="text" class="skills-search" id="contractSearch" placeholder="Search or select contract type...">
+                    <input type="hidden" id="contractType" name="contractType" maxlength="200" required>
+                    <div class="dropdown-menu" id="contractMenu">
+                        <div class="dropdown-item" data-value="CDI">CDI</div>
+                        <div class="dropdown-item" data-value="CDD">CDD</div>
+                        <div class="dropdown-item" data-value="Part-time">Part-time</div>
+                        <div class="dropdown-item" data-value="Stage">Stage</div>
+                        <div class="dropdown-item" data-value="Work-study">Work-study</div>
+                        <div class="dropdown-item" data-value="Other">Other</div>
+                    </div>
+                    <div class="add-skill-container" id="addContractContainer">
+                        <input type="text" class="add-skill-input" id="addContractInput" placeholder="Enter custom contract type...">
+                    </div>
+                    <div class="selected-skills" id="selectedContractsDisplay"></div>
+                </div>
+
 
                 <!-- Description textarea -->
                 <label for="description">Description (max 500 characters)</label>
@@ -78,7 +105,7 @@
             </form>
         </div>
     </div>
-    <script src="../static/entreprise.js"></script>
+    <script src="../static/enterprise.js"></script>
 </body>
 
 </html>
