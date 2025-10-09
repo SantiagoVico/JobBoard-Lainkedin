@@ -4,11 +4,13 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
+
+    z-index: -100;
+    background-color: #DEBBBB;
 }
 
 .container {
-    max-width: 800px;
-    margin: 40px auto;
+    margin: 40px 15vw;
     padding: 20px;
 }
 
@@ -19,6 +21,7 @@ body {
     padding: 24px 24px;
     border-radius: 12px;
     margin-bottom: 2.5vh;
+    min-width: 350px;
 }
 
 .expanded {
@@ -59,6 +62,29 @@ body {
     background: #8883DC;
 }
 
+.date {
+    float: right;
+}
+
+.jobTagsGrid {
+    display: flex;
+    flex-direction: row;
+}
+
+.jobTags {
+    background-color: #B9936CBF;
+    border-radius: 12px;
+    margin-right: 2vw;
+    padding: 2px 12px;
+}
+
+.skillTags {
+    background-color: #8CB3DBB8;
+    border-radius: 12px;
+    margin-left: 2vw;
+    padding: 2px 12px;
+}
+
 
 /*#endregion Homepage*/
 
@@ -79,6 +105,7 @@ body {
 .twoBytwoCentered {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: auto;
     gap: 1vh 1vw;
     justify-content: center;
     align-content: center;
@@ -281,3 +308,33 @@ textarea {
 
 
 /*#endregion Enterprise*/
+
+
+/*#region Search Bar*/
+.search-bar {
+    position: fixed;
+    width: 50vw;
+    height: 5vh;
+    margin: 0 25vw;
+    display: block;
+    border: 2px solid #B9936C;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: all 0.2s ease-in-out;
+}
+
+.search-bar:focus {
+    width: 60vw;
+    height: 6vh;
+    margin: 0 20vw;
+    border-color: #8883DC;
+    box-shadow: 0 0 5px rgba(136, 131, 220, 0.3);
+    outline: none;
+}
+
+.temporarySpacer {
+    height: 7vh;
+}
+
+
+/*#endregion Search*/
