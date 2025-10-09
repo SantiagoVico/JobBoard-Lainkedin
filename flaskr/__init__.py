@@ -16,8 +16,9 @@ load_dotenv()
 con=mysql.connector.connect(
     host=os.getenv('MYSQL_HOST'),
     user=os.getenv('MYSQL_USER'),
-    password=os.getenv('MYSQL_PASSWORD'),
+    password=os.getenv('MYSQL_ROOT_PASSWORD'),
     database=os.getenv('MYSQL_DB'),
+    port='3306'
 )
 cursor=con.cursor()
 
@@ -169,6 +170,7 @@ def create_app(test_config=None):
     @token_required
     def company(current_user) :
         if con :
+
             cursor=con.cursor()
             owner_id = current_user[0][0]
             skills = """SELECT skill FROM SKILLS;"""
@@ -184,11 +186,11 @@ def create_app(test_config=None):
                 beginingDate=request.form.get('beginningDate')
                 location=request.form.get('location')
                 salary=request.form.get('salary')
-                skills=request.form.get('skills')
                 jobType = request.form.get('jobType')
                 contracttype = request.form.get('contractType')
                 description = request.form.get('description')
-            
+                skill = request.form.get('skill')
+                print(skill)
                 try:
                     date_post = datetime.now()
                     owner_id = current_user[0][0]
@@ -204,15 +206,13 @@ def create_app(test_config=None):
             return render_template('enterprise.html',info = skills_db, owner = adv_owner)
         else :
             return jsonify({"message":"Failed to connect to database"}),500
-        
-            
+
+    
     
     @app.route('/profile',methods=['GET','POST'])
     @token_required
     def profile(current_user) :
-        return current_user
-        
-            
+        return current_user        
 
 
     if __name__ == '__main__':

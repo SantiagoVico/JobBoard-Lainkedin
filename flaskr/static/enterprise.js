@@ -71,6 +71,8 @@ function updateSelectedSkillsDisplay() {
         selectedSkillsDisplay.appendChild(span);
     });
     skillsInput.value = selectedSkills.join(', ');
+    let test = document.getElementById("skill")
+    test.value = skillsInput.value
 }
 
 // Handle skill selection from dropdown
