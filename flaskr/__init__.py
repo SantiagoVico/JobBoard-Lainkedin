@@ -16,8 +16,9 @@ load_dotenv()
 con=mysql.connector.connect(
     host=os.getenv('MYSQL_HOST'),
     user=os.getenv('MYSQL_USER'),
-    password=os.getenv('MYSQL_PASSWORD'),
+    password=os.getenv('MYSQL_ROOT_PASSWORD'),
     database=os.getenv('MYSQL_DB'),
+    port='3306'
 )
 cursor=con.cursor()
 
