@@ -21,7 +21,7 @@
         <!-- New Job Post form, hidden/shown by button -->
         <div class="admin-menu" id="newPostMenu">
             <h3>Create New Job Post</h3>
-            <form id="newPostForm" method="POST">
+            <form id="newPostForm" method="POST" autocomplete="nope">
                 <!-- Job name input -->
                 <label for="name">Name</label>
                 <input type="text" id="name" name="name" maxlength="100" required>
@@ -60,6 +60,7 @@
                     {% endfor %}
                         <div class="dropdown-item" data-value="Other">Other</div>
                     </div>
+                    <input id="skill" value="" name ="skill" class="invisible">
                     <div class="add-skill-container" id="addSkillContainer">
                         <input type="text" class="add-skill-input" id="addSkillInput" placeholder="Enter custom skill...">
                     </div>
@@ -105,7 +106,6 @@
             </div>
             {% endfor %}
         <div>
-            
         </div>
     </div>
     <script src="../static/enterprise.js"></script>
