@@ -58,8 +58,28 @@ body {
 .learn-more-btn:hover {
     background: #8883DC;
 }
+.date{
+    float: right;
+}
 
+.jobTagsGrid{
+    display: flex;
+    flex-direction: row;
+}
 
+.jobTags{
+    background-color: #B9936CBF;
+    border-radius: 12px;
+    margin-right: 2vw;
+    padding: 2px 12px;
+}
+
+.skillTags{
+    background-color: #8CB3DBB8;
+    border-radius: 12px;
+    margin-left: 2vw;
+    padding: 2px 12px;
+}
 /*#endregion Homepage*/
 
 
@@ -79,6 +99,7 @@ body {
 .twoBytwoCentered {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: auto;
     gap: 1vh 1vw;
     justify-content: center;
     align-content: center;
