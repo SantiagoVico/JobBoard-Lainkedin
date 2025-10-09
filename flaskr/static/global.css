@@ -302,3 +302,22 @@ textarea {
 
 
 /*#endregion Enterprise*/
+
+/*#region Search Bar*/
+.search-bar {
+    position: fixed;
+    width: 50vw;
+    height: 5vh;
+
+    margin: 0 25vw;
+
+    display: block;
+
+    border: 2px solid #B9936C;
+    border-radius: 4px;
+
+    font-size: 16px;
+    transition: all 0.2s ease-in-out;
+}
+
+/*#endregion Search*/
