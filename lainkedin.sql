@@ -16,6 +16,30 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
+-- Table structure for table `SKILLS`
+--
+
+DROP TABLE IF EXISTS `SKILLS`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SKILLS` (
+  `id_skill` int NOT NULL AUTO_INCREMENT,
+  `skill` varchar(10) DEFAULT NULL,
+  PRIMARY KEY (`id_skill`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `SKILLS`
+--
+
+LOCK TABLES `SKILLS` WRITE;
+/*!40000 ALTER TABLE `SKILLS` DISABLE KEYS */;
+INSERT INTO `SKILLS` VALUES (1,'JavaScript'),(2,'Python'),(3,'Java'),(4,'SQL'),(5,'HTML'),(6,'CSS'),(7,'React'),(8,'Node.js'),(9,'Git'),(10,'AWS');
+/*!40000 ALTER TABLE `SKILLS` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `advertisement`
 --
 
@@ -38,8 +62,9 @@ CREATE TABLE `advertisement` (
   `working_time` int DEFAULT NULL,
   `advantages` varchar(100) DEFAULT NULL,
   `contract_TYPE` varchar(10) DEFAULT NULL,
+  `checked` varchar(3) DEFAULT NULL,
   PRIMARY KEY (`id_adv`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -48,7 +73,7 @@ CREATE TABLE `advertisement` (
 
 LOCK TABLES `advertisement` WRITE;
 /*!40000 ALTER TABLE `advertisement` DISABLE KEYS */;
-INSERT INTO `advertisement` VALUES (1,'f','2025-10-09',NULL,'f',NULL,'f',21,NULL,'f','f',NULL,NULL,NULL,'ff'),(2,'f','2025-10-09',NULL,'f',NULL,'f',21,NULL,'f','f',NULL,NULL,NULL,'ff'),(3,'Amoureux de la nature','2025-10-15',NULL,'La foret',NULL,'Faut b*** des arbres',2,NULL,'amoureux','Ingénieur en amour',NULL,NULL,NULL,'interim');
+INSERT INTO `advertisement` VALUES (1,'Unchecked','2025-10-10','2025-10-09','Strasbourg',NULL,'fr',2,NULL,'JavaScript','Ingenieur',1,NULL,NULL,'CDI','No'),(2,'Checked','2025-10-10','2025-10-09','Strasbourg',NULL,'fg',5,NULL,'Java','Ingenieur',1,NULL,NULL,'CDI','yes');
 /*!40000 ALTER TABLE `advertisement` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -122,8 +147,9 @@ CREATE TABLE `user` (
   `contract_type` varchar(50) DEFAULT NULL,
   `job_wanted` varchar(50) DEFAULT NULL,
   `type_user` varchar(5) DEFAULT NULL,
+  `public_id` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -132,6 +158,7 @@ CREATE TABLE `user` (
 
 LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
+INSERT INTO `user` VALUES (1,'Corentin','Frappier','corentin.frappier@laposte.net','$2b$12$hh7s7ZQhm.LC.VJYSYc42O96vls.NXFX89N76Eez4OUZNib2aL3YS',NULL,NULL,NULL,NULL,'admin','6b1467de-590c-4169-9b1a-821eca6ad6fc'),(2,'Random','User','user@random.fr','$2b$12$R36YZhD8Mmm8m.mQTKc9jOjAB/ScuSiA4RMUMoEMoDGPNaCanniDy',NULL,NULL,NULL,NULL,NULL,'f694f82e-62f5-4311-aab4-0253e4d80db3'),(3,'Random','Company','random@company.fr','$2b$12$0O/Cf4mNt6o.6iiHAB/JPeIbthDXuXoZdrd4FYqIB0t/O/aMXBNAC',NULL,NULL,NULL,NULL,'comp','a08e6dcc-52ae-477b-aaf9-d0e1ddc5db09');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -144,4 +171,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-10-08  8:40:06
+-- Dump completed on 2025-10-09  9:46:40
