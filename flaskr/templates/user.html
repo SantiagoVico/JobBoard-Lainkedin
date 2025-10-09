@@ -2,19 +2,69 @@
 <html>
 
 <head>
-    <title>Admin Panel - Lainkedin</title>
+    <title>User Profile - Lainkedin</title>
+    <!-- Link to external CSS file for styling -->
     <link rel="stylesheet" href="../static/user.css">
 </head>
 
 <body class="welcomeBox">
-    <div class="user-info">
-        <h2>Welcome to User page !</h2>
-    </div>
-    <div class="Profil">
+    <!-- User welcome message -->
+    <h2>Welcome to Your Profile Page</h2>
+    <div class="profile twoBytwoCentered">
+        <!-- User action buttons -->
         <div>
-            <button class="admin-button" id="profilBtn">Manage Profil</button><br>
+            <button class="user-button" id="profileBtn">Manage Profile</button><br>
+        </div>
+        <!-- Profile modification form, hidden/shown by button -->
+        <div class="user-menu" id="profileMenu">
+            <h3>Modify Your Profile</h3>
+            <form id="profileForm" method="POST">
+                <!-- Name input -->
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" maxlength="100" required>
+
+                <!-- Residence address input -->
+                <label for="residenceAddress">Residence Address</label>
+                <input type="text" id="residenceAddress" name="residenceAddress" maxlength="200" required>
+
+                <!-- Phone number input -->
+                <label for="phoneNumber">Phone Number</label>
+                <input type="tel" id="phoneNumber" name="phoneNumber" maxlength="15" pattern="[0-9]{10,15}" placeholder="e.g., +1234567890" required>
+
+                <!-- CV upload -->
+                <label for="cv">Upload CV (PDF only)</label>
+                <input type="file" id="cv" name="cv" accept=".pdf" required>
+
+                <!-- Skills dropdown -->
+                <label for="skills">Skills (max 200 characters)</label>
+                <div class="dropdown-container">
+                    <input type="text" class="skills-search" id="skillsSearch" placeholder="Search or select skills...">
+                    <input type="hidden" id="skills" name="skills" maxlength="200" required>
+                    <div class="dropdown-menu" id="skillsMenu">
+                        <div class="dropdown-item" data-value="JavaScript">JavaScript</div>
+                        <div class="dropdown-item" data-value="Python">Python</div>
+                        <div class="dropdown-item" data-value="Java">Java</div>
+                        <div class="dropdown-item" data-value="SQL">SQL</div>
+                        <div class="dropdown-item" data-value="HTML">HTML</div>
+                        <div class="dropdown-item" data-value="CSS">CSS</div>
+                        <div class="dropdown-item" data-value="React">React</div>
+                        <div class="dropdown-item" data-value="Node.js">Node.js</div>
+                        <div class="dropdown-item" data-value="Git">Git</div>
+                        <div class="dropdown-item" data-value="AWS">AWS</div>
+                        <div class="dropdown-item" data-value="Other">Other</div>
+                    </div>
+                    <div class="add-skill-container" id="addSkillContainer">
+                        <input type="text" class="add-skill-input" id="addSkillInput" placeholder="Enter custom skill...">
+                    </div>
+                    <div class="selected-skills" id="selectedSkillsDisplay"></div>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" class="learn-more-btn">Save Changes</button>
+            </form>
         </div>
     </div>
+    <script src="../static/user.js"></script>
 </body>
 
 </html>

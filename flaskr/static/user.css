@@ -1,4 +1,98 @@
-user-button {
+/*#region User Profile*/
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.profile {
+    border-bottom: 1px solid #eee;
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.2);
+    background: #EFEAE4;
+    padding: 24px 24px;
+    border-radius: 12px;
+    margin-bottom: 2.5vh;
+}
+
+.expanded {
+    height: fit-content;
+}
+
+.profile:last-child {
+    border-bottom: none;
+}
+
+.profile-title {
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 1.4em;
+}
+
+.profile-desc {
+    color: #555;
+    margin-bottom: 16px;
+    font-size: 1em;
+}
+
+.learn-more-btn {
+    color: #fff;
+    background: #8CB3DB;
+    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+    border: none;
+    padding: 10px 20px;
+    float: right;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.2s;
+}
+
+.learn-more-btn:hover {
+    background: #8883DC;
+}
+
+
+/*#endregion User Profile*/
+
+
+/*#region Profile Form*/
+
+.welcomeBox {
+    max-width: 85vw;
+    margin: 2vh auto;
+    padding: 10vh 2vw;
+}
+
+.centered {
+    align-items: center;
+    justify-content: center;
+}
+
+.twoBytwoCentered {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1vh 1vw;
+    justify-content: center;
+    align-content: center;
+}
+
+.formGrid {
+    display: grid;
+    justify-content: center;
+    grid-auto-flow: row;
+    row-gap: 1vh;
+    column-gap: 1vw;
+}
+
+.user-button {
     color: #fff;
     background: #B9936C;
     box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
@@ -15,16 +109,136 @@ user-button {
     background: #8883DC;
 }
 
-.menu-visible {
+.user-menu {
     display: none;
 }
 
-textarea {
+.user-menu.menu-visible {
+    display: block;
+}
+
+label {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+input,
+input[type="file"] {
     background-color: transparent;
     border-color: #B9936C;
     border-style: solid;
-    height: 8vh;
-    width: 100%;
+    height: 2.8vh;
     border-radius: 4px;
-    resize: none;
+    transition: all 0.2s ease-in-out;
 }
+
+input:focus,
+input[type="file"]:focus {
+    height: 3vh;
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+input:not(.hideInSignIn) {
+    min-width: 50vw;
+}
+
+
+/*#region Skills Dropdown*/
+
+.dropdown-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+.skills-search {
+    width: 100%;
+    padding: 10px;
+    background-color: #ffffff;
+    border: 2px solid #007bff;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #333;
+    box-sizing: border-box;
+    transition: background-color 0.2s;
+}
+
+.skills-search:hover,
+.skills-search:focus {
+    background-color: #e7f1ff;
+    outline: none;
+    border-color: #0056b3;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-height: 250px;
+    overflow-y: auto;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+}
+
+.dropdown-item:hover {
+    background-color: #f0f0f0;
+}
+
+.dropdown-item.selected {
+    background-color: #d0e3ff;
+    font-weight: bold;
+}
+
+.selected-skills {
+    margin-top: 8px;
+    font-size: 0.9em;
+    color: #555;
+    font-style: italic;
+}
+
+.add-skill-container {
+    margin-top: 8px;
+    display: none;
+    gap: 8px;
+}
+
+.add-skill-container.show {
+    display: flex;
+}
+
+.add-skill-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.add-skill-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+
+/*#endregion Skills Dropdown*/
+
+
+/*#endregion Profile Form*/
