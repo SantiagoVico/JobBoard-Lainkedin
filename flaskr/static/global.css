@@ -311,6 +311,13 @@ textarea {
 
 
 /*#region Search Bar*/
+.navbarHolder{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #EFEAE4;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
 .search-bar {
     position: fixed;
     width: 50vw;
