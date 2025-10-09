@@ -319,5 +319,16 @@ textarea {
     font-size: 16px;
     transition: all 0.2s ease-in-out;
 }
+.search-bar:focus {
+    width: 60vw;
+    height: 6vh;
+    margin: 0 20vw;
 
+    border-color: #8883DC;
+    box-shadow: 0 0 5px rgba(136, 131, 220, 0.3);
+    outline: none;
+}
+.temporarySpacer{
+    height: 7vh;
+}
 /*#endregion Search*/
