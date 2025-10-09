@@ -44,16 +44,9 @@
                     <input type="text" class="skills-search" id="skillsSearch" placeholder="Search or select skills...">
                     <input type="hidden" id="skills" name="skills" maxlength="200" required>
                     <div class="dropdown-menu" id="skillsMenu">
-                        <div class="dropdown-item" data-value="JavaScript">JavaScript</div>
-                        <div class="dropdown-item" data-value="Python">Python</div>
-                        <div class="dropdown-item" data-value="Java">Java</div>
-                        <div class="dropdown-item" data-value="SQL">SQL</div>
-                        <div class="dropdown-item" data-value="HTML">HTML</div>
-                        <div class="dropdown-item" data-value="CSS">CSS</div>
-                        <div class="dropdown-item" data-value="React">React</div>
-                        <div class="dropdown-item" data-value="Node.js">Node.js</div>
-                        <div class="dropdown-item" data-value="Git">Git</div>
-                        <div class="dropdown-item" data-value="AWS">AWS</div>
+                    {% for row in info %}
+                        <div class="dropdown-item" data-value={{row[0]}}>{{row[0]}}</div>
+                    {% endfor %}
                         <div class="dropdown-item" data-value="Other">Other</div>
                     </div>
                     <div class="add-skill-container" id="addSkillContainer">
@@ -76,6 +69,16 @@
                 <!-- Submit button -->
                 <button type="submit" class="learn-more-btn">Submit</button>
             </form>
+        </div>
+            {% for row in owner %}
+                <div class="job-ad">
+                <div class="job-title">{{row[1]}}</div>
+                <div class="job-desc">{{row[4]}}</div>
+                <button class="learn-more-btn">Learn More</button>
+            </div>
+            {% endfor %}
+        <div>
+            
         </div>
     </div>
     <script src="../static/entreprise.js"></script>

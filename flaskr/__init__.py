@@ -66,13 +66,12 @@ def create_app(test_config=None):
     @app.route('/')
     def home():
         if con:
-            fetch_job = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement;"""
+            fetch_job = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='yes';"""
             cursor.execute(fetch_job)
             fetch_job = cursor.fetchall()
             return render_template('home.html', info_job=fetch_job)
     
     @app.route('/login', methods=['GET','POST'])
-    #token jwt : https://www.geeksforgeeks.org/python/using-jwt-for-user-authentication-in-flask/
     def login():
         if request.method=='POST':
             firstname=request.form.get('firstNameInput')
@@ -152,38 +151,61 @@ def create_app(test_config=None):
     @token_required
     def admin(current_user) :
         type_user = current_user[0][9]
-        if type_user == 'admin' :
-            return render_template('admin.html')
+        if type_user == 'admin' or type_user == 'comp':
+            if con :
+                fetch_job_unchecked_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='no';"""
+                cursor.execute(fetch_job_unchecked_query, ())
+                fetch_job_unchecked = cursor.fetchall()
+                return render_template('admin.html',unchecked = fetch_job_unchecked)
+            
+            else :
+                cursor.close()
+                return jsonify({"message":"Failed to connect to database"}),500
+            
         else :
             return redirect("http://127.0.0.1:5000/")
     
     @app.route('/company', methods=['GET','POST'])
     @token_required
     def company(current_user) :
-        if request.method=='POST':
-            title=request.form.get('name')
-            beginingDate=request.form.get('beginningDate')
-            location=request.form.get('location')
-            salary=request.form.get('salary')
-            skills=request.form.get('skills')
-            jobType = request.form.get('jobType')
-            contracttype = request.form.get('contractType')
-            description = request.form.get('description')
+        if con :
+            cursor=con.cursor()
+            owner_id = current_user[0][0]
+            skills = """SELECT skill FROM SKILLS;"""
+            cursor.execute(skills, ())
+            skills_db = cursor.fetchall()
+
+            adv_owner_query = """SELECT * FROM advertisement WHERE id_owner=%s;"""
+            cursor.execute(adv_owner_query, (owner_id,))
+            adv_owner = cursor.fetchall()
+
+            if request.method=='POST':
+                title=request.form.get('name')
+                beginingDate=request.form.get('beginningDate')
+                location=request.form.get('location')
+                salary=request.form.get('salary')
+                skills=request.form.get('skills')
+                jobType = request.form.get('jobType')
+                contracttype = request.form.get('contractType')
+                description = request.form.get('description')
             
-            try:
-                if con:
-                    cursor=con.cursor()
+                try:
                     date_post = datetime.now()
                     owner_id = current_user[0][0]
-                    id = [title,beginingDate,location,description,salary,skills,jobType,contracttype,date_post,owner_id]
-                    insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE,post_date,id_owner) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
+                    id = [title,beginingDate,location,description,salary,skills,jobType,contracttype,date_post,owner_id,'No']
+                    insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE,post_date,id_owner,checked) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
                     cursor.execute(insert_query, id)
                     con.commit()
                     cursor.close()
-            except Exception as e :
-                print("Error:",e)
-                jsonify({"error":"Internal server"}),500
-        return render_template('enterprise.html')
+                except Exception as e :
+                    print("Error:",e)
+                    jsonify({"error":"Internal server"}),500
+
+            return render_template('enterprise.html',info = skills_db, owner = adv_owner)
+        else :
+            return jsonify({"message":"Failed to connect to database"}),500
+        
+            
     
     @app.route('/profile',methods=['GET','POST'])
     @token_required
