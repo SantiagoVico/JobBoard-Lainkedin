@@ -1,5 +1,4 @@
 import os
-
 from flask import jsonify, flash, Flask, request,render_template, redirect, url_for, make_response
 import mysql.connector
 from flask_bcrypt import Bcrypt
@@ -11,6 +10,7 @@ from functools import wraps
 from datetime import datetime
 from dotenv import load_dotenv
 
+#INITIALIZE CONNECTION TO DB AND ENCRYPTION
 bcrypt = Bcrypt()
 load_dotenv()
 con=mysql.connector.connect(
@@ -22,6 +22,7 @@ con=mysql.connector.connect(
 )
 cursor=con.cursor()
 
+#INITIALIZE APP
 def create_app(test_config=None):
     # create and configure the app
     app = Flask(__name__, instance_relative_config=True)
@@ -43,6 +44,7 @@ def create_app(test_config=None):
     except OSError:
         pass
 
+    #INITIALIZE FUNCTION THAT'LL BE CALLED WHEN LOGED IN USER ARE REQUIRED
     def token_required(f):
         @wraps(f)
         def decorated(*args, **kwargs):
@@ -64,17 +66,30 @@ def create_app(test_config=None):
 
         return decorated
 
-    @app.route('/')
+    #HOME PAGE
+    @app.route('/',methods=['GET','POST'])
     def home():
         if con:
+            #DISPLAY JOBS
             fetch_job = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='yes';"""
             cursor.execute(fetch_job)
             fetch_job = cursor.fetchall()
+            #IF BUTTON PUSHED
+            if request.method=='POST':
+                loginbutton = request.form.get('login')
+                #CHECK IF LOGIN
+                if loginbutton == "login" :
+                    return redirect("http://127.0.0.1:5000/login")
             return render_template('home.html', info_job=fetch_job)
+        else :
+            return jsonify({"message":"Failed to connect to database"}),500
     
+    #LOGIN PAGE    
     @app.route('/login', methods=['GET','POST'])
     def login():
+        #IF BUTTON PUSHED
         if request.method=='POST':
+            #GET ALL DATA IN FORM
             firstname=request.form.get('firstNameInput')
             lastname=request.form.get('lastNameInput')
             password=request.form.get('passwordInput')
@@ -83,21 +98,25 @@ def create_app(test_config=None):
             id = [firstname,lastname,email]
             signinbutton = request.form.get('SignUpInButton')
 
+            #IF PASSWORD NOT EMPTY, CRYPT IT
             if password != "" :
                 hashed_password = bcrypt.generate_password_hash(password)
                 id.append(hashed_password)
 
+            #IF CONNECTION TO DB
             if con :
-                cursor = con.cursor()     
+                cursor = con.cursor()   
+                #IF SignIn BUTTON PRESSED AND EMAIL AND PASSWORD NOT EMPTY  
                 if signinbutton=='SignIn' and id[2] != "" and password != "":
+                    #CHECK IF USER EXIST
                     check_exist = """SELECT * FROM user WHERE email=%s;"""
                     cursor.execute(check_exist, (id[2],))
                     exist = cursor.fetchall()
-
+                    #CHECK IF PASSWORD MATCH
                     check_password ="""SELECT password FROM user WHERE email=%s"""
                     cursor.execute(check_password, (id[2],))
                     db_hashed_password = cursor.fetchall()
-
+                    #IF MATCH IN DB, CREATE JWT TOKEN AND REDIRECT TO PROFILE
                     if exist != [] or hashed_password==db_hashed_password:
                         query_public_id = """SELECT public_id FROM user WHERE email=%s"""
                         cursor.execute(query_public_id ,(id[2],))
@@ -106,13 +125,13 @@ def create_app(test_config=None):
                         response = make_response(redirect('http://127.0.0.1:5000/profile'))
                         response.set_cookie('jwt_token', token)
                         return response
-                    
+                    #IF NO MATCH SHOW ERROR MESSAGE
                     else :
                         flash("Incorrect email or password")
-
+                #IF EMAIL OR PASSWORD EMPTY, SHOW ERROR MESSAGE
                 elif signinbutton=='SignIn' :
                     flash("Incorrect email or password")
-
+                #IF SignUp BUTTON PRESSED
                 else :
                     try:
                         if firstname!= "" and lastname!="" and email!="" and password!="":
@@ -121,20 +140,20 @@ def create_app(test_config=None):
                             exist = cursor.fetchall()
                             public_id = str(uuid.uuid4())
                             id.append(public_id)
-                            
+                            #CHECK IF DOES NOT ALREADY EXIST
                             if (exist == [] and confirm == password) :
                                 insert_query="""INSERT INTO user (name,lastname,email,password, public_id) VALUES(%s,%s,%s,%s,%s)"""
                                 cursor.execute(insert_query, id)
                                 con.commit()
                                 cursor.close()
                                 return redirect("http://127.0.0.1:5000/")
-                            
+                            #DISPLAY ERROR MESSAGE IF EXIST
                             elif (exist!= []) :
                                 flash("Email already exists!")
-
+                            #DISPLAY ERROR MESSAGE IF PASSWORD DON4T MATCH
                             elif(confirm!=password) :
                                 flash("password don't match")
-            
+                        #DISPLAY ERROR MESSAGE IF EMPTY FILLED
                         else:
                             flash("Username and password are required")
 
@@ -147,74 +166,102 @@ def create_app(test_config=None):
                 return jsonify({"message":"Failed to connect to database"}),500
         
         return render_template('login.html')
-        
+
+    #ADMIN PAGE
     @app.route('/admin', methods=['GET','POST'])
     @token_required
     def admin(current_user) :
         type_user = current_user[0][9]
-        if type_user == 'admin' or type_user == 'comp':
+        #CHECK IF USER IS ADMIN
+        if type_user == 'admin':
             if con :
+                #FETCH ALL UNCHECKED JOB
                 fetch_job_unchecked_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='no';"""
                 cursor.execute(fetch_job_unchecked_query, ())
                 fetch_job_unchecked = cursor.fetchall()
-                return render_template('admin.html',unchecked = fetch_job_unchecked)
+
+                #FETCH ALL UNCHECKED SKILLS
+                fetch_skills_unchecked_query = """SELECT * FROM SKILLS WHERE checked='no';"""
+                cursor.execute(fetch_skills_unchecked_query, ())
+                fetch_skills_unchecked = cursor.fetchall()
+                return render_template('admin.html',unchecked_job = fetch_job_unchecked, unchecked_skills = fetch_skills_unchecked)
             
             else :
                 cursor.close()
                 return jsonify({"message":"Failed to connect to database"}),500
-            
+        #IF NOT ADMIN, REDIRECT ON HOME PAGE
         else :
             return redirect("http://127.0.0.1:5000/")
     
+    #COMPANY PAGE
     @app.route('/company', methods=['GET','POST'])
     @token_required
     def company(current_user) :
         if con :
+            type_user = current_user[0][9]
+            #CHECK IF USER IS ADMIN OR COMPANY
+            if type_user == 'admin' or type_user == 'comp':
+                #GET ALL JOB POSTED BY THIS USER
+                cursor=con.cursor()
+                owner_id = current_user[0][0]
+                skills = """SELECT skill FROM SKILLS WHERE checked='yes' ORDER BY skill;"""
+                cursor.execute(skills, ())
+                skills_db = cursor.fetchall()
 
-            cursor=con.cursor()
-            owner_id = current_user[0][0]
-            skills = """SELECT skill FROM SKILLS;"""
-            cursor.execute(skills, ())
-            skills_db = cursor.fetchall()
+                adv_owner_query = """SELECT * FROM advertisement WHERE id_owner=%s;"""
+                cursor.execute(adv_owner_query, (owner_id,))
+                adv_owner = cursor.fetchall()
 
-            adv_owner_query = """SELECT * FROM advertisement WHERE id_owner=%s;"""
-            cursor.execute(adv_owner_query, (owner_id,))
-            adv_owner = cursor.fetchall()
+                #IF SUBMIT BUTTON PRESSED
+                if request.method=='POST':
+                    #GET ALL DATA FROM FORM
+                    title=request.form.get('name')
+                    beginingDate=request.form.get('beginningDate')
+                    location=request.form.get('location')
+                    salary=request.form.get('salary')
+                    jobType = request.form.get('jobType')
+                    contracttype = request.form.get('contractType')
+                    description = request.form.get('description')
+                    skill = request.form.get('skill')
 
-            if request.method=='POST':
-                title=request.form.get('name')
-                beginingDate=request.form.get('beginningDate')
-                location=request.form.get('location')
-                salary=request.form.get('salary')
-                jobType = request.form.get('jobType')
-                contracttype = request.form.get('contractType')
-                description = request.form.get('description')
-                skill = request.form.get('skill')
-                print(skill)
-                try:
-                    date_post = datetime.now()
-                    owner_id = current_user[0][0]
-                    id = [title,beginingDate,location,description,salary,skills,jobType,contracttype,date_post,owner_id,'No']
-                    insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE,post_date,id_owner,checked) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
-                    cursor.execute(insert_query, id)
-                    con.commit()
-                    cursor.close()
-                except Exception as e :
-                    print("Error:",e)
-                    jsonify({"error":"Internal server"}),500
+                    # CHECK IF SKILLS ALREADY IN DB #
+                    listSkill = skill.split(', ')
+                    n = len(listSkill)
+                    add_skills_query = """INSERT INTO SKILLS (skill,checked) VALUES (%s'no')"""
+                    query = """SELECT * FROM SKILLS WHERE skills=%s"""
+                    for i in range (n) :
+                        cursor.execute(query, listSkill[i])
+                        exist = cursor.fetchall()
+                        if exist != [] :
+                            cursor.execute(add_skills_query, listSkill[i])
+                    try:
+                        #SEND JOB OFFER UNCHECKED IN DB
+                        date_post = datetime.now()
+                        owner_id = current_user[0][0]
+                        id = [title,beginingDate,location,description,salary,skills,jobType,contracttype,date_post,owner_id,'No']
+                        insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE,post_date,id_owner,checked) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
+                        cursor.execute(insert_query, id)
+                        con.commit()
+                        cursor.close()
+                    except Exception as e :
+                        print("Error:",e)
+                        jsonify({"error":"Internal server"}),500
 
-            return render_template('enterprise.html',info = skills_db, owner = adv_owner)
+                return render_template('enterprise.html',info = skills_db, owner = adv_owner)
+            #IF NOT COMPANY OR ADMIN, REDIRECT HOME PAGE
+            else :
+                return redirect("http://127.0.0.1:5000/")
         else :
             return jsonify({"message":"Failed to connect to database"}),500
 
     
-    
+    #PROFILE PAGE FOR USER
     @app.route('/profile',methods=['GET','POST'])
     @token_required
     def profile(current_user) :
         return current_user        
 
-
+    #RUN APP
     if __name__ == '__main__':
         app.run()
 
