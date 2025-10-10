@@ -173,7 +173,7 @@ def create_app(test_config=None):
     def admin(current_user) :
         type_user = current_user[0][9]
         #CHECK IF USER IS ADMIN
-        if type_user == 'admin':
+        if type_user == 'admin' :
             if con :
                 #FETCH ALL UNCHECKED JOB
                 fetch_job_unchecked_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='no';"""
@@ -201,51 +201,53 @@ def create_app(test_config=None):
             type_user = current_user[0][9]
             #CHECK IF USER IS ADMIN OR COMPANY
             if type_user == 'admin' or type_user == 'comp':
-                #GET ALL JOB POSTED BY THIS USER
                 cursor=con.cursor()
                 owner_id = current_user[0][0]
                 skills = """SELECT skill FROM SKILLS WHERE checked='yes' ORDER BY skill;"""
                 cursor.execute(skills, ())
                 skills_db = cursor.fetchall()
-
+                
                 adv_owner_query = """SELECT * FROM advertisement WHERE id_owner=%s;"""
                 cursor.execute(adv_owner_query, (owner_id,))
                 adv_owner = cursor.fetchall()
 
-                #IF SUBMIT BUTTON PRESSED
+                #GET ALL JOB POSTED BY THIS USER
                 if request.method=='POST':
-                    #GET ALL DATA FROM FORM
-                    title=request.form.get('name')
-                    beginingDate=request.form.get('beginningDate')
-                    location=request.form.get('location')
-                    salary=request.form.get('salary')
-                    jobType = request.form.get('jobType')
-                    contracttype = request.form.get('contractType')
-                    description = request.form.get('description')
-                    skill = request.form.get('skill')
+                    submitbttn = request.form.get('submitbttn')
+                    if submitbttn == 'submitbttn':
+                        #GET ALL DATA FROM FORM
+                        title=request.form.get('name')
+                        beginingDate=request.form.get('beginningDate')
+                        location=request.form.get('location')
+                        salary=request.form.get('salary')
+                        jobType = request.form.get('jobType')
+                        contracttype = request.form.get('contract_selected')
+                        description = request.form.get('description')
+                        skill = request.form.get('skill')
 
-                    # CHECK IF SKILLS ALREADY IN DB #
-                    listSkill = skill.split(', ')
-                    n = len(listSkill)
-                    add_skills_query = """INSERT INTO SKILLS (skill,checked) VALUES (%s'no')"""
-                    query = """SELECT * FROM SKILLS WHERE skills=%s"""
-                    for i in range (n) :
-                        cursor.execute(query, listSkill[i])
-                        exist = cursor.fetchall()
-                        if exist != [] :
-                            cursor.execute(add_skills_query, listSkill[i])
-                    try:
-                        #SEND JOB OFFER UNCHECKED IN DB
-                        date_post = datetime.now()
-                        owner_id = current_user[0][0]
-                        id = [title,beginingDate,location,description,salary,skills,jobType,contracttype,date_post,owner_id,'No']
-                        insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE,post_date,id_owner,checked) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
-                        cursor.execute(insert_query, id)
-                        con.commit()
-                        cursor.close()
-                    except Exception as e :
-                        print("Error:",e)
-                        jsonify({"error":"Internal server"}),500
+                        # CHECK IF SKILLS ALREADY IN DB #
+                        listSkill = skill.split(', ')
+                        n = len(listSkill)
+                        add_skills_query = """INSERT INTO SKILLS (skill,checked) VALUES (%s,'no')"""
+                        query = """SELECT * FROM SKILLS WHERE skill=%s"""
+                        for i in range (n) :
+                            cursor.execute(query, (listSkill[i],))
+                            exist = cursor.fetchall()
+                            if exist == [] :
+                                cursor.execute(add_skills_query, (listSkill[i],))
+                        try:
+                            #SEND JOB OFFER UNCHECKED IN DB
+                            date_post = datetime.now()
+                            owner_id = current_user[0][0]
+                            id = [title,beginingDate,location,description,salary,skill,jobType,contracttype,date_post,owner_id,'No']
+                            insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE,post_date,id_owner,checked) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
+                            cursor.execute(insert_query, id)
+                            con.commit()
+                            cursor.close()
+                        except Exception as e :
+                            print("Error:",e)
+                            jsonify({"error":"Internal server"}),500
+                        return redirect('http://127.0.0.1:5000/company')
 
                 return render_template('enterprise.html',info = skills_db, owner = adv_owner)
             #IF NOT COMPANY OR ADMIN, REDIRECT HOME PAGE

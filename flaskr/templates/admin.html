@@ -17,11 +17,16 @@
             <button class="admin-button">View Reports</button>
         </div>
 
-        {% for row in unchecked %}
+        {% for row in unchecked_job %}
         <div class="job-ad">
             <div class="job-title">{{row[0]}}</div>
             <div class="job-desc">{{row[4]}}</div>
             <button class="learn-more-btn">Learn More</button>
+        </div>
+        {% endfor %}
+        {% for row in unchecked_skills %}
+        <div class="job-ad">
+            <div class="job-title">{{row[1]}}</div>
         </div>
         {% endfor %}
     </div>

@@ -21,10 +21,10 @@
         <!-- New Job Post form, hidden/shown by button -->
         <div class="admin-menu" id="newPostMenu">
             <h3>Create New Job Post</h3>
-            <form id="newPostForm" method="POST" autocomplete="nope">
+            <form id="newPostForm" autocomplete="" method="POST">
                 <!-- Job name input -->
                 <label for="name">Name</label>
-                <input type="text" id="name" name="name" maxlength="100" required>
+                <input type="text" id="name" name="name" maxlength="100" required autocomplete="">
 
                 <!-- Beginning date input -->
                 <label for="beginningDate">Beginning Date</label>
@@ -87,6 +87,7 @@
                     <div class="add-skill-container" id="addContractContainer">
                         <input type="text" class="add-skill-input" id="addContractInput" placeholder="Enter custom contract type...">
                     </div>
+                    <input id="contract_selected" value="" name ="contract_selected" class="invisible">
                     <div class="selected-skills" id="selectedContractsDisplay"></div>
                 </div>
 
@@ -95,7 +96,7 @@
                 <label for="description">Description (max 500 characters)</label>
                 <textarea id="description" name="description" maxlength="500"></textarea>
                 <!-- Submit button -->
-                <button type="submit" class="learn-more-btn">Submit</button>
+                <button type='submit' class="learn-more-btn" id="submitbttn" name="submitbttn" value="submitbttn">Submit</button>
             </form>
         </div>
             {% for row in owner %}

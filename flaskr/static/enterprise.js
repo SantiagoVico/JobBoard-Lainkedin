@@ -182,6 +182,8 @@ function updateSelectedContractsDisplay() {
         selectedContractsDisplay.appendChild(span);
     });
     contractInput.value = selectedContracts.join(', ');
+    let test = document.getElementById("contract_selected")
+    test.value = contractInput.value
 }
 
 // Handle contract selection from dropdown
