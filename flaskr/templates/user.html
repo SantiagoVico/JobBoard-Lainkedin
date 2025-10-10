@@ -18,28 +18,28 @@
         <!-- Profile modification form, hidden/shown by button -->
         <div class="user-menu" id="profileMenu">
             <h3>Modify Your Profile</h3>
-            <form id="profileForm" method="POST">
+            <form id="profileForm" method="POST" enctype="multipart/form-data">
                 <!-- Name input -->
                 <label for="name">Name</label>
-                <input type="text" id="name" name="name" maxlength="100" required>
+                <input type="text" id="name" name="name" maxlength="100">
 
                 <!-- Residence address input -->
                 <label for="residenceAddress">Residence Address</label>
-                <input type="text" id="residenceAddress" name="residenceAddress" maxlength="200" required>
+                <input type="text" id="residenceAddress" name="residenceAddress" maxlength="200" >
 
                 <!-- Phone number input -->
                 <label for="phoneNumber">Phone Number</label>
-                <input type="tel" id="phoneNumber" name="phoneNumber" maxlength="15" pattern="[0-9]{10,15}" placeholder="e.g., +1234567890" required>
+                <input type="tel" id="phoneNumber" name="phoneNumber" maxlength="15" pattern="[0-9]{10,15}" placeholder="e.g., +1234567890" >
 
                 <!-- CV upload -->
                 <label for="cv">Upload CV (PDF only)</label>
-                <input type="file" id="cv" name="cv" accept=".pdf" required>
+                <input type="file" id="cv" name="cv" accept=".pdf" >
 
                 <!-- Skills dropdown -->
                 <label for="skills">Skills (max 200 characters)</label>
                 <div class="dropdown-container">
                     <input type="text" class="skills-search" id="skillsSearch" placeholder="Search or select skills...">
-                    <input type="hidden" id="skills" name="skills" maxlength="200" required>
+                    <input type="hidden" id="skills" name="skills" maxlength="200" >
                     <div class="dropdown-menu" id="skillsMenu">
                         <div class="dropdown-item" data-value="JavaScript">JavaScript</div>
                         <div class="dropdown-item" data-value="Python">Python</div>

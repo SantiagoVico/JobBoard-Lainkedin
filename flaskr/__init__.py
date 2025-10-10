@@ -1,5 +1,5 @@
 import os
-from flask import jsonify, flash, Flask, request,render_template, redirect, url_for, make_response
+from flask import jsonify, flash, Flask, request,render_template, redirect, url_for, make_response, send_file
 import mysql.connector
 from flask_bcrypt import Bcrypt
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -9,6 +9,7 @@ from datetime import datetime,timezone,timedelta
 from functools import wraps
 from datetime import datetime
 from dotenv import load_dotenv
+from io import BytesIO
 
 #INITIALIZE CONNECTION TO DB AND ENCRYPTION
 bcrypt = Bcrypt()
@@ -66,6 +67,26 @@ def create_app(test_config=None):
 
         return decorated
 
+    #DOWNLOAD FILE
+    def download(user):
+        user_id = user[0][0]
+        download_cv_query = """SELECT cv FROM user WHERE id=%s;"""
+        cursor.execute(download_cv_query, (user_id,))
+        cv = cursor.fetchall()
+        con.commit()
+        downloadname = str(user[0][1]) +"_"+str(user[0][2]) +".pdf"
+        return send_file(BytesIO(cv[0][0]),download_name=downloadname, as_attachment=True)
+    #UPDATE
+
+    #GET
+
+    #DELETE 
+
+    #APPLY JOB
+
+    #CHECK IF EXISTING IN DB
+
+
     #HOME PAGE
     @app.route('/',methods=['GET','POST'])
     def home():
@@ -122,7 +143,7 @@ def create_app(test_config=None):
                         cursor.execute(query_public_id ,(id[2],))
                         user_public_id = cursor.fetchall()
                         token = jwt.encode({'public_id': user_public_id, 'exp': datetime.now(timezone.utc) + timedelta(hours=1)},app.config['SECRET_KEY'], algorithm="HS256")
-                        response = make_response(redirect('http://127.0.0.1:5000/profile'))
+                        response = make_response(redirect('http://127.0.0.1:5000/user'))
                         response.set_cookie('jwt_token', token)
                         return response
                     #IF NO MATCH SHOW ERROR MESSAGE
@@ -258,10 +279,22 @@ def create_app(test_config=None):
 
     
     #PROFILE PAGE FOR USER
-    @app.route('/profile',methods=['GET','POST'])
+    @app.route('/user',methods=['GET','POST'])
     @token_required
     def profile(current_user) :
-        return current_user        
+        if con :
+            user = current_user[0][0]
+            if request.method=='POST' :
+                cursor=con.cursor()
+                file = request.files['cv']
+                cv=file.read()
+                add_cv_query = """UPDATE user SET cv=%s WHERE id = %s;"""
+                cursor.execute(add_cv_query, (cv,user))
+                con.commit()
+                return render_template('user.html')
+            return render_template('user.html')   
+        else :
+            return jsonify({"message":"Failed to connect to database"}),500     
 
     #RUN APP
     if __name__ == '__main__':
