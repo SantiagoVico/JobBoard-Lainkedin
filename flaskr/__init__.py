@@ -44,7 +44,7 @@ def create_app(test_config=None):
         os.makedirs(app.instance_path)
     except OSError:
         pass
-
+    
     #INITIALIZE FUNCTION THAT'LL BE CALLED WHEN LOGED IN USER ARE REQUIRED
     def token_required(f):
         @wraps(f)
@@ -69,38 +69,120 @@ def create_app(test_config=None):
 
     #DOWNLOAD FILE
     def download(user):
-        user_id = user[0][0]
-        download_cv_query = """SELECT cv FROM user WHERE id=%s;"""
-        cursor.execute(download_cv_query, (user_id,))
-        cv = cursor.fetchall()
-        con.commit()
-        downloadname = str(user[0][1]) +"_"+str(user[0][2]) +".pdf"
-        return send_file(BytesIO(cv[0][0]),download_name=downloadname, as_attachment=True)
-    #UPDATE
+        if con :
+            cursor=con.cursor()
+            user_id = user[0][0]
+            download_cv_query = """SELECT cv FROM user WHERE id=%s;"""
+            cursor.execute(download_cv_query, (user_id,))
+            cv = cursor.fetchall()
+            con.commit()
+            downloadname = str(user[0][1]) +"_"+str(user[0][2]) +".pdf"
+            return send_file(BytesIO(cv[0][0]),download_name=downloadname, as_attachment=True)
+        else :
+            return render_template('failedconnexion.html')
+    
+    #GET ALL APLICANTS
+    def getapplicants(id_adv) :
+        if con :
+            cursor=con.cursor()
+            get_applicant_query ="""SELECT * FROM jobapp WHERE id_adv=%s"""
+            cursor.execute(get_applicant_query, (id_adv,))
+            id_applicants = cursor.fetchall()
 
-    #GET
+            get_applicants_data_query = """SELECT name,lastname,email,cv FROM user WHERE id=%s"""
+            applicants_data = []
+            for i in range(len(id_applicants[0])) :
+                cursor.execute(get_applicants_data_query, (id_applicants[0][i],))
+                applicants_data.append(cursor.fetchall()[0])
+            con.commit()
+        return applicants_data
 
     #DELETE 
-
+    def delete(id, type):
+        get_id_query = ""
+        query_delete = ""
+        query_delete_job_app=""
+        if con :
+            if type == 'advertisement':
+                get_id_query = """DESCRIBE advertisement;"""
+                query_delete = """DELETE FROM advertisement WHERE id_adv=%s;"""
+                query_delete_job_app="""DELETE FROM jobapp WHERE id_adv=%s;"""
+            if type == 'user' :
+                get_id_query = """DESCRIBE user;"""
+                query_delete = """DELETE FROM user WHERE id=%s;"""
+                query_delete_job_app="""DELETE FROM jobapp WHERE id_people=%s;"""
+            
+            cursor=con.cursor()
+            cursor.execute(get_id_query, ())
+            cursor.execute(query_delete, (id,))
+            cursor.execute(query_delete_job_app, (id,))
+            con.commit()
+    
     #APPLY JOB
+    def apply (id_user,id_job) :
+        if con :
+            cursor=con.cursor()
+            job_application_query ="""INSERT INTO jobapp (id_people,id_adv) VALUES (%s,%s)"""
+            cursor.execute(job_application_query, (id_user,id_job))
+            con.commit()
 
-    #CHECK IF EXISTING IN DB
-
+    #SEARCH BAR
+    def searchbarfunc(content) :
+        if con :
+            if str(content)!= "None":
+                cursor = con.cursor()
+                keyword = content.split()
+                get_job_query = """SELECT id_adv,title,location,description,skills_needed, contract_type id_company FROM advertisement WHERE checked='yes'"""
+                cursor.execute(get_job_query)
+                job = cursor.fetchall()
+                compatible_job = []
+                for i in range (len(keyword)) :
+                    for j in range (len(job)) :
+                        for k in range(len(job[j])) :
+                            if keyword[i] in job[j][k] :
+                                compatible_job.append(job[j][0])
+                                break
+                return compatible_job
+            else :
+                return []
+        else :
+            return []
+        
+    #FetchJob
+    def fetch_job_func(id=[]):
+        fetch_job = []
+        cursor = con.cursor()
+        if id==[] :
+            fetch_job_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='yes';"""
+            cursor.execute(fetch_job_query)
+            fetch_job.append(cursor.fetchall())
+            con.commit()
+            return fetch_job
+        else :
+            fetch_job_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='yes' and id_adv=%s ;"""
+            for i in range(len(id)) :
+                cursor.execute(fetch_job_query)
+                fetch_job.append(cursor.fetchall())
+                con.commit()
+            return fetch_job
 
     #HOME PAGE
     @app.route('/',methods=['GET','POST'])
     def home():
         if con:
-            #DISPLAY JOBS
-            fetch_job = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='yes';"""
-            cursor.execute(fetch_job)
-            fetch_job = cursor.fetchall()
             #IF BUTTON PUSHED
-            if request.method=='POST':
+            cursor = con.cursor()
+            searchbar = request.form.get('searchbar')
+            print(searchbar)
+            id_job = searchbarfunc (searchbar)
+            fetch_job = fetch_job_func(id_job)[0]
+            if request.method=='POST':            
                 loginbutton = request.form.get('login')
                 #CHECK IF LOGIN
                 if loginbutton == "login" :
                     return redirect("http://127.0.0.1:5000/login")
+                else :
+                    return render_template('home.html', info_job=fetch_job)
             return render_template('home.html', info_job=fetch_job)
         else :
             return jsonify({"message":"Failed to connect to database"}),500
@@ -118,6 +200,7 @@ def create_app(test_config=None):
             confirm=request.form.get('confirmPasswordInput') 
             id = [firstname,lastname,email]
             signinbutton = request.form.get('SignUpInButton')
+            creation_date = datetime.now()
 
             #IF PASSWORD NOT EMPTY, CRYPT IT
             if password != "" :
@@ -138,7 +221,7 @@ def create_app(test_config=None):
                     cursor.execute(check_password, (id[2],))
                     db_hashed_password = cursor.fetchall()
                     #IF MATCH IN DB, CREATE JWT TOKEN AND REDIRECT TO PROFILE
-                    if exist != [] or hashed_password==db_hashed_password:
+                    if exist != [] and hashed_password==db_hashed_password:
                         query_public_id = """SELECT public_id FROM user WHERE email=%s"""
                         cursor.execute(query_public_id ,(id[2],))
                         user_public_id = cursor.fetchall()
@@ -161,9 +244,10 @@ def create_app(test_config=None):
                             exist = cursor.fetchall()
                             public_id = str(uuid.uuid4())
                             id.append(public_id)
+                            id.append(creation_date)
                             #CHECK IF DOES NOT ALREADY EXIST
                             if (exist == [] and confirm == password) :
-                                insert_query="""INSERT INTO user (name,lastname,email,password, public_id) VALUES(%s,%s,%s,%s,%s)"""
+                                insert_query="""INSERT INTO user (name,lastname,email,password, public_id,date_creation,checked) VALUES(%s,%s,%s,%s,%s,%s,no)"""
                                 cursor.execute(insert_query, id)
                                 con.commit()
                                 cursor.close()
