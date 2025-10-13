@@ -184,7 +184,6 @@ def create_app(test_config=None):
                 #CHECK IF LOGOUT
                 if loginbutton == "logout" :
                     try:
-                        print("test")
                         response = make_response(redirect('http://127.0.0.1:5000/'))
                         response.set_cookie('jwt_token', '', expires=0)
                         return response
@@ -226,22 +225,35 @@ def create_app(test_config=None):
                     cursor.execute(check_exist, (id[2],))
                     exist = cursor.fetchall()
                     #CHECK IF PASSWORD MATCH
-                    check_password ="""SELECT password FROM user WHERE email=%s"""
-                    cursor.execute(check_password, (id[2],))
-                    db_hashed_password = cursor.fetchall()[0]
-                    db_hashed_password = db_hashed_password[0]
+                    if exist!=[] :
+                        check_password ="""SELECT password FROM user WHERE email=%s"""
+                        cursor.execute(check_password, (id[2],))
+                        db_hashed_password = cursor.fetchall()[0]
+                        db_hashed_password = db_hashed_password[0]
                     #IF MATCH IN DB, CREATE JWT TOKEN AND REDIRECT TO PROFILE
-                    if check_password_hash(db_hashed_password,password):
-                        query_public_id = """SELECT public_id FROM user WHERE email=%s"""
-                        cursor.execute(query_public_id ,(id[2],))
-                        user_public_id = cursor.fetchall()
-                        token = jwt.encode({'public_id': user_public_id, 'exp': datetime.now(timezone.utc) + timedelta(hours=1)},app.config['SECRET_KEY'], algorithm="HS256")
-                        response = make_response(redirect('http://127.0.0.1:5000/user'))
-                        response.set_cookie('jwt_token', token)
-                        return response
+                        if check_password_hash(db_hashed_password,password) :
+                            query_public_id = """SELECT public_id FROM user WHERE email=%s"""
+                            cursor.execute(query_public_id ,(id[2],))
+                            user_public_id = cursor.fetchall()
+
+                            query_type = """SELECT type_user FROM user WHERE email=%s"""
+                            cursor.execute(query_type ,(id[2],))
+                            user_type = cursor.fetchall()[0][0]
+                            token = jwt.encode({'public_id': user_public_id, 'exp': datetime.now(timezone.utc) + timedelta(hours=1)},app.config['SECRET_KEY'], algorithm="HS256")
+                        
+                            if user_type == "admin":
+                                response = make_response(redirect('http://127.0.0.1:5000/admin'))
+                            elif user_type=="comp" :
+                                response = make_response(redirect('http://127.0.0.1:5000/company'))
+                            else :
+                                response = make_response(redirect('http://127.0.0.1:5000/user'))
+                            response.set_cookie('jwt_token', token)
+                            return response
                     #IF NO MATCH SHOW ERROR MESSAGE
+                        else :
+                            flash("Incorrect email or password")
                     else :
-                        flash("Incorrect email or password")
+                            flash("Incorrect email or password")
                 #IF EMAIL OR PASSWORD EMPTY, SHOW ERROR MESSAGE
                 elif signinbutton=='SignIn' :
                     flash("Incorrect email or password")
@@ -259,9 +271,15 @@ def create_app(test_config=None):
                             if (exist == [] and confirm == password) :
                                 insert_query="""INSERT INTO user (name,lastname,email,password, public_id,date_creation,checked) VALUES(%s,%s,%s,%s,%s,%s,'no')"""
                                 cursor.execute(insert_query, id)
+                                query_public_id = """SELECT public_id FROM user WHERE email=%s"""
+                                cursor.execute(query_public_id ,(id[2],))
+                                user_public_id = cursor.fetchall()
+                                token = jwt.encode({'public_id': user_public_id, 'exp': datetime.now(timezone.utc) + timedelta(hours=1)},app.config['SECRET_KEY'], algorithm="HS256")
+                                response = make_response(redirect('http://127.0.0.1:5000/user'))
+                                response.set_cookie('jwt_token', token)
                                 con.commit()
                                 cursor.close()
-                                return redirect("http://127.0.0.1:5000/")
+                                return response
                             #DISPLAY ERROR MESSAGE IF EXIST
                             elif (exist!= []) :
                                 flash("Email already exists!")
