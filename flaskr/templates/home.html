@@ -12,12 +12,13 @@
         </ul>
         <form method="POST">
             <div>
-                <button type="submit" name="login" value="login">Login</button>
+                <button type="submit" name="loginout" value="login">Login</button>
+                <button type="submit" name="loginout" value="logout">Logout</button>
             </div>
         </form>
     </nav>
     <div class="navbarHolder">
-        <input type = "text" placeholder="Search.. (notWorkingbtw)" class="search-bar" name ='searchbar'>
+        <input type = "text" placeholder="Search.. " class="search-bar" name ='searchbar'>
     </div>
     </header>
     <body>
@@ -44,6 +45,7 @@
                 <button class="learn-more-btn">Learn More</button>
             </div>
             {% endfor %}
+            
         </div>
         <script src="../static/AboutButton.js"></script>
         <script src="../static/searchBar.js"></script>

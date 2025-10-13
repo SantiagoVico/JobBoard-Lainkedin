@@ -1,5 +1,5 @@
 import os
-from flask import jsonify, flash, Flask, request,render_template, redirect, url_for, make_response, send_file
+from flask import jsonify, flash, Flask, request,render_template, redirect, make_response, send_file
 import mysql.connector
 from flask_bcrypt import Bcrypt
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -45,6 +45,19 @@ def create_app(test_config=None):
     except OSError:
         pass
     
+    #Logout 
+    def logout():
+        token = request.cookies.get('jwt_token')
+        if not token:
+            return jsonify({'message': 'Token is missing!'}), 401
+
+        try:
+            
+            return redirect("http://127.0.0.1:5000/")
+            
+        except:
+            return jsonify({'message': 'Token is invalid!'}), 401
+
     #INITIALIZE FUNCTION THAT'LL BE CALLED WHEN LOGED IN USER ARE REQUIRED
     def token_required(f):
         @wraps(f)
@@ -173,14 +186,17 @@ def create_app(test_config=None):
             #IF BUTTON PUSHED
             cursor = con.cursor()
             searchbar = request.form.get('searchbar')
-            print(searchbar)
             id_job = searchbarfunc (searchbar)
             fetch_job = fetch_job_func(id_job)[0]
             if request.method=='POST':            
-                loginbutton = request.form.get('login')
+                loginbutton = request.form.get('loginout')
                 #CHECK IF LOGIN
                 if loginbutton == "login" :
                     return redirect("http://127.0.0.1:5000/login")
+                #CHECK IF LOGOUT
+                if loginbutton == "logout" :
+                    logout()
+                    return redirect("http://127.0.0.1:5000/")
                 else :
                     return render_template('home.html', info_job=fetch_job)
             return render_template('home.html', info_job=fetch_job)
@@ -204,7 +220,7 @@ def create_app(test_config=None):
 
             #IF PASSWORD NOT EMPTY, CRYPT IT
             if password != "" :
-                hashed_password = bcrypt.generate_password_hash(password)
+                hashed_password = generate_password_hash(password)
                 id.append(hashed_password)
 
             #IF CONNECTION TO DB
@@ -219,9 +235,10 @@ def create_app(test_config=None):
                     #CHECK IF PASSWORD MATCH
                     check_password ="""SELECT password FROM user WHERE email=%s"""
                     cursor.execute(check_password, (id[2],))
-                    db_hashed_password = cursor.fetchall()
+                    db_hashed_password = cursor.fetchall()[0]
+                    db_hashed_password = db_hashed_password[0]
                     #IF MATCH IN DB, CREATE JWT TOKEN AND REDIRECT TO PROFILE
-                    if exist != [] and hashed_password==db_hashed_password:
+                    if check_password_hash(db_hashed_password,password):
                         query_public_id = """SELECT public_id FROM user WHERE email=%s"""
                         cursor.execute(query_public_id ,(id[2],))
                         user_public_id = cursor.fetchall()
@@ -236,7 +253,7 @@ def create_app(test_config=None):
                 elif signinbutton=='SignIn' :
                     flash("Incorrect email or password")
                 #IF SignUp BUTTON PRESSED
-                else :
+                if signinbutton=='SignUp' :
                     try:
                         if firstname!= "" and lastname!="" and email!="" and password!="":
                             check_exist = """SELECT * FROM user WHERE email=%s;"""
@@ -247,7 +264,7 @@ def create_app(test_config=None):
                             id.append(creation_date)
                             #CHECK IF DOES NOT ALREADY EXIST
                             if (exist == [] and confirm == password) :
-                                insert_query="""INSERT INTO user (name,lastname,email,password, public_id,date_creation,checked) VALUES(%s,%s,%s,%s,%s,%s,no)"""
+                                insert_query="""INSERT INTO user (name,lastname,email,password, public_id,date_creation,checked) VALUES(%s,%s,%s,%s,%s,%s,'no')"""
                                 cursor.execute(insert_query, id)
                                 con.commit()
                                 cursor.close()
@@ -276,7 +293,7 @@ def create_app(test_config=None):
     @app.route('/admin', methods=['GET','POST'])
     @token_required
     def admin(current_user) :
-        type_user = current_user[0][9]
+        type_user = current_user[0][8]
         #CHECK IF USER IS ADMIN
         if type_user == 'admin' :
             if con :
@@ -303,7 +320,7 @@ def create_app(test_config=None):
     @token_required
     def company(current_user) :
         if con :
-            type_user = current_user[0][9]
+            type_user = current_user[0][8]
             #CHECK IF USER IS ADMIN OR COMPANY
             if type_user == 'admin' or type_user == 'comp':
                 cursor=con.cursor()
