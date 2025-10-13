@@ -313,27 +313,28 @@ textarea {
 /*#region Search Bar*/
 .navbarHolder{
     position: fixed;
-    top: 0;
-    width: 100%;
+    left: 24vw;
+    top: 3vh;
+    padding: 1vh 1vw;
+    height: 5vh;
+    width: 50vw;
     background-color: #EFEAE4;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
 }
 .search-bar {
-    position: fixed;
-    width: 50vw;
+    position: relative;
+    float: center;
     height: 5vh;
-    margin: 0 25vw;
+    margin: -3vh auto;
+    right: 4px;
     display: block;
     border: 2px solid #B9936C;
-    border-radius: 4px;
     font-size: 16px;
     transition: all 0.2s ease-in-out;
 }
 
 .search-bar:focus {
-    width: 60vw;
-    height: 6vh;
-    margin: 0 20vw;
+    height: 5vh;
     border-color: #8883DC;
     box-shadow: 0 0 5px rgba(136, 131, 220, 0.3);
     outline: none;
@@ -342,6 +343,17 @@ textarea {
 .temporarySpacer {
     height: 7vh;
 }
-
-
+.overlinedButton {
+    align-self: right;
+    right: 2.5vh;
+    background-color: transparent;
+    border: none;
+    text-decoration: underline;
+    text-decoration-color: #B9936C;
+    text-decoration-thickness: 2.5px;
+    font-size: 2vh;
+}
+.navForm{
+    padding-right: 2.5vw;
+}
 /*#endregion Search*/
