@@ -47,13 +47,12 @@ def create_app(test_config=None):
     
     #Logout 
     def logout():
-        token = request.cookies.get('jwt_token')
-        if not token:
-            return jsonify({'message': 'Token is missing!'}), 401
-
         try:
-            
-            return redirect("http://127.0.0.1:5000/")
+            token = request.cookies.get('jwt_token')
+            token = jwt.encode({'public_id': "",'exp' : "0"},app.config['SECRET_KEY'], algorithm="HS256")
+            response = make_response(redirect('http://127.0.0.1:5000/'))
+            response.set_cookie('jwt_token', token)
+            return response
             
         except:
             return jsonify({'message': 'Token is invalid!'}), 401
