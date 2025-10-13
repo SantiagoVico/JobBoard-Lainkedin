@@ -44,18 +44,7 @@ def create_app(test_config=None):
         os.makedirs(app.instance_path)
     except OSError:
         pass
-    
-    #Logout 
-    def logout():
-        try:
-            token = request.cookies.get('jwt_token')
-            token = jwt.encode({'public_id': "",'exp' : "0"},app.config['SECRET_KEY'], algorithm="HS256")
-            response = make_response(redirect('http://127.0.0.1:5000/'))
-            response.set_cookie('jwt_token', token)
-            return response
-            
-        except:
-            return jsonify({'message': 'Token is invalid!'}), 401
+        
 
     #INITIALIZE FUNCTION THAT'LL BE CALLED WHEN LOGED IN USER ARE REQUIRED
     def token_required(f):
@@ -194,8 +183,13 @@ def create_app(test_config=None):
                     return redirect("http://127.0.0.1:5000/login")
                 #CHECK IF LOGOUT
                 if loginbutton == "logout" :
-                    logout()
-                    return redirect("http://127.0.0.1:5000/")
+                    try:
+                        print("test")
+                        response = make_response(redirect('http://127.0.0.1:5000/'))
+                        response.set_cookie('jwt_token', '', expires=0)
+                        return response
+                    except:
+                        return jsonify({'message': 'Token is invalid!'}), 401
                 else :
                     return render_template('home.html', info_job=fetch_job)
             return render_template('home.html', info_job=fetch_job)
