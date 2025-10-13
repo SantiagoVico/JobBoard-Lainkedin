@@ -22,11 +22,19 @@
             <div class="job-title">{{row[0]}}</div>
             <div class="job-desc">{{row[4]}}</div>
             <button class="learn-more-btn">Learn More</button>
+            <form method ='POST'>
+                <button type="submit" id={{row[14]}} name={{row[14]}} value="yes">Valid</button>
+                <button type="submit" id={{row[14]}} name={{row[14]}} value="no">Reject</button>
+            </form>
         </div>
         {% endfor %}
         {% for row in unchecked_skills %}
         <div class="job-ad">
             <div class="job-title">{{row[1]}}</div>
+            <form method ='POST'>
+                <button type="submit" name="valid" value="yes">Valid</button>
+                <button type="submit" name="valid" value="no">Reject</button>
+            </form>
         </div>
         {% endfor %}
     </div>

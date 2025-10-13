@@ -309,7 +309,7 @@ def create_app(test_config=None):
         if type_user == 'admin' :
             if con :
                 #FETCH ALL UNCHECKED JOB
-                fetch_job_unchecked_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='no';"""
+                fetch_job_unchecked_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE, id_owner, id_company, id_adv  FROM advertisement WHERE checked='no';"""
                 cursor.execute(fetch_job_unchecked_query, ())
                 fetch_job_unchecked = cursor.fetchall()
 
@@ -317,6 +317,20 @@ def create_app(test_config=None):
                 fetch_skills_unchecked_query = """SELECT * FROM SKILLS WHERE checked='no';"""
                 cursor.execute(fetch_skills_unchecked_query, ())
                 fetch_skills_unchecked = cursor.fetchall()
+                
+                if request.method == 'POST' :
+                    id_adv = ""
+                    check = ""
+                    for i in range (len(fetch_job_unchecked)) :
+                        validbutton = request.form.get(str(fetch_job_unchecked[i][14]))
+                        if validbutton != None :
+                            id_adv = fetch_job_unchecked[i][14]
+                            check = validbutton
+                    if id_adv !=  "" and check=="yes" :
+                        valid_query = """UPDATE advertisement SET checked='yes' WHERE id_adv=%s"""
+                        cursor.execute(valid_query, (id_adv,))
+                        return redirect('http://127.0.0.1:5000/admin')
+                
                 return render_template('admin.html',unchecked_job = fetch_job_unchecked, unchecked_skills = fetch_skills_unchecked)
             
             else :
