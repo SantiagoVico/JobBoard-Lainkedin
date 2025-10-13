@@ -15,7 +15,11 @@
         </form>
     </nav>
     <div class="navbarHolder">
-        <input type = "text" placeholder="Search.. " class="search-bar" name ='searchbar'>
+        <form method="POST">
+            <input type="hidden" name="form_type" value="search">
+            <input type = "text" placeholder="Search.. " class="" id ='searchbar' name='searchbar'>
+            <button type = "submit" class="">Test</button>
+        </form>
     </div>
     </header>
     <body>

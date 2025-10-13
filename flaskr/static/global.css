@@ -356,4 +356,7 @@ textarea {
 .navForm{
     padding-right: 2.5vw;
 }
+.invisible {
+    opacity:0;
+}
 /*#endregion Search*/

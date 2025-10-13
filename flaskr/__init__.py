@@ -138,9 +138,9 @@ def create_app(test_config=None):
                 job = cursor.fetchall()
                 compatible_job = []
                 for i in range (len(keyword)) :
-                    for j in range (len(job)) :
+                    for j in range (0,len(job)) :
                         for k in range(len(job[j])) :
-                            if keyword[i] in job[j][k] :
+                            if str(keyword[i]).lower() in str(job[j][k]).lower() :
                                 compatible_job.append(job[j][0])
                                 break
                 return compatible_job
@@ -160,9 +160,9 @@ def create_app(test_config=None):
             con.commit()
             return fetch_job
         else :
-            fetch_job_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='yes' and id_adv=%s ;"""
+            fetch_job_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='yes' and id_adv=%s;"""
             for i in range(len(id)) :
-                cursor.execute(fetch_job_query)
+                cursor.execute(fetch_job_query, (id[i],))
                 fetch_job.append(cursor.fetchall())
                 con.commit()
             return fetch_job
@@ -171,12 +171,9 @@ def create_app(test_config=None):
     @app.route('/',methods=['GET','POST'])
     def home():
         if con:
-            #IF BUTTON PUSHED
             cursor = con.cursor()
             searchbar = request.form.get('searchbar')
-            id_job = searchbarfunc (searchbar)
-            fetch_job = fetch_job_func(id_job)[0]
-            if request.method=='POST':            
+            if request.method=='POST':    
                 loginbutton = request.form.get('loginout')
                 #CHECK IF LOGIN
                 if loginbutton == "login" :
@@ -189,9 +186,16 @@ def create_app(test_config=None):
                         return response
                     except:
                         return jsonify({'message': 'Token is invalid!'}), 401
-                else :
-                    return render_template('home.html', info_job=fetch_job)
-            return render_template('home.html', info_job=fetch_job)
+        
+                if searchbar:
+                    id_job = searchbarfunc(searchbar)
+                    fetch_job = fetch_job_func(id_job)
+                    output = []
+                    for i in range(len(fetch_job)) :
+                        output.append(fetch_job[i][0])
+                    return render_template('home.html', info_job=output)
+
+            return render_template('home.html',info_job=fetch_job_func()[0])
         else :
             return jsonify({"message":"Failed to connect to database"}),500
     
