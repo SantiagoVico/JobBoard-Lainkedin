@@ -44,11 +44,15 @@
                 <div class="job-desc blablaLong">{{row[4]}}</div>
                 <div class="job-desc blablaLong">advantages: {{row[10]}}</div>
                 <button class="learn-more-btn">Learn More</button>
-                {% if row[15] %}
+                {% if row[15]==True and user!= "admin"%}
                     <div>Applied!</div>
-                    {% else %}
+                {% elif row[15]==False and user!="admin" %}
                     <form method="POST">
                         <button class="job-desc blablaLong learn-more-btn" name={{row[14]}} value="Apply">Apply</button>
+                    </form>
+                {% elif user=="admin" %}
+                    <form method="POST">
+                        <button class="job-desc blablaLong learn-more-btn" name={{row[14]}} value="Delete">Delete</button>
                     </form>
                 {% endif %}
             </div>

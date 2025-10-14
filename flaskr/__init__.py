@@ -105,16 +105,15 @@ def create_app(test_config=None):
         query_delete_job_app=""
         if con :
             if type == 'advertisement':
-                get_id_query = """DESCRIBE advertisement;"""
                 query_delete = """DELETE FROM advertisement WHERE id_adv=%s;"""
                 query_delete_job_app="""DELETE FROM jobapp WHERE id_adv=%s;"""
             if type == 'user' :
-                get_id_query = """DESCRIBE user;"""
                 query_delete = """DELETE FROM user WHERE id=%s;"""
                 query_delete_job_app="""DELETE FROM jobapp WHERE id_people=%s;"""
+                query_delete_adv = """DELETE FROM advertisement WHERE id_owner=%s;"""
+                cursor.execute(query_delete_adv, (id,))
             
             cursor=con.cursor()
-            cursor.execute(get_id_query, ())
             cursor.execute(query_delete, (id,))
             cursor.execute(query_delete_job_app, (id,))
             con.commit()
@@ -147,7 +146,7 @@ def create_app(test_config=None):
                 for i in range (len(keyword)) :
                     for j in range (0,len(job)) :
                         for k in range(len(job[j])) :
-                            if str(keyword[i]).lower() in str(job[j][k]).lower() :
+                            if str(keyword[i]).lower() in str(job[j][k]).lower() and job[j][0] not in compatible_job:
                                 compatible_job.append(job[j][0])
                                 break
                 return compatible_job
@@ -178,7 +177,6 @@ def create_app(test_config=None):
                 cursor.execute(fetch_job_query, (id[i],))
                 fetch_job.append(cursor.fetchall())
                 con.commit()
-            print(fetch_job)
             for i in range (len(fetch_job)):
                 fetch_company_query ="""SELECT name FROM user WHERE id=%s"""
                 cursor.execute(fetch_company_query, (fetch_job[i][0][12],))
@@ -198,6 +196,8 @@ def create_app(test_config=None):
             token = request.cookies.get('jwt_token')
             applied_job=[]
             output = []
+            type_user =""
+            #GET TOKEN
             if token !=None :
                 applied_job_query = """SELECT id_adv FROM jobapp WHERE id_people=%s"""
                 data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS256"])
@@ -206,6 +206,7 @@ def create_app(test_config=None):
                 cursor.execute(user_query, (tmp[0],))
                 current_user = cursor.fetchall()
                 cursor.execute(applied_job_query, (current_user[0][0],))
+                type_user=current_user[0][8]
                 tmp=cursor.fetchall()
                 for i in range (len(tmp)) :
                     applied_job.append(tmp[i][0])
@@ -223,22 +224,25 @@ def create_app(test_config=None):
                         return response
                     except:
                         return jsonify({'message': 'Token is invalid!'}), 401
+                    
+                #IF SEARCH BAR
                 searchbar = request.form.get('searchbar')
                 id_job = searchbarfunc(searchbar)
                 fetch_job = fetch_job_func(id_job)
                 if searchbar :
                     for i in range(len(fetch_job)) :
                         if fetch_job[i][0] not in output :
-                            output.append(fetch_job[i][0])
+                            output.append(list(fetch_job[i][0]))
                     for i in range(len(output)):
-                        if output[i][0] in applied_job :
+                        if output[i][14] in applied_job :
                             output[i].append(True)
                         else :
                             output[i].append(False)
-                    return render_template('home.html', info_job=output)
+                    return render_template('home.html', info_job=output,user=type_user)
                 
                 id_adv = ""
                 check = ""
+                #IF APPLY
                 for i in range (len(fetch_job[0])) :
                     validbutton = request.form.get(str(fetch_job[0][i][14]))
                     if validbutton != None :
@@ -250,7 +254,18 @@ def create_app(test_config=None):
                 
                 if id_adv !=  "" and check=="Apply" and token ==None:
                     return redirect('http://127.0.0.1:5000/login')
-            
+                
+                #IF DELETE
+                for i in range (len(fetch_job[0])) :
+                    deletebutton = request.form.get(str(fetch_job[0][i][14]))
+                    if deletebutton == "Delete" :
+                        id_adv = fetch_job[0][i][14]
+                        check = deletebutton
+                if id_adv !=  "" and check=="Delete" and token !=None:
+                    delete (id_adv,"advertisement")
+                    return redirect('http://127.0.0.1:5000/')
+
+            #IF JOB IS APPLIED OR NOT
             output = fetch_job_func()[0]
             for i in range(len(output)):
                 if output[i][14] in applied_job :
@@ -261,7 +276,7 @@ def create_app(test_config=None):
                     tmp = list(output[i])
                     tmp.append(False)
                     output[i] = tmp
-            return render_template('home.html',info_job=output)
+            return render_template('home.html',info_job=output,user=type_user)
         else :
             return jsonify({"message":"Failed to connect to database"}),500
     
