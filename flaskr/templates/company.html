@@ -15,28 +15,28 @@
                     <!-- Display all post here -->
                 </div>
                 <div class="PostApplication">
-                    <h2>Create a job post :</h2>
+                    <h2>Create a job post:</h2>
                     <form id="newPostForm" autocomplete="" method="POST">
                 <!-- Job name input -->
-                <label for="name">Job title :</label>
+                <label for="name" class="job-desc">Job title:</label>
                 <input type="text" id="name" name="name" maxlength="100" required autocomplete=""><br><br>
 
                 <!-- Beginning date input -->
-                <label for="beginningDate">Beginning :</label>
+                <label for="beginningDate" class="job-desc">Beginning :</label>
                 <input type="date" id="beginningDate" name="beginningDate" required><br><br>
 
                 <!-- Location input -->
-                <label for="location">Location :</label>
+                <label for="location" class="job-desc">Location:</label>
                 <input type="text" id="location" name="location" maxlength="100" required><br><br>
 
                 <!-- Salary input -->
-                <label for="salary">Salary :</label>
+                <label for="salary" class="job-desc">Salary:</label>
                 <div class="salary-box">
                     <input class="hideInSignIn" type="text" id="minSalary" name="minSalary" required placeholder="Min $/year">
                     <input class="hideInSignIn" type="text" id="maxSalary" name="maxSalary" required placeholder="Max $/year">
                 </div><br>
                 <!-- Skills dropdown -->
-                <label for="skills">Skills :</label>
+                <label for="skills" class="job-desc">Skills:</label>
                 <div class="dropdown-container">
                     <input type="text" class="skills-search" id="skillsSearch" placeholder="Search or select skills...">
                     <input type="hidden" id="skills" name="skills" maxlength="200" required>
@@ -54,11 +54,11 @@
                 </div><br><br>
 
                 <!-- Job type input -->
-                <label for="jobType">Job Type</label>
+                <label for="jobType" class="job-desc">Job Type:</label>
                 <input type="text" id="jobType" name="jobType" maxlength="50" required><br><br>
 
                 <!-- Contract type input -->
-                <label for="contractType">Contract Type</label>
+                <label for="contractType" class="job-desc">Contract Type:</label>
                 <div class="dropdown-container">
                     <input type="text" class="skills-search" id="contractSearch" placeholder="Search or select contract type...">
                     <input type="hidden" id="contractType" name="contractType" maxlength="200" required>
@@ -79,7 +79,7 @@
 
 
                 <!-- Description textarea -->
-                <label for="description">Description (max 500 characters)</label>
+                <label for="description" class="job-desc">Description (max 500 characters)</label>
                 <textarea id="description" name="description" maxlength="500"></textarea>
                 <!-- Submit button -->
                 <button type='submit' class="learn-more-btn" id="submitbttn" name="submitbttn" value="submitbttn">Submit</button>
@@ -90,7 +90,17 @@
             <p>Company Name: {{ company_name }}</p>
             <p>Email: {{ email }}</p>
             <p>Total Job Posts: {{ total_posts }}</p>
-            <p>Total Applications Received: {{ total_applications }}</p>
+            <p>Total Applications Received: {{ total_applications }}</p><br>
+            <h2>Edit company informations</h2>
+            <form id="editProfileForm" autocomplete="" method="POST">
+                <input type="text" id="fieldArea" name="fieldArea" maxlength="100" placeholder="Field Area"><br><br>
+                <input type="text" id="companySize" name="companySize" maxlength="50" placeholder="Company Size"><br><br>
+                <input type="text" id="location" name="location" maxlength="100" placeholder="Location"><br><br>
+                <textarea id="description" name="description" maxlength="500" placeholder="Company Description (max 500 characters)"></textarea><br><br>
+
+                <button type='submit' class="learn-more-btn" id="editProfileBttn" name="editProfileBttn" value="editProfileBttn">Save Changes</button>
+            </form>
+
             <!-- Add more profile details as needed -->
         </div>
             </div>
