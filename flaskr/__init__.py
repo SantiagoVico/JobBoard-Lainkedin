@@ -133,9 +133,16 @@ def create_app(test_config=None):
             if str(content)!= "None":
                 cursor = con.cursor()
                 keyword = content.split()
-                get_job_query = """SELECT id_adv,title,location,description,skills_needed, contract_type id_company FROM advertisement WHERE checked='yes'"""
+                get_job_query = """SELECT id_adv,title,location,description,skills_needed, contract_type, id_owner FROM advertisement WHERE checked='yes' ORDER BY id_adv DESC;"""
                 cursor.execute(get_job_query)
                 job = cursor.fetchall()
+                for i in range (len(job)):
+                    fetch_company_query ="""SELECT name FROM user WHERE id=%s"""
+                    cursor.execute(fetch_company_query, (job[i][6],))
+                    comp = cursor.fetchall()[0][0]
+                    tmp = list(job[i])
+                    tmp[6] = comp
+                    job[i] = tuple(tmp)
                 compatible_job = []
                 for i in range (len(keyword)) :
                     for j in range (0,len(job)) :
@@ -154,25 +161,55 @@ def create_app(test_config=None):
         fetch_job = []
         cursor = con.cursor()
         if id==[] :
-            fetch_job_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='yes';"""
+            fetch_job_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE, id_owner, id_company, id_adv  FROM advertisement WHERE checked='yes' ORDER BY id_adv DESC;"""
             cursor.execute(fetch_job_query)
             fetch_job.append(cursor.fetchall())
             con.commit()
-            return fetch_job
+            for i in range (len(fetch_job[0])):
+                fetch_company_query ="""SELECT name FROM user WHERE id=%s"""
+                cursor.execute(fetch_company_query, (fetch_job[0][i][12],))
+                comp = cursor.fetchall()[0][0]
+                tmp = list(fetch_job[0][i])
+                tmp[12] = comp
+                fetch_job[0][i] = tuple(tmp)
         else :
-            fetch_job_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE id_owner, id_company  FROM advertisement WHERE checked='yes' and id_adv=%s;"""
+            fetch_job_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE, id_owner, id_company, id_adv FROM advertisement WHERE checked='yes' and id_adv=%s ORDER BY id_adv DESC;"""
             for i in range(len(id)) :
                 cursor.execute(fetch_job_query, (id[i],))
                 fetch_job.append(cursor.fetchall())
                 con.commit()
-            return fetch_job
+            print(fetch_job)
+            for i in range (len(fetch_job)):
+                fetch_company_query ="""SELECT name FROM user WHERE id=%s"""
+                cursor.execute(fetch_company_query, (fetch_job[i][0][12],))
+                comp = cursor.fetchall()[0][0]
+                tmp = list(fetch_job[i][0])
+                tmp[12] = comp
+                fetch_job[i][0] = tuple(tmp)
+
+        return fetch_job
 
     #HOME PAGE
     @app.route('/',methods=['GET','POST'])
     def home():
         if con:
             cursor = con.cursor()
-            searchbar = request.form.get('searchbar')
+            redirect('http://127.0.0.1:5000/')
+            token = request.cookies.get('jwt_token')
+            applied_job=[]
+            output = []
+            if token !=None :
+                applied_job_query = """SELECT id_adv FROM jobapp WHERE id_people=%s"""
+                data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS256"])
+                user_query = """SELECT * FROM user WHERE public_id=%s"""
+                tmp = data["public_id"][0]
+                cursor.execute(user_query, (tmp[0],))
+                current_user = cursor.fetchall()
+                cursor.execute(applied_job_query, (current_user[0][0],))
+                tmp=cursor.fetchall()
+                for i in range (len(tmp)) :
+                    applied_job.append(tmp[i][0])
+    
             if request.method=='POST':    
                 loginbutton = request.form.get('loginout')
                 #CHECK IF LOGIN
@@ -186,16 +223,45 @@ def create_app(test_config=None):
                         return response
                     except:
                         return jsonify({'message': 'Token is invalid!'}), 401
-        
-                if searchbar:
-                    id_job = searchbarfunc(searchbar)
-                    fetch_job = fetch_job_func(id_job)
-                    output = []
+                searchbar = request.form.get('searchbar')
+                id_job = searchbarfunc(searchbar)
+                fetch_job = fetch_job_func(id_job)
+                if searchbar :
                     for i in range(len(fetch_job)) :
-                        output.append(fetch_job[i][0])
+                        if fetch_job[i][0] not in output :
+                            output.append(fetch_job[i][0])
+                    for i in range(len(output)):
+                        if output[i][0] in applied_job :
+                            output[i].append(True)
+                        else :
+                            output[i].append(False)
                     return render_template('home.html', info_job=output)
-
-            return render_template('home.html',info_job=fetch_job_func()[0])
+                
+                id_adv = ""
+                check = ""
+                for i in range (len(fetch_job[0])) :
+                    validbutton = request.form.get(str(fetch_job[0][i][14]))
+                    if validbutton != None :
+                        id_adv = fetch_job[0][i][14]
+                        check = validbutton
+                if id_adv !=  "" and check=="Apply" and token !=None:
+                    apply (current_user[0][0],id_adv)
+                    return redirect('http://127.0.0.1:5000/')
+                
+                if id_adv !=  "" and check=="Apply" and token ==None:
+                    return redirect('http://127.0.0.1:5000/login')
+            
+            output = fetch_job_func()[0]
+            for i in range(len(output)):
+                if output[i][14] in applied_job :
+                    tmp = list(output[i])
+                    tmp.append(True)
+                    output[i] = tmp
+                else :
+                    tmp = list(output[i])
+                    tmp.append(False)
+                    output[i] = tmp
+            return render_template('home.html',info_job=output)
         else :
             return jsonify({"message":"Failed to connect to database"}),500
     
@@ -370,7 +436,8 @@ def create_app(test_config=None):
                         title=request.form.get('name')
                         beginingDate=request.form.get('beginningDate')
                         location=request.form.get('location')
-                        salary=request.form.get('salary')
+                        min_salary=request.form.get('minSalary')
+                        max_salary=request.form.get('maxSalary')
                         jobType = request.form.get('jobType')
                         contracttype = request.form.get('contract_selected')
                         description = request.form.get('description')
@@ -390,8 +457,8 @@ def create_app(test_config=None):
                             #SEND JOB OFFER UNCHECKED IN DB
                             date_post = datetime.now()
                             owner_id = current_user[0][0]
-                            id = [title,beginingDate,location,description,salary,skill,jobType,contracttype,date_post,owner_id,'No']
-                            insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE,post_date,id_owner,checked) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
+                            id = [title,beginingDate,location,description,min_salary,skill,jobType,contracttype,date_post,owner_id,'No', max_salary]
+                            insert_query="""INSERT INTO advertisement (title,begining_date,location,description,min_salary,skills_needed,job_title,contract_TYPE,post_date,id_owner,checked,max_salary) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"""
                             cursor.execute(insert_query, id)
                             con.commit()
                             cursor.close()

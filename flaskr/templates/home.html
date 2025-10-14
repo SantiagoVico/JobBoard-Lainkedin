@@ -8,7 +8,7 @@
     <header>
         <nav>
         <ul>
-            <li><a class="job-title" href="#">Lainkedin</a></li>
+            <li><a class="job-title" href="http://127.0.0.1:5000/">Lainkedin</a></li>
         </ul>
         <form class="navForm" method="POST">
                 <button class="overlinedButton" type="submit" name="loginout" value="login">Login</button>
@@ -16,9 +16,8 @@
     </nav>
     <div class="navbarHolder">
         <form method="POST">
-            <input type="hidden" name="form_type" value="search">
             <input type = "text" placeholder="Search.. " class="" id ='searchbar' name='searchbar'>
-            <button type = "submit" class="">Test</button>
+            <button type = "submit" name="search" value="search" class="invisible">Test</button>
         </form>
     </div>
     </header>
@@ -38,12 +37,20 @@
                 <div class="job-desc blablaLong">Job location: {{row[3]}}, starting the : {{row[1]}}</div>
                 <div class="jobTagsGrid">
                     <div class="job-desc blablaLong">Skills needed:</div>
-                    <div class="job-desc skillTags blablaLong">Super skill 1</div>
-                    <div class="job-desc skillTags blablaLong">Super skill 2</div>
+                    {% for skill in row[7].split(",") %}
+                    <div class="job-desc skillTags blablaLong">{{skill}}</div>
+                    {% endfor %}
                 </div>
                 <div class="job-desc blablaLong">{{row[4]}}</div>
                 <div class="job-desc blablaLong">advantages: {{row[10]}}</div>
                 <button class="learn-more-btn">Learn More</button>
+                {% if row[15] %}
+                    <div>Applied!</div>
+                    {% else %}
+                    <form method="POST">
+                        <button class="job-desc blablaLong learn-more-btn" name={{row[14]}} value="Apply">Apply</button>
+                    </form>
+                {% endif %}
             </div>
             {% endfor %}
             
