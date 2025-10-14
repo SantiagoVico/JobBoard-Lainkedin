@@ -152,6 +152,13 @@ input {
     border-radius: 4px;
     transition: all 0.2s ease-in-out;
 }
+.dropdown-container{
+    background-color: transparent;
+    border-color: #B9936C;
+    border-style: solid;
+    height: 2.8vh;
+    border-radius: 4px;
+}
 
 input:focus {
     height: 3vh;
@@ -360,3 +367,76 @@ textarea {
     opacity:0;
 }
 /*#endregion Search*/
+/*#endregion Search*/
+/*#region Sidebar*/
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 10vw;
+    row-gap: 3vh;
+    position: sticky;
+    top: 0;
+    left: 0;
+    background-color: #EFEAE4;
+    padding: 10vh 1vw;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+.sidebar button {
+    rotate: 90deg;
+
+    color: #fff;
+    background: #B9936CD9;
+    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+    border: none;
+    padding: 10px 20px;
+    margin: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.2s;
+}
+.sidebar button:hover {
+    background: #B9936C;
+}
+.sidebarNToggle
+{
+    display: flex;
+    flex-direction: row;
+}
+.sidebarToggle{
+    align-self: center;
+    height: 20vh;
+    background-color: #EFEAE4;
+    border: none;
+    border-radius: 4px;
+}
+.collapsed{
+    display: none;
+}
+.stickyOnSide{
+    position: fixed;
+    top: 25vh;
+    z-index: 100;
+}
+/*#endregion Sidebar*/
+/*#region Management Pages*/
+.centeredContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 5vh 15vw;
+}
+.salary-box{
+    display : flex;
+    flex-direction: row;
+    justify-content: left;
+}
+.salary-box input{
+    width: 40%;
+    margin-right: 2vw;
+}
+.invisible{
+    display: none;
+}
