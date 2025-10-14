@@ -437,3 +437,38 @@ textarea {
     display: none;
 }
 /*#endregion Management Pages*/
+/*#region Profile Page*/
+.editProfile{
+    position: fixed;
+    width: 70vw;
+    height: 60vh;
+    top: 15vh;
+    right: 15vw;
+    background-color: #EFEAE4;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+    padding: 1vh 1vw;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 1vh;
+}
+.editProfileForm{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 1vh;
+}
+.redbutton{
+    background-color: #FF6B6B;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.2s;
+}
+/*#endregion Profile Page*/
