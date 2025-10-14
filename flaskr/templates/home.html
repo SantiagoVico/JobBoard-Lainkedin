@@ -10,9 +10,15 @@
         <ul>
             <li><a class="job-title" href="http://127.0.0.1:5000/">Lainkedin</a></li>
         </ul>
+        {%if user == ""%}
         <form class="navForm" method="POST">
                 <button class="overlinedButton" type="submit" name="loginout" value="login">Login</button>
         </form>
+        {% else %}
+        <form class="navForm" method="POST">
+                <button class="overlinedButton" type="submit" name="MySpace" value={{user}}>My Space</button>
+        </form>
+        {%endif%}
     </nav>
     <div class="navbarHolder">
         <form method="POST">
@@ -44,9 +50,9 @@
                 <div class="job-desc blablaLong">{{row[4]}}</div>
                 <div class="job-desc blablaLong">advantages: {{row[10]}}</div>
                 <button class="learn-more-btn">Learn More</button>
-                {% if row[15]==True and user!= "admin"%}
+                {% if row[15]==True and user!= "admin" and user!= "comp"%}
                     <div>Applied!</div>
-                {% elif row[15]==False and user!="admin" %}
+                {% elif row[15]==False and user!="admin" and user!= "comp" %}
                     <form method="POST">
                         <button class="job-desc blablaLong learn-more-btn" name={{row[14]}} value="Apply">Apply</button>
                     </form>

@@ -264,6 +264,13 @@ def create_app(test_config=None):
                 if id_adv !=  "" and check=="Delete" and token !=None:
                     delete (id_adv,"advertisement")
                     return redirect('http://127.0.0.1:5000/')
+                
+                #IF MySPACE
+                MySpace = request.form.get('MySpace')
+                if MySpace == "admin" :
+                    return redirect('http://127.0.0.1:5000/admin')
+                elif MySpace == "comp" :
+                    return redirect('http://127.0.0.1:5000/company')
 
             #IF JOB IS APPLIED OR NOT
             output = fetch_job_func()[0]
