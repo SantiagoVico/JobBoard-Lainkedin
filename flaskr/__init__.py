@@ -514,6 +514,21 @@ def create_app(test_config=None):
                             print("Error:",e)
                             jsonify({"error":"Internal server"}),500
                         return redirect('http://127.0.0.1:5000/company')
+                    id_adv = ""
+                    for i in range (len(adv_owner)) :
+                        validbutton = request.form.get(str(adv_owner[i][0]))
+                        if validbutton != None :
+                            id_adv = adv_owner[i][0]
+                            check = validbutton
+                    if id_adv !=  "" and check=="Update" :
+                        url = "http://127.0.0.1:5000/company/update/" + str(id_adv)
+                        return redirect(url)
+                    if id_adv !=  "" and check=="Delete" :
+                        delete (id_adv,"advertisement")
+                        return redirect('http://127.0.0.1:5000/company')
+                    if id_adv !=  "" and check=="ManageApplication" :
+                        url = "http://127.0.0.1:5000/company/application/" + str(id_adv)
+                        webbrowser.open_new_tab(url)
                     
                     editprofile = request.form.get('editProfileBttn')
                     if editprofile == 'editProfileBttn':

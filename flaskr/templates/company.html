@@ -9,7 +9,7 @@
     <header>
         <nav>
         <ul>
-            <li><a class="job-title" href="#">Lainkedin</a></li>
+            <li><a class="job-title" href="http://127.0.0.1:5000/">Lainkedin</a></li>
         </ul>
         <button class="overlinedButton navForm mySpaceButton" type="button" name="logout" value="logout">Logout</button>
     </nav>
@@ -28,9 +28,9 @@
                         <div class="job-title">{{row[1]}}</div>
                         <div class="job-desc">{{row[4]}}</div>
                         <form class="salary-box" method="POST">
-                            <button class="learn-more-btn" name={{row[0]}} value="Update">Update advertisement</button>
-                            <button class="learn-more-btn blablaLong" name={{row[0]}} value="ManageApplication">Manage Applications</button><br>
-                            <button class="redbutton" name={{row[0]}} value="Delete">Delete advertisement</button>
+                            <button type="submit" class="learn-more-btn" name={{row[0]}} value="Update">Update advertisement</button>
+                            <button type="submit" class="learn-more-btn blablaLong" name={{row[0]}} value="ManageApplication">Manage Applications</button><br>
+                            <button type="submit" class="redbutton" name={{row[0]}} value="Delete">Delete advertisement</button>
                         </form>
                     </div>
                     {% endfor %}
