@@ -467,6 +467,14 @@ def create_app(test_config=None):
                 name_owner = cursor.fetchall()[0][0]
                 #GET ALL JOB POSTED BY THIS USER
                 if request.method=='POST':
+                    logoutbttn = request.form.get('logout')
+                    if logoutbttn == 'logout':
+                        try:
+                            response = make_response(redirect('http://127.0.0.1:5000/'))
+                            response.set_cookie('jwt_token', '', expires=0)
+                            return response
+                        except:
+                            return jsonify({'message': 'Token is invalid!'}), 401
                     submitbttn = request.form.get('submitbttn')
                     if submitbttn == 'submitbttn':
                         #GET ALL DATA FROM FORM

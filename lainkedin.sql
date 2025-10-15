@@ -24,10 +24,10 @@ DROP TABLE IF EXISTS `SKILLS`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `SKILLS` (
   `id_skill` int NOT NULL AUTO_INCREMENT,
-  `skill` varchar(10) DEFAULT NULL,
+  `skill` varchar(50) DEFAULT NULL,
   `checked` varchar(3) DEFAULT NULL,
   PRIMARY KEY (`id_skill`)
-) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -36,7 +36,7 @@ CREATE TABLE `SKILLS` (
 
 LOCK TABLES `SKILLS` WRITE;
 /*!40000 ALTER TABLE `SKILLS` DISABLE KEYS */;
-INSERT INTO `SKILLS` VALUES (1,'JavaScript','yes'),(2,'Python','yes'),(3,'Java','yes'),(4,'SQL','yes'),(5,'HTML','yes'),(6,'CSS','yes'),(7,'React','yes'),(8,'Node.js','yes'),(9,'Git','yes'),(10,'AWS','yes'),(31,'Mysql','no'),(32,'C','no'),(33,'MariaDB','no'),(34,'Drive','no');
+INSERT INTO `SKILLS` VALUES (1,'JavaScript','yes'),(2,'Python','yes'),(3,'Java','yes'),(4,'SQL','yes'),(5,'HTML','yes'),(6,'CSS','yes'),(7,'React','yes'),(8,'Node.js','yes'),(9,'Git','yes'),(10,'AWS','yes'),(31,'Mysql','no'),(32,'C','no'),(33,'MariaDB','no'),(34,'Drive','no'),(35,'Unreal Engine 5','no');
 /*!40000 ALTER TABLE `SKILLS` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -66,7 +66,7 @@ CREATE TABLE `advertisement` (
   `error_message` varchar(100) DEFAULT NULL,
   `contract_TYPE` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id_adv`)
-) ENGINE=InnoDB AUTO_INCREMENT=80 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=82 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -75,7 +75,7 @@ CREATE TABLE `advertisement` (
 
 LOCK TABLES `advertisement` WRITE;
 /*!40000 ALTER TABLE `advertisement` DISABLE KEYS */;
-INSERT INTO `advertisement` VALUES (71,'Data engineer (F/H)','2025-10-01','2025-10-13','Paris',NULL,'Come to our awesome company comp1. You need to be rigorous.',NULL,NULL,'SQL, Java','Data engineer',23,NULL,NULL,'No',NULL,'CDI'),(72,'Full stack dev (F/H)','2025-11-01','2025-10-13','Belfort',NULL,'Come to our awesome company comp1. You need to be creative.',NULL,NULL,'Java, C','Full stack dev',23,NULL,NULL,'No',NULL,'Stage'),(73,'Web dev (F/H)','2025-12-01','2025-10-13','Strasbourg',NULL,'Come to our awesome company comp1. You need to be polyvalent.',NULL,NULL,'Node.js, JavaScript','Web dev',23,NULL,NULL,'No',NULL,'Apprenticeship'),(74,'Data engineer (F/H)','2025-12-01','2025-10-13','Strasbourg',NULL,'Come to our awesome company comp2! you need to be polyvalent.',NULL,NULL,'React, SQL','Data engineer',24,NULL,NULL,'No',NULL,'Work-study'),(75,'Full stack dev (F/H)','2025-10-01','2025-10-13','Belfort',NULL,'Come to our company comp2. you need to be polyvalent.',NULL,NULL,'C, Java','Full stack dev',24,NULL,NULL,'No',NULL,'Part-time'),(76,'Web dev (F/H)','2025-11-01','2025-10-13','Paris',NULL,'Come to our awesome company comp2. You need to be creative.',NULL,NULL,'React, AWS','Web dev',24,NULL,NULL,'No',NULL,'CDI'),(77,'Data engineer (F/H)','2025-10-01','2025-10-13','Troyes',NULL,'Come to our wonderful company comp3! You need to have leadership.',NULL,NULL,'MariaDB, AWS','Data engineer',25,NULL,NULL,'No',NULL,'Work-study'),(78,'IA engineer (F/H)','2025-11-01','2025-10-13','Bordeaux',NULL,'Come to our awesome company comp3! you need to be social.',NULL,NULL,'AWS, Python','IA Engineer',25,NULL,NULL,'No',NULL,'CDD'),(79,'Dev cloud (F/H)','2026-01-01','2025-10-13','Saint Dizier',NULL,'Come to our awesome company comp3! you need to be smart.',NULL,NULL,'AWS, Drive','Dev cloud',25,NULL,NULL,'No',NULL,'CDI');
+INSERT INTO `advertisement` VALUES (71,'Data engineer (F/H)','2025-10-01','2025-10-13','Paris',NULL,'Come to our awesome company comp1. You need to be rigorous.',NULL,NULL,'SQL, Java','Data engineer',23,NULL,NULL,'yes',NULL,'CDI'),(72,'Full stack dev (F/H)','2025-11-01','2025-10-13','Belfort',NULL,'Come to our awesome company comp1. You need to be creative.',NULL,NULL,'Java, C','Full stack dev',23,NULL,NULL,'yes',NULL,'Stage'),(73,'Web dev (F/H)','2025-12-01','2025-10-13','Strasbourg',NULL,'Come to our awesome company comp1. You need to be polyvalent.',NULL,NULL,'Node.js, JavaScript','Web dev',23,NULL,NULL,'yes',NULL,'Apprenticeship'),(74,'Data engineer (F/H)','2025-12-01','2025-10-13','Strasbourg',NULL,'Come to our awesome company comp2! you need to be polyvalent.',NULL,NULL,'React, SQL','Data engineer',24,NULL,NULL,'yes',NULL,'Work-study'),(75,'Full stack dev (F/H)','2025-10-01','2025-10-13','Belfort',NULL,'Come to our company comp2. you need to be polyvalent.',NULL,NULL,'C, Java','Full stack dev',24,NULL,NULL,'yes',NULL,'Part-time'),(77,'Data engineer (F/H)','2025-10-01','2025-10-13','Troyes',NULL,'Come to our wonderful company comp3! You need to have leadership.',NULL,NULL,'MariaDB, AWS','Data engineer',25,NULL,NULL,'yes',NULL,'Work-study'),(78,'IA engineer (F/H)','2025-11-01','2025-10-13','Bordeaux',NULL,'Come to our awesome company comp3! you need to be social.',NULL,NULL,'AWS, Python','IA Engineer',25,NULL,NULL,'yes',NULL,'CDD'),(79,'Dev cloud (F/H)','2026-01-01','2025-10-13','Saint Dizier',NULL,'Come to our awesome company comp3! you need to be smart.',NULL,NULL,'AWS, Drive','Dev cloud',25,NULL,NULL,'yes',NULL,'CDI'),(80,'Game designer (F/H)','2025-10-01','2025-10-14','Sochaux',NULL,'Come to our awesome company! You need to know teamwork.',1600,1800,'Unreal Engine 5','Game designer ',23,NULL,NULL,'yes',NULL,'CDI'),(81,'Administrateur reseau (H/F)','2025-10-01','2025-10-14','Montpellier',NULL,'Come in our awesome company. You need to be autonomous.',1600,1800,'Python','Administrateur Reseau',23,NULL,NULL,'No',NULL,'CDI');
 /*!40000 ALTER TABLE `advertisement` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -117,7 +117,7 @@ CREATE TABLE `jobapp` (
   `id_people` int DEFAULT NULL,
   `id_adv` int DEFAULT NULL,
   PRIMARY KEY (`id_jobapp`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -126,6 +126,7 @@ CREATE TABLE `jobapp` (
 
 LOCK TABLES `jobapp` WRITE;
 /*!40000 ALTER TABLE `jobapp` DISABLE KEYS */;
+INSERT INTO `jobapp` VALUES (1,27,80);
 /*!40000 ALTER TABLE `jobapp` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -174,4 +175,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-10-13 12:26:56
+-- Dump completed on 2025-10-15  8:40:49
