@@ -27,22 +27,11 @@
                     <div class="job-ad">
                         <div class="job-title">{{row[1]}}</div>
                         <div class="job-desc">{{row[4]}}</div>
-                        <div class="job-desc blablaLong">Job location: {{row[3]}}, starting the : {{row[1]}}</div>
-                        <div class="jobTagsGrid">
-                            <div class="job-desc blablaLong">Skills needed:</div>
-                            {% for skill in row[9].split(",") %}
-                            <div class="job-desc skillTags blablaLong">{{skill}}</div>
-                            {% endfor %}
-                        </div>
-                        <div class="job-desc blablaLong">{{row[4]}}</div>
-                        <div class="job-desc blablaLong">advantages: {{row[10]}}</div>
-                        <form method="POST">
+                        <form class="salary-box" method="POST">
                             <button class="learn-more-btn" name={{row[0]}} value="Update">Update advertisement</button>
-                            <button class="learn-more-btn" name={{row[0]}} value="Delete">Delete advertisement</button>
-                            <button class="learn-more-btn blablaLong" name={{row[0]}} value="ManageApplication">Manage Applications</button>
+                            <button class="learn-more-btn blablaLong" name={{row[0]}} value="ManageApplication">Manage Applications</button><br>
+                            <button class="redbutton" name={{row[0]}} value="Delete">Delete advertisement</button>
                         </form>
-                        
-                        <button class="learn-more-btn">Learn More</button>
                     </div>
                     {% endfor %}
                 </div>
@@ -158,7 +147,6 @@
             </form>
         </div>
         <script src="../static/Company.js"></script>
-        <script src="../static/AboutButton.js"></script>
         <script src="../static/enterprise.js"></script>
     </body>
 </html>
