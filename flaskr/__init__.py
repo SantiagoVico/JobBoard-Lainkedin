@@ -10,6 +10,7 @@ from functools import wraps
 from datetime import datetime
 from dotenv import load_dotenv
 from io import BytesIO
+import webbrowser
 
 #INITIALIZE CONNECTION TO DB AND ENCRYPTION
 bcrypt = Bcrypt()
@@ -22,7 +23,7 @@ con=mysql.connector.connect(
     port='3306'
 )
 cursor=con.cursor()
-
+exp = datetime.now(timezone.utc) + timedelta(hours=1)
 #INITIALIZE APP
 def create_app(test_config=None):
     # create and configure the app
@@ -78,7 +79,10 @@ def create_app(test_config=None):
             cv = cursor.fetchall()
             con.commit()
             downloadname = str(user[0][1]) +"_"+str(user[0][2]) +".pdf"
-            return send_file(BytesIO(cv[0][0]),download_name=downloadname, as_attachment=True)
+            if cv[0][0] != "None" :
+                return send_file(BytesIO(cv[0][0]),download_name=downloadname, as_attachment=True)
+            else :
+                return render_template('failedconnexion.html')
         else :
             return render_template('failedconnexion.html')
     
@@ -199,17 +203,25 @@ def create_app(test_config=None):
             type_user =""
             #GET TOKEN
             if token !=None :
-                applied_job_query = """SELECT id_adv FROM jobapp WHERE id_people=%s"""
-                data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS256"])
-                user_query = """SELECT * FROM user WHERE public_id=%s"""
-                tmp = data["public_id"][0]
-                cursor.execute(user_query, (tmp[0],))
-                current_user = cursor.fetchall()
-                cursor.execute(applied_job_query, (current_user[0][0],))
-                type_user=current_user[0][8]
-                tmp=cursor.fetchall()
-                for i in range (len(tmp)) :
-                    applied_job.append(tmp[i][0])
+                if exp < datetime.now(timezone.utc) :
+                    try:
+                        response = make_response(redirect('http://127.0.0.1:5000/'))
+                        response.set_cookie('jwt_token', '', expires=0)
+                        return response
+                    except:
+                        return jsonify({'message': 'Token is invalid!'}), 401
+                else :
+                    applied_job_query = """SELECT id_adv FROM jobapp WHERE id_people=%s"""
+                    data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS256"])
+                    user_query = """SELECT * FROM user WHERE public_id=%s"""
+                    tmp = data["public_id"][0]
+                    cursor.execute(user_query, (tmp[0],))
+                    current_user = cursor.fetchall()
+                    cursor.execute(applied_job_query, (current_user[0][0],))
+                    type_user=current_user[0][8]
+                    tmp=cursor.fetchall()
+                    for i in range (len(tmp)) :
+                        applied_job.append(tmp[i][0])
     
             if request.method=='POST':    
                 loginbutton = request.form.get('loginout')
@@ -332,7 +344,7 @@ def create_app(test_config=None):
                             cursor.execute(query_type ,(id[2],))
                             user_type = cursor.fetchall()[0][0]
                             token = jwt.encode({'public_id': user_public_id, 'exp': datetime.now(timezone.utc) + timedelta(hours=1)},app.config['SECRET_KEY'], algorithm="HS256")
-                        
+                            exp = datetime.now(timezone.utc) + timedelta(hours=1)
                             if user_type == "admin":
                                 response = make_response(redirect('http://127.0.0.1:5000/admin'))
                             elif user_type=="comp" :
@@ -438,18 +450,21 @@ def create_app(test_config=None):
     def company(current_user) :
         if con :
             type_user = current_user[0][8]
-            #CHECK IF USER IS ADMIN OR COMPANY
-            if type_user == 'admin' or type_user == 'comp':
+            #CHECK IF USER IS COMPANY
+            if type_user == 'comp':
                 cursor=con.cursor()
                 owner_id = current_user[0][0]
                 skills = """SELECT skill FROM SKILLS WHERE checked='yes' ORDER BY skill;"""
                 cursor.execute(skills, ())
                 skills_db = cursor.fetchall()
                 
-                adv_owner_query = """SELECT * FROM advertisement WHERE id_owner=%s;"""
+                adv_owner_query = """SELECT * FROM advertisement WHERE id_owner=%s ORDER BY id_adv DESC;"""
                 cursor.execute(adv_owner_query, (owner_id,))
                 adv_owner = cursor.fetchall()
 
+                name_owner_query = """SELECT name FROM user WHERE id=%s;"""
+                cursor.execute(name_owner_query, (owner_id,))
+                name_owner = cursor.fetchall()[0][0]
                 #GET ALL JOB POSTED BY THIS USER
                 if request.method=='POST':
                     submitbttn = request.form.get('submitbttn')
@@ -489,7 +504,23 @@ def create_app(test_config=None):
                             jsonify({"error":"Internal server"}),500
                         return redirect('http://127.0.0.1:5000/company')
 
-                return render_template('enterprise.html',info = skills_db, owner = adv_owner)
+                    for i in range (len(adv_owner)) :
+                        validbutton = request.form.get(str(adv_owner[i][0]))
+                        if validbutton != None :
+                            id_adv = adv_owner[i][0]
+                            check = validbutton
+                    if id_adv !=  "" and check=="Update" :
+                        url = "http://127.0.0.1:5000/company/update/" + str(id_adv)
+                        return redirect(url)
+                    if id_adv !=  "" and check=="Delete" :
+                        delete (id_adv,"advertisement")
+                        return redirect('http://127.0.0.1:5000/company')
+                    if id_adv !=  "" and check=="ManageApplication" :
+                        url = "http://127.0.0.1:5000/company/application/" + str(id_adv)
+                        webbrowser.open_new_tab(url)
+                    
+
+                return render_template('company.html',info = skills_db, owner = adv_owner, name=name_owner)
             #IF NOT COMPANY OR ADMIN, REDIRECT HOME PAGE
             else :
                 return redirect("http://127.0.0.1:5000/")
@@ -497,10 +528,53 @@ def create_app(test_config=None):
             return jsonify({"message":"Failed to connect to database"}),500
 
     
+    @app.route('/company/update/<id>', methods=['GET','POST'])
+    @token_required
+    def update(current_user,id) :
+        if con :
+            cursor=con.cursor()
+            type_user = current_user[0][8]
+            skills = """SELECT skill FROM SKILLS WHERE checked='yes' ORDER BY skill;"""
+            cursor.execute(skills, ())
+            skills_db = cursor.fetchall()
+            user=current_user[0][0]
+            check_job_belong_to_user_query = """SELECT id_owner FROM advertisement WHERE id_adv=%s"""
+            cursor.execute(check_job_belong_to_user_query,(id,))
+            id_owner_adv = cursor.fetchall()[0][0]
+            if type_user == 'comp' and user==id_owner_adv:
+                return render_template('update.html',info = skills_db)
+            else : 
+                return redirect("http://127.0.0.1:5000/company")
+                
+    
+    @app.route('/company/application/<id>', methods=['GET','POST'])
+    @token_required
+    def application(current_user,id) :
+        if con :
+            cursor=con.cursor()
+            type_user = current_user[0][8]
+            user=current_user[0][0]
+            check_job_belong_to_user_query = """SELECT id_owner FROM advertisement WHERE id_adv=%s"""
+            cursor.execute(check_job_belong_to_user_query,(id,))
+            id_owner_adv = cursor.fetchall()[0][0]
+            if type_user == 'comp' and user==id_owner_adv:
+                get_applicant = """SELECT id_people FROM jobapp WHERE id_adv=%s"""
+                cursor.execute(get_applicant,(id,))
+                id_applicants = cursor.fetchall()
+                user_data=[]
+                if id_applicants != [] :
+                    user_data_query = """SELECT id,name,lastname,email,cv FROM user WHERE id=%s"""
+                    for i in range(len(id_applicants)) :
+                        cursor.execute(user_data_query,(id_applicants[i][0],))
+                        user_data = cursor.fetchall()
+                return render_template("application.html",user=user_data)
+            else : 
+                return redirect("http://127.0.0.1:5000/company")
+
     #PROFILE PAGE FOR USER
     @app.route('/user',methods=['GET','POST'])
     @token_required
-    def profile(current_user) :
+    def profile(current_user,methods=['GET','POST']) :
         if con :
             user = current_user[0][0]
             if request.method=='POST' :
@@ -514,6 +588,15 @@ def create_app(test_config=None):
             return render_template('user.html')   
         else :
             return jsonify({"message":"Failed to connect to database"}),500     
+
+    @app.route('/download/<id>',methods=['GET','POST'])
+    def download_cv(id) :
+        if con :
+            cursor = con.cursor()
+            get_data_user = """SELECT id,name,lastname FROM user WHERE id=%s"""
+            cursor.execute(get_data_user,(id,))
+            user = cursor.fetchall()
+            download(user)
 
     #RUN APP
     if __name__ == '__main__':

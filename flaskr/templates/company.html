@@ -8,83 +8,106 @@
     <body>
         <!-- Company welcome message -->
          <div class="centeredContainer">
-            <div class="job-ad">
+            <div class="job-ad" >
                 <div class="ManagePost largeInput">
-                    <h2>Welcome, {{ company_name }}!</h2>
+                    <h2>Welcome, {{name}}!</h2>
                     <p>Manage your job postings and view applications here.</p>
                     <!-- Display all post here -->
+                     {% for row in owner %}
+                    <div class="job-ad">
+                        <div class="job-title">{{row[1]}}</div>
+                        <div class="job-desc">{{row[4]}}</div>
+                        <div class="job-desc blablaLong">Job location: {{row[3]}}, starting the : {{row[1]}}</div>
+                        <div class="jobTagsGrid">
+                            <div class="job-desc blablaLong">Skills needed:</div>
+                            {% for skill in row[9].split(",") %}
+                            <div class="job-desc skillTags blablaLong">{{skill}}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="job-desc blablaLong">{{row[4]}}</div>
+                        <div class="job-desc blablaLong">advantages: {{row[10]}}</div>
+                        <form method="POST">
+                            <button class="learn-more-btn" name={{row[0]}} value="Update">Update advertisement</button>
+                            <button class="learn-more-btn" name={{row[0]}} value="Delete">Delete advertisement</button>
+                            <button class="learn-more-btn blablaLong" name={{row[0]}} value="ManageApplication">Manage Applications</button>
+                        </form>
+                        
+                        <button class="learn-more-btn">Learn More</button>
+                    </div>
+                    {% endfor %}
                 </div>
-                <div class="PostApplication">
+                <div class="PostApplication" id="newPostMenu" class="menu-visible">
                     <h2>Create a job post:</h2>
                     <form id="newPostForm" autocomplete="" method="POST">
-                <!-- Job name input -->
-                <label for="name" class="job-desc">Job title:</label>
-                <input type="text" id="name" name="name" maxlength="100" required autocomplete=""><br><br>
+                        <!-- Job name input -->
+                        <label for="name" class="job-desc">Job title:</label>
+                        <input type="text" id="name" name="name" maxlength="100" required autocomplete=""><br><br>
 
-                <!-- Beginning date input -->
-                <label for="beginningDate" class="job-desc">Beginning :</label>
-                <input type="date" id="beginningDate" name="beginningDate" required><br><br>
+                        <!-- Beginning date input -->
+                        <label for="beginningDate" class="job-desc">Beginning :</label>
+                        <input type="date" id="beginningDate" name="beginningDate" required><br><br>
 
-                <!-- Location input -->
-                <label for="location" class="job-desc">Location:</label>
-                <input type="text" id="location" name="location" maxlength="100" required><br><br>
+                        <!-- Location input -->
+                        <label for="location" class="job-desc">Location:</label>
+                        <input type="text" id="location" name="location" maxlength="100" required><br><br>
 
-                <!-- Salary input -->
-                <label for="salary" class="job-desc">Salary:</label>
-                <div class="salary-box">
-                    <input class="hideInSignIn" type="text" id="minSalary" name="minSalary" required placeholder="Min $/year">
-                    <input class="hideInSignIn" type="text" id="maxSalary" name="maxSalary" required placeholder="Max $/year">
-                </div><br>
-                <!-- Skills dropdown -->
-                <label for="skills" class="job-desc">Skills:</label>
-                <div class="dropdown-container">
-                    <input type="text" class="skills-search" id="skillsSearch" placeholder="Search or select skills...">
-                    <input type="hidden" id="skills" name="skills" maxlength="200" required>
-                    <div class="dropdown-menu" id="skillsMenu">
-                    {% for row in info %}
-                        <div class="dropdown-item" data-value={{row[0]}}>{{row[0]}}</div>
-                    {% endfor %}
-                        <div class="dropdown-item" data-value="Other">Other</div>
-                    </div>
-                    <input id="skill" value="" name ="skill" class="invisible">
-                    <div class="add-skill-container" id="addSkillContainer">
-                        <input type="text" class="add-skill-input" id="addSkillInput" placeholder="Enter custom skill...">
-                    </div>
-                    <div class="selected-skills" id="selectedSkillsDisplay"></div>
-                </div><br><br>
+                        <!-- Salary input -->
+                        <label for="salary" class="job-desc">Salary:</label>
+                        <div class="salary-box">
+                            <input class="hideInSignIn" type="text" id="minSalary" name="minSalary" required placeholder="Min $/year">
+                            <input class="hideInSignIn" type="text" id="maxSalary" name="maxSalary" required placeholder="Max $/year">
+                        </div><br>
+                        <!-- Skills dropdown -->
+                        <label for="skills" class="job-desc">Skills:</label>
 
-                <!-- Job type input -->
-                <label for="jobType" class="job-desc">Job Type:</label>
-                <input type="text" id="jobType" name="jobType" maxlength="50" required><br><br>
+                        <div class="dropdown-container">
+                            <input type="text" class="skills-search" id="skillsSearch" placeholder="Search or select skills...">
+                            <input type="hidden" id="skills" name="skills" maxlength="200" required>
+                            <div class="dropdown-menu" id="skillsMenu">
+                            {% for row in info %}
+                                <div class="dropdown-item" data-value={{row[0]}}>{{row[0]}}</div>
+                            {% endfor %}
+                                <div class="dropdown-item" data-value="Other">Other</div>
+                            </div>
 
-                <!-- Contract type input -->
-                <label for="contractType" class="job-desc">Contract Type:</label>
-                <div class="dropdown-container">
-                    <input type="text" class="skills-search" id="contractSearch" placeholder="Search or select contract type...">
-                    <input type="hidden" id="contractType" name="contractType" maxlength="200" required>
-                    <div class="dropdown-menu" id="contractMenu">
-                        <div class="dropdown-item" data-value="CDI">CDI</div>
-                        <div class="dropdown-item" data-value="CDD">CDD</div>
-                        <div class="dropdown-item" data-value="Part-time">Part-time</div>
-                        <div class="dropdown-item" data-value="Stage">Stage</div>
-                        <div class="dropdown-item" data-value="Work-study">Work-study</div>
-                        <div class="dropdown-item" data-value="Other">Other</div>
-                    </div>
-                    <div class="add-skill-container" id="addContractContainer">
-                        <input type="text" class="add-skill-input" id="addContractInput" placeholder="Enter custom contract type...">
-                    </div>
-                    <input id="contract_selected" value="" name ="contract_selected" class="invisible">
-                    <div class="selected-skills" id="selectedContractsDisplay"></div>
-                </div><br><br>
+                            <input id="skill" value="" name ="skill" class="invisible">
+                            <div class="add-skill-container" id="addSkillContainer">
+                                <input type="text" class="add-skill-input" id="addSkillInput" placeholder="Enter custom skill...">
+                            </div>
+                            <div class="selected-skills" id="selectedSkillsDisplay"></div>
+                        </div><br><br>
 
+                        <!-- Job type input -->
+                        <label for="jobType" class="job-desc">Job Type:</label>
+                        <input type="text" id="jobType" name="jobType" maxlength="50" required><br><br>
 
-                <!-- Description textarea -->
-                <label for="description" class="job-desc">Description (max 500 characters)</label>
-                <textarea id="description" name="description" maxlength="500"></textarea>
-                <!-- Submit button -->
-                <button type='submit' class="learn-more-btn" id="submitbttn" name="submitbttn" value="submitbttn">Submit</button>
-            </form>
-            </div>
+                        <!-- Contract type input -->
+                        <label for="contractType" class="job-desc">Contract Type:</label>
+                        <div class="dropdown-container">
+                            <input type="text" class="skills-search" id="contractSearch" placeholder="Search or select contract type...">
+                            <input type="hidden" id="contractType" name="contractType" maxlength="200" required>
+                            <div class="dropdown-menu" id="contractMenu">
+                                <div class="dropdown-item" data-value="CDI">CDI</div>
+                                <div class="dropdown-item" data-value="CDD">CDD</div>
+                                <div class="dropdown-item" data-value="Part-time">Part-time</div>
+                                <div class="dropdown-item" data-value="Stage">Stage</div>
+                                <div class="dropdown-item" data-value="Work-study">Work-study</div>
+                                <div class="dropdown-item" data-value="Other">Other</div>
+                            </div>
+                            <div class="add-skill-container" id="addContractContainer">
+                                <input type="text" class="add-skill-input" id="addContractInput" placeholder="Enter custom contract type...">
+                            </div>
+                            <input id="contract_selected" value="" name ="contract_selected" class="invisible">
+                            <div class="selected-skills" id="selectedContractsDisplay"></div>
+                        </div><br><br>
+                        
+                        <!-- Description textarea -->
+                        <label for="description" class="job-desc">Description (max 500 characters)</label>
+                        <textarea id="description" name="description" maxlength="500"></textarea>
+                        <!-- Submit button -->
+                        <button type='submit' class="learn-more-btn" id="submitbttn" name="submitbttn" value="submitbttn">Submit</button>
+                    </form>
+                </div>
             <div class="Profile">
             <h2>Company Profile</h2>
             <p>Company Name: {{ company_name }}</p>
@@ -102,17 +125,19 @@
             </form>
 
             <!-- Add more profile details as needed -->
-        </div>
+            </div>
             </div>
          </div>
          <div class="sidebarNToggle stickyOnSide">
              <div class="sidebar collapsed">
                  <button class="manageBtn">Manage</button><br>
-                 <button class="postsBtn">Posts</button><br>
+                 <button class="postsBtn" id="postsBtn">Posts</button><br>
                  <button class="reportsBtn">Profile</button>
                 </div>
              <button class="sidebarToggle" id="sidebar-toggle">></button>
         </div>
         <script src="../static/Company.js"></script>
+        <script src="../static/AboutButton.js"></script>
+        <script src="../static/enterprise.js"></script>
     </body>
 </html>

@@ -22,10 +22,7 @@ const addContractInput = document.getElementById('addContractInput');
 let selectedContracts = [];
 
 // Toggle visibility of the new post form
-postsBtn.addEventListener('click', () => {
-    newPostMenu.classList.toggle('menu-visible');
-});
-newPostMenu.classList.add("menu-visible");
+
 
 // ====================== SKILLS ======================
 
