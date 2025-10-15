@@ -4,40 +4,71 @@
 <head>
     <title>Admin Panel - Lainkedin</title>
     <link rel="stylesheet" href="../static/global.css">
+    <link rel="stylesheet" href="../static/navbar.css">
 </head>
-
-<body class="welcomeBox">
-    <div class="admin-info">
+<header>
+<nav>
+        <ul>
+            <li><a class="job-title" href="#">Lainkedin</a></li>
+        </ul>
+        <form method="POST">
+            <button class="overlinedButton navForm mySpaceButton" type="button" name="logout" value="logout">Logout</button>
+        </form>
+    </nav>
+    </header>
+</header>
+<body>
+    <div class="centeredContainer">
+    <div class="temporarySpacer"></div>
+    <div class="job-ad">
         <h2>Welcome to admin page !</h2>
+        <div class="ManagePost">
+            {% for row in unchecked_job %}
+            <div class="job-ad">
+                <div class="job-title">{{row[0]}}</div>
+                <div class="job-desc">{{row[4]}}</div>
+                <button class="learn-more-btn">Learn More</button>
+                <form method ='POST'>
+                    <button type="submit" id={{row[14]}} name={{row[14]}} value="yes">Valid</button>
+                    <button type="submit" id={{row[14]}} name={{row[14]}} value="no">Reject</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="ManageTags">
+            {% for row in unchecked_skills %}
+            <div class="job-ad twoBytwoCentered">
+                <div class="job-title">{{row[1]}}</div>
+                <form method ='POST'>
+                    <button class="rejectButton floatRight" type="submit" name="valid" value="no">X</button>
+                    <button class="validButton floatRight" type="submit" name="valid" value="yes">V</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="ManageUsers">
+            {% for row in unchecked_users %}
+            <div class="job-ad">
+                <div class="job-title">{{row[1]}} {{row[2]}}</div>
+                <form method ='POST'>
+                    <button type="submit" id={{row[0]}} name={{row[0]}} value="yes">Valid</button>
+                    <button type="submit" id={{row[0]}} name={{row[0]}} value="no">Reject</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
     </div>
-    <div class="job-ad twoBytwoCentered">
-        <div>
-            <button class="admin-button" id="applicationsBtn">Manage Applications</button><br>
-            <button class="admin-button">Manage Users</button><br>
-            <button class="admin-button">View Reports</button>
-        </div>
-
-        {% for row in unchecked_job %}
-        <div class="job-ad">
-            <div class="job-title">{{row[0]}}</div>
-            <div class="job-desc">{{row[4]}}</div>
-            <button class="learn-more-btn">Learn More</button>
-            <form method ='POST'>
-                <button type="submit" id={{row[14]}} name={{row[14]}} value="yes">Valid</button>
-                <button type="submit" id={{row[14]}} name={{row[14]}} value="no">Reject</button>
-            </form>
-        </div>
-        {% endfor %}
-        {% for row in unchecked_skills %}
-        <div class="job-ad">
-            <div class="job-title">{{row[1]}}</div>
-            <form method ='POST'>
-                <button type="submit" name="valid" value="yes">Valid</button>
-                <button type="submit" name="valid" value="no">Reject</button>
-            </form>
-        </div>
-        {% endfor %}
     </div>
+    <div class="sidebarNToggle stickyOnSide">
+             <div class="sidebar">
+                 <button class="postsBtn">Posts</button><br>
+                 <button class="tagsBtn">Tags</button><br>
+                 <button class="usersBtn">Users</button>
+                </div>
+             <button class="sidebarToggle" id="sidebar-toggle">></button>
+    </div>
+        
+    <script src="../static/admin.js"></script>
 </body>
 
 </html>
