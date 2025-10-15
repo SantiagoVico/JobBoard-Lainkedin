@@ -7,10 +7,15 @@ const managePost = document.querySelector(".ManagePost");
 const manageTags = document.querySelector(".ManageTags");
 const manageUsers = document.querySelector(".ManageUsers");
 
+const sidebar = document.querySelector('.sidebar');
+const sidebarToggle = document.getElementById('sidebar-toggle');
+
 buttonPosts.addEventListener("click", ()=>hideAndDisplaySubmenu("Manage"));
 buttonTags.addEventListener("click", ()=>hideAndDisplaySubmenu("Posts"));
 buttonUser.addEventListener("click", ()=>hideAndDisplaySubmenu("Profile"));
 
+var isLogoutclosePanelOpen = true;
+var isSidebarOpen = true;
 hideAndDisplaySubmenu("Manage");
 
 function hideAndDisplaySubmenu(submenuName){
@@ -43,3 +48,25 @@ function collapseAllMenus(){
     buttonUser.style.backgroundColor = "#B9936CD9";
 
 }
+
+document.querySelector(".editProfile").style.display = "none";
+document.querySelector(".mySpaceButton").addEventListener("click", ()=>toggleProfile());
+document.querySelector(".closePanel").addEventListener("click", ()=>toggleProfile());
+
+function toggleProfile(){
+    isLogoutOpen = !isLogoutclosePanelOpen;
+    if(isLogoutOpen)
+    {
+        document.querySelector(".editProfile").style.display = "none";
+    }
+    else
+    {
+        document.querySelector(".editProfile").style.display = "flex";
+    }
+}
+// Sidebar toggle functionality
+sidebarToggle.addEventListener('click', () => {
+    isSidebarOpen = !isSidebarOpen;
+    sidebar.classList.toggle('collapsed');
+    sidebarToggle.textContent = isSidebarOpen ? '>' : '<';
+});
