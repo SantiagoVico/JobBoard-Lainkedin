@@ -11,9 +11,7 @@
         <ul>
             <li><a class="job-title" href="#">Lainkedin</a></li>
         </ul>
-        <form method="POST">
-            <button class="overlinedButton navForm mySpaceButton" type="button" name="logout" value="logout">Logout</button>
-        </form>
+        <button class="overlinedButton navForm mySpaceButton" type="button" name="logout" value="logout">Logout</button>
     </nav>
     </header>
     <body>
@@ -122,16 +120,19 @@
                 </div>
             <div class="Profile">
             <h2>Company Profile</h2>
-            <p>Company Name: {{ company_name }}</p>
-            <p>Email: {{ email }}</p>
+            <p>Company Name: {{name}}</p>
+            <p>Email: {{email}}</p>
             <p>Total Job Posts: {{ total_posts }}</p>
-            <p>Total Applications Received: {{ total_applications }}</p><br>
             <h2>Edit company informations</h2>
             <form id="editProfileForm" autocomplete="" method="POST">
-                <input type="text" id="fieldArea" name="fieldArea" maxlength="100" placeholder="Field Area"><br><br>
-                <input type="text" id="companySize" name="companySize" maxlength="50" placeholder="Company Size"><br><br>
-                <input type="text" id="location" name="location" maxlength="100" placeholder="Location"><br><br>
-                <textarea id="description" name="description" maxlength="500" placeholder="Company Description (max 500 characters)"></textarea><br><br>
+                <label for="fieldArea">Field Area</label>
+                <input type="text" id="fieldArea" name="fieldArea" maxlength="100" placeholder="Field Area" value="{{info_data[2]}}"><br><br>
+                <label for="companySize">Number of Employee</label>
+                <input type="number" id="companySize" name="companySize" maxlength="50" placeholder="Company Size" value="{{info_data[3]}}"><br><br>
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" maxlength="100" placeholder="Location" value="{{info_data[6]}}"><br><br>
+                <label for="description">Description</label>
+                <textarea id="description" name="description" maxlength="500" placeholder="Company Description (max 500 characters)">{{info_data[4]}}</textarea><br><br>
 
                 <button type='submit' class="learn-more-btn" id="editProfileBttn" name="editProfileBttn" value="editProfileBttn">Save Changes</button>
             </form>
@@ -151,9 +152,9 @@
         <div class="editProfile">
 
             <button class="closePanel" id="closeProfileBtn">X</button>
-            <h2 class="job-title">{{Username}}, are you sure you want to logout ?</h2>
+            <h2 class="job-title">{{name}}, are you sure you want to logout ?</h2>
             <form method="POST" class="editProfileForm">
-                <button class="learn-more-btn redbutton" type="submit" name="editProfile" value="Logout">Logout</button>
+                <button class="learn-more-btn redbutton" type="submit" name="logout" value="logout">Logout</button>
             </form>
         </div>
         <script src="../static/Company.js"></script>

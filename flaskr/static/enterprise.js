@@ -248,17 +248,9 @@ addContractInput.addEventListener('keypress', (event) => {
 
 // ====================== VALIDATION ======================
 document.getElementById('newPostForm').addEventListener('submit', (event) => {
-    if (selectedSkills.length === 0) {
-        event.preventDefault();
-        alert('Please select at least one skill.');
-    } else if (skillsInput.value.length > 200) {
+    if (skillsInput.value.length > 200) {
         event.preventDefault();
         alert('Selected skills exceed 200 characters.');
-    }
-
-    if (selectedContracts.length === 0) {
-        event.preventDefault();
-        alert('Please select at least one contract type.');
     }
 });
 

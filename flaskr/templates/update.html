@@ -3,25 +3,106 @@
     <head>
         <title>Company Panel - Lainkedin</title>
         <!-- Link to external CSS file for styling -->
-        <link rel="stylesheet" href="../static/global.css">
+        <link rel="stylesheet" href="../../static/global.css">
+        <link rel="stylesheet" href="../../static/navbar.css">
     </head>
+    <header>
+        <nav>
+        <ul>
+            <li><a class="job-title" href="#">Lainkedin</a></li>
+        </ul>
+        <form method="POST">
+            <button class="overlinedButton navForm mySpaceButton" type="button" name="logout" value="logout">Logout</button>
+        </form>
+    </nav>
+    </header>
     <body>
+        <div class="temporarySpacer"></div>
         <!-- Company welcome message -->
          <div class="centeredContainer">
             <div class="job-ad" >
-                {%if %}
+                <div class="PostApplication" id="newPostMenu" class="menu-visible">
+                    <h2>Create a job post:</h2>
+                    <form id="newPostForm" autocomplete="" method="POST">
+                        <!-- Job name input -->
+                        <label for="name" class="job-desc">Job title:</label>
+                        <input type="text" id="name" name="name" maxlength="100" required value="{{ data_job[1] | e }}"><br><br>
+
+                        <!-- Beginning date input -->
+                        <label for="beginningDate" class="job-desc">Beginning :</label>
+                        <input type="date" id="beginningDate" name="beginningDate" required placeholder={{data_job[2]}} value={{data_job[2]}}><br><br>
+
+                        <!-- Location input -->
+                        <label for="location" class="job-desc">Location:</label>
+                        <input type="text" id="location" name="location" maxlength="100" required placeholder={{data_job[3]}} value={{data_job[3]}}><br><br>
+
+                        <!-- Salary input -->
+                        <label for="salary" class="job-desc">Salary:</label>
+                        <div class="salary-box">
+                            <input class="hideInSignIn" type="text" id="minSalary" name="minSalary" required placeholder="Min $/year" placeholder={{data_job[5]}} value={{data_job[5]}}>
+                            <input class="hideInSignIn" type="text" id="maxSalary" name="maxSalary" required placeholder="Max $/year" placeholder={{data_job[6]}} value={{data_job[6]}}>
+                        </div><br>
+                        <!-- Skills dropdown -->
+                        <label for="skills" class="job-desc">Skills:</label>
+
+                        <div class="dropdown-container">
+                            <input type="text" class="skills-search" id="skillsSearch" placeholder="Search or select skills...">
+                            <input type="hidden" id="skills" name="skills" maxlength="200" required value={{data_job[7]}}>
+                            <div class="dropdown-menu" id="skillsMenu" placeholder={{data_job[7]}} value={{data_job[7]}}>
+                            {% for row in info %}
+                                <div class="dropdown-item" data-value={{row[0]}}>{{row[0]}}</div>
+                            {% endfor %}
+                                <div class="dropdown-item" data-value="Other">Other</div>
+                            </div>
+
+                            <input id="skill" name ="skill" class="invisible" value="{{ data_job[7] | e }}">
+                            <div class="add-skill-container" id="addSkillContainer">
+                                <input type="text" class="add-skill-input" id="addSkillInput" placeholder="Enter custom skill..." value={{data_job[7]}}>
+                            </div>
+                            <div class="selected-skills" id="selectedSkillsDisplay" value={{data_job[7]}}>{{data_job[7]}}</div>
+                        </div><br><br>
+
+                        <!-- Job type input -->
+                        <label for="jobType" class="job-desc">Job Type:</label>
+                        <input type="text" id="jobType" name="jobType" maxlength="50" required value="{{ data_job[8] | e }}"><br><br>
+
+                        <!-- Contract type input -->
+                        <label for="contractType" class="job-desc">Contract Type:</label>
+                        <div class="dropdown-container">
+                            <input type="text" class="skills-search" id="contractSearch" placeholder="Search or select contract type..." >
+                            <input type="hidden" id="contractType" name="contractType" maxlength="200" required value={{data_job[9]}}>
+                            <div class="dropdown-menu" id="contractMenu">
+                                <div class="dropdown-item" data-value="CDI">CDI</div>
+                                <div class="dropdown-item" data-value="CDD">CDD</div>
+                                <div class="dropdown-item" data-value="Part-time">Part-time</div>
+                                <div class="dropdown-item" data-value="Stage">Stage</div>
+                                <div class="dropdown-item" data-value="Work-study">Work-study</div>
+                                <div class="dropdown-item" data-value="Other">Other</div>
+                            </div>
+                            <div class="add-skill-container" id="addContractContainer">
+                                <input type="text" class="add-skill-input" id="addContractInput" placeholder="Enter custom contract type...">
+                            </div>
+                            <input id="contract_selected" name ="contract_selected" class="invisible" value="{{ data_job[9] | e }}">
+                            <div class="selected-skills" id="selectedContractsDisplay" value={{data_job[9]}} >{{data_job[9]}}</div>
+                        </div><br><br>
+                        
+                        <!-- Description textarea -->
+                        <label for="description" class="job-desc">Description (max 500 characters)</label>
+                        <textarea id="description" name="description" maxlength="500" value={{data_job[4]}}>{{data_job[4]}}</textarea>
+                        <!-- Submit button -->
+                        <button type='submit' class="learn-more-btn" id="submitbttn" name="submitbttn" value="submitbttn">Submit</button>
+                    </form>
+                </div>
             </div>
          </div>
-         <div class="sidebarNToggle stickyOnSide">
-             <div class="sidebar collapsed">
-                 <button class="manageBtn">Manage</button><br>
-                 <button class="postsBtn" id="postsBtn">Posts</button><br>
-                 <button class="reportsBtn">Profile</button>
-                </div>
-             <button class="sidebarToggle" id="sidebar-toggle">></button>
+            <button class="closePanel" id="closeProfileBtn">X</button>
+            <h2 class="job-title">{{Username}}, are you sure you want to logout ?</h2>
+            <form method="POST" class="editProfileForm">
+                <button class="learn-more-btn redbutton" type="submit" name="editProfile" value="Logout">Logout</button>
+            </form>
         </div>
-        <script src="../static/Company.js"></script>
-        <script src="../static/AboutButton.js"></script>
-        <script src="../static/enterprise.js"></script>
+        <script src="../../static/Company.js"></script>
+        <script src="../../static/AboutButton.js"></script>
+        <script src="../../static/enterprise.js"></script>
     </body>
 </html>

@@ -63,7 +63,7 @@ def create_app(test_config=None):
                 cursor.execute(user_query, (tmp[0],))
                 current_user = cursor.fetchall()
             except:
-                response = make_response(redirect('http://127.0.0.1:5000/'))
+                response = make_response(redirect('http://127.0.0.1:5000/login'))
                 response.set_cookie('jwt_token', '', expires=0)
                 return response
 
@@ -453,10 +453,22 @@ def create_app(test_config=None):
                 cursor.execute(adv_owner_query, (owner_id,))
                 adv_owner = cursor.fetchall()
 
-                name_owner_query = """SELECT name FROM user WHERE id=%s;"""
+                name_owner_query = """SELECT name,email FROM user WHERE id=%s;"""
                 cursor.execute(name_owner_query, (owner_id,))
-                name_owner = cursor.fetchall()[0][0]
-                #GET ALL JOB POSTED BY THIS USER
+                tmp = cursor.fetchall()
+                name_owner = tmp[0][0]
+                contact=tmp[0][1]
+                
+                #GET ALL DATA FROM COMPANY
+                data_comp_query = """SELECT * FROM company WHERE id_owner=%s"""
+                cursor.execute(data_comp_query, (owner_id,))
+                data = cursor.fetchall()[0]
+
+                #COUNT POSTS
+                count_query="""SELECT COUNT(id_adv) FROM advertisement WHERE id_owner=%s"""
+                cursor.execute(count_query, (owner_id,))
+                count_posts = cursor.fetchall()[0][0]
+
                 if request.method=='POST':
                     logoutbttn = request.form.get('logout')
                     if logoutbttn == 'logout':
@@ -502,24 +514,20 @@ def create_app(test_config=None):
                             print("Error:",e)
                             jsonify({"error":"Internal server"}),500
                         return redirect('http://127.0.0.1:5000/company')
-
-                    for i in range (len(adv_owner)) :
-                        validbutton = request.form.get(str(adv_owner[i][0]))
-                        if validbutton != None :
-                            id_adv = adv_owner[i][0]
-                            check = validbutton
-                    if id_adv !=  "" and check=="Update" :
-                        url = "http://127.0.0.1:5000/company/update/" + str(id_adv)
-                        return redirect(url)
-                    if id_adv !=  "" and check=="Delete" :
-                        delete (id_adv,"advertisement")
-                        return redirect('http://127.0.0.1:5000/company')
-                    if id_adv !=  "" and check=="ManageApplication" :
-                        url = "http://127.0.0.1:5000/company/application/" + str(id_adv)
-                        webbrowser.open_new_tab(url)
                     
+                    editprofile = request.form.get('editProfileBttn')
+                    if editprofile == 'editProfileBttn':
+                        #GET ALL DATA FROM FORM
+                        field=request.form.get('fieldArea')
+                        size=request.form.get('companySize')
+                        location=request.form.get('location')
+                        comp_desc=request.form.get('description')
+                        update_comp_info_query = """UPDATE company SET field_area=%s,size=%s,description=%s,location=%s WHERE id_owner=%s"""  
+                        info_update=[field,size,comp_desc,location,owner_id] 
+                        cursor.execute(update_comp_info_query,info_update)
+                        return redirect("http://127.0.0.1:5000/company")                
 
-                return render_template('company.html',info = skills_db, owner = adv_owner, name=name_owner)
+                return render_template('company.html',info = skills_db, owner = adv_owner, name=name_owner,email=contact,total_posts=count_posts,info_data=data)
             #IF NOT COMPANY OR ADMIN, REDIRECT HOME PAGE
             else :
                 return redirect("http://127.0.0.1:5000/")
@@ -537,11 +545,52 @@ def create_app(test_config=None):
             cursor.execute(skills, ())
             skills_db = cursor.fetchall()
             user=current_user[0][0]
+
             check_job_belong_to_user_query = """SELECT id_owner FROM advertisement WHERE id_adv=%s"""
             cursor.execute(check_job_belong_to_user_query,(id,))
             id_owner_adv = cursor.fetchall()[0][0]
+
             if type_user == 'comp' and user==id_owner_adv:
-                return render_template('update.html',info = skills_db)
+                autofill_query = """SELECT id_adv,title,begining_date,location,description,min_salary,max_salary,skills_needed,job_title,contract_TYPE FROM advertisement WHERE id_adv=%s"""
+                cursor.execute(autofill_query,(id,))
+                data_autofill = cursor.fetchall()[0]
+                data_autofill = list(data_autofill)
+                submitbttn = request.form.get('submitbttn')
+                if request.method =="POST" and submitbttn == 'submitbttn':
+                    title=request.form.get('name')
+                    beginingDate=request.form.get('beginningDate')
+                    location=request.form.get('location')
+                    min_salary=request.form.get('minSalary')
+                    max_salary=request.form.get('maxSalary')
+                    jobType = request.form.get('jobType')
+                    contracttype = request.form.get('contract_selected')
+                    description = request.form.get('description')
+                    skill = request.form.get('skill')
+                    listSkill = skill.split(', ')
+                    n = len(listSkill)
+                    add_skills_query = """INSERT INTO SKILLS (skill,checked) VALUES (%s,'no')"""
+                    query = """SELECT * FROM SKILLS WHERE skill=%s"""
+                    for i in range (n) :
+                        cursor.execute(query, (listSkill[i],))
+                        exist = cursor.fetchall()
+                        if exist == [] :
+                            cursor.execute(add_skills_query, (listSkill[i],))
+                    try:
+                        #SEND JOB OFFER UNCHECKED IN DB
+                        date_post = datetime.now()
+                        owner_id = current_user[0][0]
+                        id_update = [title,beginingDate,location,description,min_salary,skill,jobType,contracttype,date_post,owner_id,'No', max_salary,id]
+                        insert_query="""UPDATE advertisement SET title=%s,begining_date=%s,location=%s,description=%s,min_salary=%s,skills_needed=%s,job_title=%s,contract_TYPE=%s,post_date=%s,id_owner=%s,checked=%s,max_salary=%s WHERE id_adv=%s"""
+                        cursor.execute(insert_query, id_update)
+                        con.commit()
+                        cursor.close()
+                        return redirect('http://127.0.0.1:5000/company')
+                    except Exception as e :
+                        print("Error:",e)
+                        jsonify({"error":"Internal server"}),500
+                        return redirect('http://127.0.0.1:5000/company')
+                return render_template('update.html',info = skills_db, data_job=data_autofill)
+
             else : 
                 return redirect("http://127.0.0.1:5000/company")
                 
