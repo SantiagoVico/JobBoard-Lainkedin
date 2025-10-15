@@ -504,4 +504,29 @@ textarea {
 .closePanel:hover {
     color: #000;
 }
+.validButton{
+    background-color: transparent;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #4CAF50;
+    transition: color 0.2s;
+}
+.validButton:hover {
+    color: #087f23;
+}
+.rejectButton{
+    background-color: transparent;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #FF6B6B;
+    transition: color 0.2s;
+}
+.rejectButton:hover {
+    color: #ff1a1a;
+}
+.floatRight{
+    float: right;
+}
 /*#endregion Profile Page*/
