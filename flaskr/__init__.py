@@ -63,7 +63,9 @@ def create_app(test_config=None):
                 cursor.execute(user_query, (tmp[0],))
                 current_user = cursor.fetchall()
             except:
-                return jsonify({'message': 'Token is invalid!'}), 401
+                response = make_response(redirect('http://127.0.0.1:5000/'))
+                response.set_cookie('jwt_token', '', expires=0)
+                return response
 
             return f(current_user, *args, **kwargs)
 
@@ -79,10 +81,7 @@ def create_app(test_config=None):
             cv = cursor.fetchall()
             con.commit()
             downloadname = str(user[0][1]) +"_"+str(user[0][2]) +".pdf"
-            if cv[0][0] != "None" :
-                return send_file(BytesIO(cv[0][0]),download_name=downloadname, as_attachment=True)
-            else :
-                return render_template('failedconnexion.html')
+            return send_file(BytesIO(cv[0][0]),download_name=downloadname, as_attachment=True)
         else :
             return render_template('failedconnexion.html')
     
@@ -203,25 +202,17 @@ def create_app(test_config=None):
             type_user =""
             #GET TOKEN
             if token !=None :
-                if exp < datetime.now(timezone.utc) :
-                    try:
-                        response = make_response(redirect('http://127.0.0.1:5000/'))
-                        response.set_cookie('jwt_token', '', expires=0)
-                        return response
-                    except:
-                        return jsonify({'message': 'Token is invalid!'}), 401
-                else :
-                    applied_job_query = """SELECT id_adv FROM jobapp WHERE id_people=%s"""
-                    data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS256"])
-                    user_query = """SELECT * FROM user WHERE public_id=%s"""
-                    tmp = data["public_id"][0]
-                    cursor.execute(user_query, (tmp[0],))
-                    current_user = cursor.fetchall()
-                    cursor.execute(applied_job_query, (current_user[0][0],))
-                    type_user=current_user[0][8]
-                    tmp=cursor.fetchall()
-                    for i in range (len(tmp)) :
-                        applied_job.append(tmp[i][0])
+                applied_job_query = """SELECT id_adv FROM jobapp WHERE id_people=%s"""
+                data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS256"])
+                user_query = """SELECT * FROM user WHERE public_id=%s"""
+                tmp = data["public_id"][0]
+                cursor.execute(user_query, (tmp[0],))
+                current_user = cursor.fetchall()
+                cursor.execute(applied_job_query, (current_user[0][0],))
+                type_user=current_user[0][8]
+                tmp=cursor.fetchall()
+                for i in range (len(tmp)) :
+                    applied_job.append(tmp[i][0])
     
             if request.method=='POST':    
                 loginbutton = request.form.get('loginout')
@@ -575,7 +566,7 @@ def create_app(test_config=None):
                     for i in range(len(id_applicants)) :
                         cursor.execute(user_data_query,(id_applicants[i][0],))
                         user_data = cursor.fetchall()
-                return render_template("application.html",user=user_data)
+                return render_template("application.html",user=user_data,id_adv=id)
             else : 
                 return redirect("http://127.0.0.1:5000/company")
 
@@ -597,14 +588,23 @@ def create_app(test_config=None):
         else :
             return jsonify({"message":"Failed to connect to database"}),500     
 
-    @app.route('/download/<id>',methods=['GET','POST'])
-    def download_cv(id) :
+    @app.route('/download/<id>/<id_adv>',methods=['GET','POST'])
+    def download_cv(id,id_adv) :
         if con :
             cursor = con.cursor()
             get_data_user = """SELECT id,name,lastname FROM user WHERE id=%s"""
             cursor.execute(get_data_user,(id,))
             user = cursor.fetchall()
-            download(user)
+            user_id = user[0][0]
+            download_cv_query = """SELECT cv FROM user WHERE id=%s;"""
+            cursor.execute(download_cv_query, (user_id,))
+            cv = cursor.fetchall()
+            con.commit()
+            downloadname = str(user[0][1]) +"_"+str(user[0][2]) +".pdf"
+            return send_file(BytesIO(cv[0][0]),download_name=downloadname, as_attachment=True)
+        else :
+            url = "http://127.0.0.1:5000/company/application/" + str(id_adv)
+            return redirect(url)
 
     #RUN APP
     if __name__ == '__main__':
