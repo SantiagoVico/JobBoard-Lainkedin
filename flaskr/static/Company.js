@@ -4,6 +4,7 @@ const sidebar = document.querySelector('.sidebar');
 const sidebarToggle = document.getElementById('sidebar-toggle');
 
 var isSidebarOpen = true;
+var isLogoutOpen = true;
 
 // Sidebar toggle functionality
 sidebarToggle.addEventListener('click', () => {
@@ -56,4 +57,20 @@ function collapseAllMenus(){
     buttonPost.style.backgroundColor = "#B9936CD9";
     buttonProfile.style.backgroundColor = "#B9936CD9";
 
+}
+
+document.querySelector(".editProfile").style.display = "none";
+document.querySelector(".mySpaceButton").addEventListener("click", ()=>toggleProfile());
+document.querySelector(".closePanel").addEventListener("click", ()=>toggleProfile());
+
+function toggleProfile(){
+    isLogoutOpen = !isLogoutOpen;
+    if(isLogoutOpen)
+    {
+        document.querySelector(".editProfile").style.display = "none";
+    }
+    else
+    {
+        document.querySelector(".editProfile").style.display = "flex";
+    }
 }
