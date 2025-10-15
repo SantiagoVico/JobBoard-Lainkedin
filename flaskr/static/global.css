@@ -1,5 +1,4 @@
 /*#region Homepage*/
-
 body {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -8,12 +7,10 @@ body {
     z-index: -100;
     background-color: #DEBBBB;
 }
-
 .container {
     margin: 40px 15vw;
     padding: 20px;
 }
-
 .job-ad {
     border-bottom: 1px solid #eee;
     box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.2);
@@ -23,22 +20,18 @@ body {
     margin-bottom: 2.5vh;
     min-width: 350px;
 }
-
 .expanded {
     height: fit-content;
 }
-
 .job-ad:last-child {
     border-bottom: none;
 }
-
 .job-title {
     color: #333;
     margin-bottom: 8px;
     font-weight: bold;
     font-size: 1.4em;
 }
-
 .job-desc {
     color: #555;
     margin-bottom: 16px;
@@ -124,7 +117,11 @@ body {
     border: none;
     font-size: 2vh;
 }
-
+.signButton:hover {
+    cursor: pointer;
+    text-decoration-color: #8883DC;
+    color: #555;
+}
 .selectedButton {
     text-decoration: underline;
     text-decoration-color: #B9936C;
@@ -152,16 +149,26 @@ input {
     border-radius: 4px;
     transition: all 0.2s ease-in-out;
 }
+input[type=file]::file-selector-button {
+  margin-right: 8px;
+  border: none;
+  background: #B9936C;
+  padding: 8px 12px;
+  color: #fff;
+  cursor: pointer;
+}
+
 .dropdown-container{
     background-color: transparent;
     border-color: #B9936C;
     border-style: solid;
     height: 2.8vh;
     border-radius: 4px;
+    transition: all 0.2s ease-in-out;
 }
 
 input:focus {
-    height: 3vh;
+    border-color: #8883DC;
 }
 
 input:not(.hideInSignIn) {
@@ -320,19 +327,18 @@ textarea {
 /*#region Search Bar*/
 .navbarHolder{
     position: fixed;
-    left: 24vw;
-    top: 3vh;
-    padding: 1vh 1vw;
+    left: 20vw;
+    top: 5vh;
     height: 5vh;
-    width: 50vw;
+    border-radius: 8px;
+    width: 60vw;
     background-color: #EFEAE4;
-    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
 }
 .search-bar {
     position: relative;
     float: center;
     height: 5vh;
-    margin: -3vh auto;
+    margin: -5vh auto;
     right: 4px;
     display: block;
     border: 2px solid #B9936C;
@@ -359,9 +365,14 @@ textarea {
     text-decoration-color: #B9936C;
     text-decoration-thickness: 2.5px;
     font-size: 2vh;
+    transition: all 0.2s;
+}
+.overlinedButton:hover {
+    cursor: pointer;
+    text-decoration-color: #8883DC;
 }
 .navForm{
-    padding-right: 2.5vw;
+    padding-right: 3.5vw;
 }
 /*#endregion Search*/
 /*#region Sidebar*/
@@ -470,5 +481,22 @@ textarea {
     cursor: pointer;
     font-size: 1em;
     transition: background 0.2s;
+}
+.redbutton:hover {
+    background-color: #FF4C4C;
+}
+.closePanel{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: transparent;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #555;
+    transition: color 0.2s;
+}
+.closePanel:hover {
+    color: #000;
 }
 /*#endregion Profile Page*/

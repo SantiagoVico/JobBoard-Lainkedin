@@ -4,8 +4,18 @@
         <title>Company Panel - Lainkedin</title>
         <!-- Link to external CSS file for styling -->
         <link rel="stylesheet" href="../static/global.css">
+        <link rel="stylesheet" href="../static/navbar.css">
     </head>
+    <header>
+        <nav>
+        <ul>
+            <li><a class="job-title" href="#">Lainkedin</a></li>
+        </ul>
+            <button class="overlinedButton navForm mySpaceButton" type="button">Logout</button>
+    </nav>
+    </header>
     <body>
+        <div class="temporarySpacer"></div>
         <!-- Company welcome message -->
          <div class="centeredContainer">
             <div class="job-ad">
@@ -112,6 +122,14 @@
                  <button class="reportsBtn">Profile</button>
                 </div>
              <button class="sidebarToggle" id="sidebar-toggle">></button>
+        </div>
+        <div class="editProfile">
+
+            <button class="closePanel" id="closeProfileBtn">X</button>
+            <h2 class="job-title">{{Username}}, are you sure you want to logout ?</h2>
+            <form method="POST" class="editProfileForm">
+                <button class="learn-more-btn redbutton" type="submit" name="editProfile" value="Logout">Logout</button>
+            </form>
         </div>
         <script src="../static/Company.js"></script>
     </body>
