@@ -9,7 +9,7 @@
 <header>
 <nav>
         <ul>
-            <li><a class="job-title" href="#">Lainkedin</a></li>
+            <li><a class="job-title" href="/">Lainkedin</a></li>
         </ul>
         <form method="POST">
             <button class="overlinedButton navForm mySpaceButton" type="button" name="logout" value="logout">Logout</button>
@@ -40,19 +40,30 @@
             <div class="job-ad twoBytwoCentered">
                 <div class="job-title">{{row[1]}}</div>
                 <form method ='POST'>
-                    <button class="rejectButton floatRight" type="submit" name="valid" value="no">X</button>
-                    <button class="validButton floatRight" type="submit" name="valid" value="yes">V</button>
+                    <button class="rejectButton floatRight" type="submit" name="{{row[1]}}_tag" value="no">X</button>
+                    <button class="validButton floatRight" type="submit" name="{{row[1]}}_tag" value="yes">V</button>
                 </form>
             </div>
             {% endfor %}
         </div>
         <div class="ManageUsers">
-            {% for row in unchecked_users %}
+            {% for row in user %}
             <div class="job-ad">
-                <div class="job-title">{{row[1]}} {{row[2]}}</div>
+                <div class="job-title">Name : {{row[1]}} {{row[2]}} </div>
+                <div class="job-title">email :{{row[3]}} </div>
+                {%if row[4]=="comp"%}
+                <div class="job-title">type :Company</div>
+                {%elif row[4]=="None"%}
+                <div class="job-title">type :User</div>
+                {%endif%}
+                <div class="job-title">Create :{{row[5]}}</div>
+                {%if row[4]!="admin"%}
                 <form method ='POST'>
-                    <button type="submit" id={{row[0]}} name={{row[0]}} value="yes">Valid</button>
-                    <button type="submit" id={{row[0]}} name={{row[0]}} value="no">Reject</button>
+                    {%if row[6]=='no'%}
+                    <button type="submit" name="{{row[0]}}_user" value="yes">Valid</button>
+                    {%endif%}
+                    <button type="submit" name="{{row[0]}}_user" value="no">Delete</button>
+                {%endif%}
                 </form>
             </div>
             {% endfor %}

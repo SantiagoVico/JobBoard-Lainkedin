@@ -107,6 +107,7 @@ def create_app(test_config=None):
         query_delete = ""
         query_delete_job_app=""
         if con :
+            cursor=con.cursor()
             if type == 'advertisement':
                 query_delete = """DELETE FROM advertisement WHERE id_adv=%s;"""
                 query_delete_job_app="""DELETE FROM jobapp WHERE id_adv=%s;"""
@@ -116,7 +117,6 @@ def create_app(test_config=None):
                 query_delete_adv = """DELETE FROM advertisement WHERE id_owner=%s;"""
                 cursor.execute(query_delete_adv, (id,))
             
-            cursor=con.cursor()
             cursor.execute(query_delete, (id,))
             cursor.execute(query_delete_job_app, (id,))
             con.commit()
@@ -412,10 +412,25 @@ def create_app(test_config=None):
                 fetch_skills_unchecked_query = """SELECT * FROM SKILLS WHERE checked='no';"""
                 cursor.execute(fetch_skills_unchecked_query, ())
                 fetch_skills_unchecked = cursor.fetchall()
+
+                #FETCH ALL USER
+                fetch_user_query = """SELECT id,name,lastname,email,type_user,date_creation,checked FROM user;"""
+                cursor.execute(fetch_user_query, ())
+                fetch_user = cursor.fetchall()
                 
                 if request.method == 'POST' :
                     id_adv = ""
+                    id_user=""
+                    id_skill=""
                     check = ""
+                    logoutbttn = request.form.get('logout')
+                    if logoutbttn == 'logout':
+                        try:
+                            response = make_response(redirect('http://127.0.0.1:5000/'))
+                            response.set_cookie('jwt_token', '', expires=0)
+                            return response
+                        except:
+                            return jsonify({'message': 'Token is invalid!'}), 401
                     for i in range (len(fetch_job_unchecked)) :
                         validbutton = request.form.get(str(fetch_job_unchecked[i][14]))
                         if validbutton != None :
@@ -425,8 +440,59 @@ def create_app(test_config=None):
                         valid_query = """UPDATE advertisement SET checked='yes' WHERE id_adv=%s"""
                         cursor.execute(valid_query, (id_adv,))
                         return redirect('http://127.0.0.1:5000/admin')
+                    if id_adv !=  "" and check=="no" :
+                        Reject_query = """DELETE FROM advertisement WHERE id_adv=%s"""
+                        cursor.execute(Reject_query, (id_adv,))
+                        return redirect('http://127.0.0.1:5000/admin')
+                    
+                    for i in range (len(fetch_skills_unchecked)) :
+                        validbutton_name = str(fetch_skills_unchecked[i][1])+"_tag"
+                        validbutton = request.form.get(validbutton_name)
+                        if validbutton != None :
+                            id_skill = fetch_skills_unchecked[i][0]
+                            check = validbutton
+                    if id_skill !=  "" and check=="yes" :
+                        valid_query = """UPDATE SKILLS SET checked='yes' WHERE id_skill=%s;"""
+                        cursor.execute(valid_query, (id_skill,))
+                        return redirect('http://127.0.0.1:5000/admin')
+                    if id_skill !=  "" and check=="no" :
+                        Reject_query = """DELETE FROM SKILLS WHERE id_skill=%s"""
+                        name_skills_query="""SELECT skill FROM SKILLS WHERE id_skill=%s"""
+                        update_adv_query = """SELECT id_adv,skills_needed FROM advertisement;"""
+                        cursor.execute(name_skills_query,(id_skill,))
+                        name_skill = cursor.fetchall()[0][0]
+                        cursor.execute(update_adv_query)
+                        update_adv = cursor.fetchall()
+                        for i in range (len(update_adv)) :
+                            skills_adv = update_adv[i][1].split(", ")
+                            updated_skills = ""
+                            for j in range (len(skills_adv)) :
+                                if skills_adv[j] == name_skill :
+                                    del skills_adv[j]
+                                else :
+                                    updated_skills += skills_adv[j] +", "
+                            updated_skills = updated_skills[:-2]
+                            updated_adv = """UPDATE advertisement SET skills_needed=%s WHERE id_adv=%s"""
+                            cursor.execute(updated_adv, (updated_skills,update_adv[i][0]))
+                        cursor.execute(Reject_query, (id_skill,))
+                        return redirect('http://127.0.0.1:5000/admin')
                 
-                return render_template('admin.html',unchecked_job = fetch_job_unchecked, unchecked_skills = fetch_skills_unchecked)
+                    for i in range (len(fetch_user)) :
+                        validbutton_name = str(fetch_user[i][0])+"_user"
+                        validbutton = request.form.get(validbutton_name)
+                        if validbutton != None :
+                            id_user = fetch_user[i][0]
+                            check = validbutton
+                    if id_user !=  "" and check=="yes" :
+                        valid_query_user = """UPDATE user SET checked='yes' WHERE id=%s;"""
+                        cursor.execute(valid_query_user, (id_user,))
+                        con.commit()
+                        return redirect('http://127.0.0.1:5000/admin')
+                    if id_user !=  "" and check=="no" :
+                        delete(id_user, "user")
+                        return redirect('http://127.0.0.1:5000/admin')
+                
+                return render_template('admin.html',unchecked_job = fetch_job_unchecked, unchecked_skills = fetch_skills_unchecked,user = fetch_user)
             
             else :
                 cursor.close()
@@ -435,7 +501,7 @@ def create_app(test_config=None):
         else :
             return redirect("http://127.0.0.1:5000/")
     
-    #COMPANY PAGE
+    #COMPANY PAGES
     @app.route('/company', methods=['GET','POST'])
     @token_required
     def company(current_user) :
