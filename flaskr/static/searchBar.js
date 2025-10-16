@@ -4,15 +4,12 @@ const searchBar = document.querySelector('.search-bar');
 
 searchBar.style.top = '2.5vh';
 
+const input = document.getElementById('searchbar');
+const button = document.querySelector('.invisible');
 
-searchBar.addEventListener('keypress', function (e) {
-    if (e.key === 'Enter') {
-        // Use searchBar.value to get the value of the input field
-        // Place your search logic here
-        console.log('Search for:', searchBar.value);
-
-        // Clear the input field and remove focus
-        searchBar.value = "";
-        searchBar.blur();
+input.addEventListener('keypress', function(event) {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        button.click();
     }
 });

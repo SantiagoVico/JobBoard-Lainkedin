@@ -47,12 +47,14 @@
                     <div class="job-desc skillTags blablaLong">{{skill}}</div>
                     {% endfor %}
                 </div>
-                <div class="job-desc blablaLong">{{row[4]}}</div>
-                <div class="job-desc blablaLong">advantages: {{row[10]}}</div>
+                <div class="job-desc blablaLong">Field area : {{row[15][0]}}</div>
+                <div class="job-desc blablaLong">Size : {{row[15][1]}} employees.</div>
+                <div class="job-desc blablaLong">About us : {{row[15][2]}}</div>
+                <div class="job-desc blablaLong">Job offer description : {{row[4]}}</div>
                 <button class="learn-more-btn">Learn More</button>
-                {% if row[15]==True and user!= "admin" and user!= "comp"%}
+                {% if row[16]==True and user!= "admin" and user!= "comp"%}
                     <div>Applied!</div>
-                {% elif row[15]==False and user!="admin" and user!= "comp" %}
+                {% elif row[16]==False and user!="admin" and user!= "comp" %}
                     <form method="POST">
                         <button class="job-desc blablaLong learn-more-btn" name={{row[14]}} value="Apply">Apply</button>
                     </form>

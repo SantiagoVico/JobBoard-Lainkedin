@@ -138,6 +138,16 @@ def create_app(test_config=None):
                 get_job_query = """SELECT id_adv,title,location,description,skills_needed, contract_type, id_owner FROM advertisement WHERE checked='yes' ORDER BY id_adv DESC;"""
                 cursor.execute(get_job_query)
                 job = cursor.fetchall()
+                #DATA COMPANY
+                data_company_query ="""SELECT field_area,id_owner FROM company;"""
+                cursor.execute(data_company_query)
+                data_company = cursor.fetchall()
+                for i in range(len(job)) :
+                    for j in range(len(data_company)) :
+                        if job[i][6] == data_company[j][1]:
+                            tmp = list(job[i])
+                            tmp.append(data_company[j][0])
+                            job[i] = tuple(tmp)
                 for i in range (len(job)):
                     fetch_company_query ="""SELECT name FROM user WHERE id=%s"""
                     cursor.execute(fetch_company_query, (job[i][6],))
@@ -162,10 +172,21 @@ def create_app(test_config=None):
     def fetch_job_func(id=[]):
         fetch_job = []
         cursor = con.cursor()
+        #DATA COMPANY
+        data_company_query ="""SELECT field_area,size,description,id_owner FROM company;"""
+        cursor.execute(data_company_query)
+        data_company = cursor.fetchall()
+
         if id==[] :
             fetch_job_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE, id_owner, id_company, id_adv  FROM advertisement WHERE checked='yes' ORDER BY id_adv DESC;"""
             cursor.execute(fetch_job_query)
             fetch_job.append(cursor.fetchall())
+            for i in range(len(fetch_job[0])) :
+                for j in range(len(data_company)) :
+                    if fetch_job[0][i][12] == data_company[j][3]:
+                        tmp = list(fetch_job[0][i])
+                        tmp.append(data_company[j])
+                        fetch_job[0][i] = tuple(tmp)
             con.commit()
             for i in range (len(fetch_job[0])):
                 fetch_company_query ="""SELECT name FROM user WHERE id=%s"""
@@ -174,11 +195,18 @@ def create_app(test_config=None):
                 tmp = list(fetch_job[0][i])
                 tmp[12] = comp
                 fetch_job[0][i] = tuple(tmp)
+                
         else :
             fetch_job_query = """SELECT title, begining_date, post_date, location, description, min_salary, max_salary, skills_needed, job_title, working_time, advantages, contract_TYPE, id_owner, id_company, id_adv FROM advertisement WHERE checked='yes' and id_adv=%s ORDER BY id_adv DESC;"""
             for i in range(len(id)) :
                 cursor.execute(fetch_job_query, (id[i],))
                 fetch_job.append(cursor.fetchall())
+            for i in range(len(fetch_job[0])) :
+                for j in range(len(data_company)) :
+                    if fetch_job[0][i][12] == data_company[j][3]:
+                        tmp = list(fetch_job[0][i])
+                        tmp.append(data_company[j])
+                        fetch_job[0][i] = tuple(tmp)
                 con.commit()
             for i in range (len(fetch_job)):
                 fetch_company_query ="""SELECT name FROM user WHERE id=%s"""
@@ -187,7 +215,6 @@ def create_app(test_config=None):
                 tmp = list(fetch_job[i][0])
                 tmp[12] = comp
                 fetch_job[i][0] = tuple(tmp)
-
         return fetch_job
 
     #HOME PAGE
@@ -201,6 +228,7 @@ def create_app(test_config=None):
             output = []
             type_user =""
             current_user=[]
+    
             #GET TOKEN
             if token !=None :
                 applied_job_query = """SELECT id_adv FROM jobapp WHERE id_people=%s"""
@@ -212,6 +240,7 @@ def create_app(test_config=None):
                 cursor.execute(applied_job_query, (current_user[0],))
                 type_user=current_user[8]
                 tmp=cursor.fetchall()
+
                 for i in range (len(tmp)) :
                     applied_job.append(tmp[i][0])
     
@@ -242,7 +271,7 @@ def create_app(test_config=None):
                             output[i].append(True)
                         else :
                             output[i].append(False)
-                    return render_template('home.html', info_job=output,user=type_user)
+                    return render_template('home.html', info_job=output,user=type_user,data_user=current_user)
                 
                 id_adv = ""
                 check = ""
@@ -313,6 +342,7 @@ def create_app(test_config=None):
                     tmp = list(output[i])
                     tmp.append(False)
                     output[i] = tmp
+                
             return render_template('home.html',info_job=output,user=type_user,data_user=current_user)
         else :
             return jsonify({"message":"Failed to connect to database"}),500
