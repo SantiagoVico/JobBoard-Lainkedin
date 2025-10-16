@@ -30,6 +30,7 @@ document.querySelector(".mySpaceButton").addEventListener("click", ()=>togglePro
 document.querySelector(".closePanel").addEventListener("click", ()=>toggleProfile());
 
 function toggleProfile(){
+    console.log("toggleProfile");
     isProfileOpen = !isProfileOpen;
     if(isProfileOpen)
     {
