@@ -16,7 +16,11 @@
         </form>
         {% else %}
         <form class="navForm" method="POST">
+            {%if user=="admin" or user=="comp"%}
+                <button class="overlinedButton mySpaceButton" type="submit" name="MySpace" value={{user}}>My Space</button>
+            {%else%}
                 <button class="overlinedButton mySpaceButton" type="button" name="MySpace" value={{user}}>My Space</button>
+            {%endif%}
         </form>
         {%endif%}
     </nav>
