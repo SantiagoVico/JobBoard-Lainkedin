@@ -200,6 +200,7 @@ def create_app(test_config=None):
             applied_job=[]
             output = []
             type_user =""
+            current_user=[]
             #GET TOKEN
             if token !=None :
                 applied_job_query = """SELECT id_adv FROM jobapp WHERE id_people=%s"""
@@ -207,9 +208,9 @@ def create_app(test_config=None):
                 user_query = """SELECT * FROM user WHERE public_id=%s"""
                 tmp = data["public_id"][0]
                 cursor.execute(user_query, (tmp[0],))
-                current_user = cursor.fetchall()
-                cursor.execute(applied_job_query, (current_user[0][0],))
-                type_user=current_user[0][8]
+                current_user = cursor.fetchall()[0]
+                cursor.execute(applied_job_query, (current_user[0],))
+                type_user=current_user[8]
                 tmp=cursor.fetchall()
                 for i in range (len(tmp)) :
                     applied_job.append(tmp[i][0])
@@ -252,7 +253,7 @@ def create_app(test_config=None):
                         id_adv = fetch_job[0][i][14]
                         check = validbutton
                 if id_adv !=  "" and check=="Apply" and token !=None:
-                    apply (current_user[0][0],id_adv)
+                    apply (current_user[0],id_adv)
                     return redirect('http://127.0.0.1:5000/')
                 
                 if id_adv !=  "" and check=="Apply" and token ==None:
@@ -274,6 +275,32 @@ def create_app(test_config=None):
                     return redirect('http://127.0.0.1:5000/admin')
                 elif MySpace == "comp" :
                     return redirect('http://127.0.0.1:5000/company')
+                
+                #USER MySPACE
+                logoutbttn = request.form.get('logout')
+                if logoutbttn == 'logout':
+                    try:
+                        response = make_response(redirect('http://127.0.0.1:5000/'))
+                        response.set_cookie('jwt_token', '', expires=0)
+                        return response
+                    except:
+                        return jsonify({'message': 'Token is invalid!'}), 401
+
+                updatebttn = request.form.get('editProfile')
+                if updatebttn == 'editProfile':
+                    email = request.form.get('email')
+                    name = request.form.get('name')
+                    lastname = request.form.get('Lastname')
+                    file = request.files.get('cv')
+                    if file :
+                        cv = file.read()
+                        update_query = """UPDATE user SET name=%s,lastname=%s,email=%s,cv=%s WHERE id=%s"""
+                        cursor.execute(update_query,(name,lastname,email,cv,current_user[0]))
+                        con.commit()
+                    else :
+                        update_query = """UPDATE user SET name=%s,lastname=%s,email=%s WHERE id=%s"""
+                        cursor.execute(update_query,(name,lastname,email,current_user[0]))
+                    return redirect('http://127.0.0.1:5000')
 
             #IF JOB IS APPLIED OR NOT
             output = fetch_job_func()[0]
@@ -286,10 +313,11 @@ def create_app(test_config=None):
                     tmp = list(output[i])
                     tmp.append(False)
                     output[i] = tmp
-            return render_template('home.html',info_job=output,user=type_user)
+            return render_template('home.html',info_job=output,user=type_user,data_user=current_user)
         else :
             return jsonify({"message":"Failed to connect to database"}),500
     
+   
     #LOGIN PAGE    
     @app.route('/login', methods=['GET','POST'])
     def login():
@@ -698,25 +726,7 @@ def create_app(test_config=None):
                         user_data = cursor.fetchall()
                 return render_template("application.html",user=user_data,id_adv=id)
             else : 
-                return redirect("http://127.0.0.1:5000/company")
-
-    #PROFILE PAGE FOR USER
-    @app.route('/user',methods=['GET','POST'])
-    @token_required
-    def profile(current_user,methods=['GET','POST']) :
-        if con :
-            user = current_user[0][0]
-            if request.method=='POST' :
-                cursor=con.cursor()
-                file = request.files['cv']
-                cv=file.read()
-                add_cv_query = """UPDATE user SET cv=%s WHERE id = %s;"""
-                cursor.execute(add_cv_query, (cv,user))
-                con.commit()
-                return render_template('user.html')
-            return render_template('user.html')   
-        else :
-            return jsonify({"message":"Failed to connect to database"}),500     
+                return redirect("http://127.0.0.1:5000/company")   
 
     @app.route('/download/<id>/<id_adv>',methods=['GET','POST'])
     def download_cv(id,id_adv) :
@@ -732,6 +742,9 @@ def create_app(test_config=None):
             con.commit()
             downloadname = str(user[0][1]) +"_"+str(user[0][2]) +".pdf"
             return send_file(BytesIO(cv[0][0]),download_name=downloadname, as_attachment=True)
+        if id_adv ==0 :
+            url = "http://127.0.0.1:5000/"
+            return redirect(url)
         else :
             url = "http://127.0.0.1:5000/company/application/" + str(id_adv)
             return redirect(url)

@@ -65,19 +65,28 @@
             {% endfor %}  
         </div>
         <div class="editProfile">
-
+            {%if data_user != []%}
             <button class="closePanel" id="closeProfileBtn">X</button>
-            <h2 class="job-desc">Welcome {{Username}}, want to edit info ?</h2>
-            <form method="POST" class="editProfileForm">
-                <input type="email" name="email" placeholder="dupont@mail.com">
-                <input type="text" name="full_name" placeholder="John Dupont">
-                <input type="text" name="address" placeholder="10 rue de la paix, Paris">
+            <h2 class="job-desc">Welcome {{data_user[1]}} {{data_user[2]}}, want to edit info ?</h2>
+            <form method="POST" class="editProfileForm" enctype="multipart/form-data">
+                <label for="email">Email:</label>
+                <input type="email" name="email" placeholder="dupont@mail.com" value="{{data_user[3] | e}}">
+                <label for="name">Name:</label>
+                <input type="text" name="name" placeholder="John" value="{{data_user[1] | e}}">
+                <label for="Lastname">Last name:</label>
+                <input type="text" name="Lastname" placeholder="Dupont" value="{{data_user[2] | e}}">
                 <label for="cv">CV:</label>
-                <input type="file" name="cv" placeholder="Upload CV"><br>
-                <button class="learn-more-btn" type="submit" name="editProfile" value="EditProfile">Validate info</button>
-                <button class="learn-more-btn redbutton" type="submit" name="editProfile" value="Logout">Logout</button>
+                {%if data_user[10]!=None %}
+                    <a href="http://127.0.0.1:5000/download/{{data_user[0]}}/0">Actual CV </a> 
+                {%else%}
+                    <div>There's no CV here!</div>
+                {%endif%}
+                <input type="file" name='cv' placeholder="Upload CV" accept=".pdf"><br>
+                <button class="learn-more-btn" type="submit" name="editProfile" value="editProfile">Validate info</button>
+                <button class="learn-more-btn redbutton" type="submit" name="logout" value="logout">Logout</button>
                 
             </form>
+            {%endif%}
         </div>
         <script src="../static/AboutButton.js"></script>
         <script src="../static/searchBar.js"></script>
