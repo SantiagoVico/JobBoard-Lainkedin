@@ -341,7 +341,7 @@ def create_app(test_config=None):
                             elif user_type=="comp" :
                                 response = make_response(redirect('http://127.0.0.1:5000/company'))
                             else :
-                                response = make_response(redirect('http://127.0.0.1:5000/user'))
+                                response = make_response(redirect('http://127.0.0.1:5000'))
                             response.set_cookie('jwt_token', token)
                             return response
                     #IF NO MATCH SHOW ERROR MESSAGE
