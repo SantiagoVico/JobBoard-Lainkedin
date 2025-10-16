@@ -529,4 +529,7 @@ textarea {
 .floatRight{
     float: right;
 }
+.marginBottom2vh{
+    margin-bottom: 2vh;
+}
 /*#endregion Profile Page*/

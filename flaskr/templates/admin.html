@@ -25,12 +25,14 @@
         <div class="ManagePost">
             {% for row in unchecked_job %}
             <div class="job-ad">
+                <div class="job-desc date">{{row[2]}}</div>
                 <div class="job-title">{{row[0]}}</div>
-                <div class="job-desc">{{row[4]}}</div>
-                <button class="learn-more-btn">Learn More</button>
-                <form method ='POST'>
-                    <button type="submit" id={{row[14]}} name={{row[14]}} value="yes">Valid</button>
-                    <button type="submit" id={{row[14]}} name={{row[14]}} value="no">Reject</button>
+                <div class="job-desc">{{row[8]}} for {{row[12]}}</div>
+
+                <div class="job-desc blablaLong">{{row[4]}}</div>
+                <form method ='POST' class="marginBottom2vh">
+                    <button class="rejectButton floatRight" type="submit" id={{row[14]}} name={{row[14]}} value="no">X</button>
+                    <button class="validButton floatRight" type="submit" id={{row[14]}} name={{row[14]}} value="yes">V</button>
                 </form>
             </div>
             {% endfor %}
