@@ -230,19 +230,25 @@ def create_app(test_config=None):
             current_user=[]
     
             #GET TOKEN
-            if token !=None :
-                applied_job_query = """SELECT id_adv FROM jobapp WHERE id_people=%s"""
-                data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS256"])
-                user_query = """SELECT * FROM user WHERE public_id=%s"""
-                tmp = data["public_id"][0]
-                cursor.execute(user_query, (tmp[0],))
-                current_user = cursor.fetchall()[0]
-                cursor.execute(applied_job_query, (current_user[0],))
-                type_user=current_user[8]
-                tmp=cursor.fetchall()
+            if token!=None:
+                try :
+                    applied_job_query = """SELECT id_adv FROM jobapp WHERE id_people=%s"""
+                    data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS256"])
+                    user_query = """SELECT * FROM user WHERE public_id=%s"""
+                    tmp = data["public_id"][0]
+                    cursor.execute(user_query, (tmp[0],))
+                    current_user = cursor.fetchall()[0]
+                    cursor.execute(applied_job_query, (current_user[0],))
+                    type_user=current_user[8]
+                    tmp=cursor.fetchall()
 
-                for i in range (len(tmp)) :
-                    applied_job.append(tmp[i][0])
+                    for i in range (len(tmp)) :
+                        applied_job.append(tmp[i][0])
+
+                except:
+                    response = make_response(redirect('http://127.0.0.1:5000'))
+                    response.set_cookie('jwt_token', '', expires=0)
+                    return response
     
             if request.method=='POST':    
                 loginbutton = request.form.get('loginout')
@@ -252,7 +258,7 @@ def create_app(test_config=None):
                 #CHECK IF LOGOUT
                 if loginbutton == "logout" :
                     try:
-                        response = make_response(redirect('http://127.0.0.1:5000/'))
+                        response = make_response(redirect('http://127.0.0.1:5000'))
                         response.set_cookie('jwt_token', '', expires=0)
                         return response
                     except:
@@ -420,15 +426,28 @@ def create_app(test_config=None):
                             public_id = str(uuid.uuid4())
                             id.append(public_id)
                             id.append(creation_date)
+                            iscompany = request.form.get('company')
+                            if iscompany :
+                                id.append('comp')
+                            else :
+                                id.append('None')
                             #CHECK IF DOES NOT ALREADY EXIST
                             if (exist == [] and confirm == password) :
-                                insert_query="""INSERT INTO user (name,lastname,email,password, public_id,date_creation,checked) VALUES(%s,%s,%s,%s,%s,%s,'no')"""
+                                insert_query="""INSERT INTO user (name,lastname,email,password, public_id,date_creation,checked,type_user) VALUES(%s,%s,%s,%s,%s,%s,'no',%s)"""
                                 cursor.execute(insert_query, id)
                                 query_public_id = """SELECT public_id FROM user WHERE email=%s"""
                                 cursor.execute(query_public_id ,(id[2],))
                                 user_public_id = cursor.fetchall()
                                 token = jwt.encode({'public_id': user_public_id, 'exp': datetime.now(timezone.utc) + timedelta(hours=1)},app.config['SECRET_KEY'], algorithm="HS256")
-                                response = make_response(redirect('http://127.0.0.1:5000/user'))
+                                if iscompany :
+                                    select_new_id_query = """SELECT id FROM user WHERE email=%s"""
+                                    cursor.execute(select_new_id_query ,(id[2],))
+                                    select_new_id=cursor.fetchall()[0][0]
+                                    add_company_query = """INSERT INTO company (name,id_owner) VALUES(%s,%s)"""
+                                    cursor.execute(add_company_query ,(id[0],select_new_id))
+                                    response = make_response(redirect('http://127.0.0.1:5000/company'))
+                                else : 
+                                    response = make_response(redirect('http://127.0.0.1:5000/'))
                                 response.set_cookie('jwt_token', token)
                                 con.commit()
                                 cursor.close()
