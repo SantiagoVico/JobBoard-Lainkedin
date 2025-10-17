@@ -38,7 +38,7 @@ pip install <package_name> :
 
 # TREE ORGANISATION
 
-T-WEB-501-STG_13
+T-WEB-501-STG_13  
 |\_\_\_\_\_flaskr (main application)  
 |    |\_\_ static (js and css files)  
 |    |\_\_ templates (HTML files)  
