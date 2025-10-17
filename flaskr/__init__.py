@@ -203,12 +203,13 @@ def create_app(test_config=None):
             for i in range(len(id)) :
                 cursor.execute(fetch_job_query, (id[i],))
                 fetch_job.append(cursor.fetchall())
-            for i in range(len(fetch_job[0])) :
+
+            for l in range(len(fetch_job)) :
                 for j in range(len(data_company)) :
-                    if fetch_job[0][i][12] == data_company[j][3]:
-                        tmp = list(fetch_job[0][i])
+                    if fetch_job[l][0][12] == data_company[j][3]:
+                        tmp = list(fetch_job[l][0])
                         tmp.append(data_company[j])
-                        fetch_job[0][i] = tuple(tmp)
+                        fetch_job[l][0] = tuple(tmp)
                 con.commit()
             for i in range (len(fetch_job)):
                 fetch_company_query ="""SELECT name FROM user WHERE id=%s"""
@@ -217,6 +218,7 @@ def create_app(test_config=None):
                 tmp = list(fetch_job[i][0])
                 tmp[12] = comp
                 fetch_job[i][0] = tuple(tmp)
+            
         return fetch_job
 
     #HOME PAGE
@@ -350,7 +352,6 @@ def create_app(test_config=None):
                     tmp = list(output[i])
                     tmp.append(False)
                     output[i] = tmp
-                
             return render_template('home.html',info_job=output,user=type_user,data_user=current_user)
         else :
             return jsonify({"message":"Failed to connect to database"}),500
