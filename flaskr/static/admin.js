@@ -54,8 +54,8 @@ document.querySelector(".mySpaceButton").addEventListener("click", ()=>togglePro
 document.querySelector(".closePanel").addEventListener("click", ()=>toggleProfile());
 
 function toggleProfile(){
-    isLogoutOpen = !isLogoutclosePanelOpen;
-    if(isLogoutOpen)
+    isLogoutclosePanelOpen = !isLogoutclosePanelOpen;
+    if(isLogoutclosePanelOpen)
     {
         document.querySelector(".editProfile").style.display = "none";
     }
