@@ -37,16 +37,17 @@ pip install <package_name> :
 - webbrowser
 
 # TREE ORGANISATION
+
 T-WEB-501-STG_13
-|_____flaskr (main application)
-|    |__ static (js and css files)
-|    |__ templates (HTML files)
-|____ __init__.py (backend script)
-|____ requirements.txt (necessary package for backend script)
-|____ .env.exemple (Necessary data connexion must be enter here)
-|____ docker-compose.yml (Script to initialize docker container (command : docker compose up --build))
-|____ lainkedin.sql (database)
-|____ README.md (All necessary info)
+|\_\_\_\_\_flaskr (main application)  
+|    |\_\_ static (js and css files)  
+|    |\_\_ templates (HTML files)  
+|\_\_\_\_ \_\_init\_\_.py (backend script)  
+|\_\_\_\_ requirements.txt (necessary package for backend script)  
+|\_\_\_\_ .env.exemple (Necessary data connexion must be enter here)  
+|\_\_\_\_ docker-compose.yml (Script to initialize docker container (command : docker compose up --build))  
+|\_\_\_\_ lainkedin.sql (database)  
+|\_\_\_\_ README.md (All necessary info)  
 
 # RUNNING
 To run this project, you need to type in your python terminal :
