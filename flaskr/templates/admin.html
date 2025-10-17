@@ -28,7 +28,18 @@
                 <div class="job-desc date">{{row[2]}}</div>
                 <div class="job-title">{{row[0]}}</div>
                 <div class="job-desc">{{row[8]}} for {{row[12]}}</div>
-
+                <div class="jobTagsGrid">
+                    <div class="job-desc jobTags">{{row[11]}}</div>
+                    <div class="job-desc jobTags">{{row[9]}}</div>
+                    <div class="job-desc jobTags">{{row[5]}}-{{row[6]}}</div>
+                </div>
+                <div class="job-desc blablaLong">Job location: {{row[3]}}, starting the : {{row[1]}}</div>
+                <div class="jobTagsGrid">
+                    <div class="job-desc blablaLong">Skills needed:</div>
+                    {% for skill in row[7].split(",") %}
+                    <div class="job-desc skillTags blablaLong">{{skill}}</div>
+                    {% endfor %}
+                </div>
                 <div class="job-desc blablaLong">{{row[4]}}</div>
                 <form method ='POST' class="marginBottom2vh">
                     <button class="rejectButton floatRight" type="submit" id={{row[14]}} name={{row[14]}} value="no">X</button>
@@ -59,6 +70,11 @@
                 <div class="job-title">type :User</div>
                 {%endif%}
                 <div class="job-title">Create :{{row[5]}}</div>
+                {%if row[4]=="comp"%}
+                <div class="job-title">Field :{{row[7][1]}}</div>
+                <div class="job-title">Company size :{{row[7][2]}}</div>
+                <div class="job-title">Company description :{{row[7][3]}}</div>
+                {%endif%}
                 {%if row[4]!="admin"%}
                 <form method ='POST'>
                     {%if row[6]=='no'%}
@@ -66,6 +82,7 @@
                     {%endif%}
                     <button type="submit" name="{{row[0]}}_user" value="no">Delete</button>
                 {%endif%}
+                
                 </form>
             </div>
             {% endfor %}

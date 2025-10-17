@@ -24,15 +24,28 @@
                     <p>Manage your job postings and view applications here.</p>
                     <!-- Display all post here -->
                      {% for row in owner %}
-                    <div class="job-ad">
-                        <div class="job-title">{{row[1]}}</div>
-                        <div class="job-desc">{{row[4]}}</div>
+                        <div class="job-ad">
+                            <div class="job-desc date">{{row[3]}}</div>
+                            <div class="job-title">{{row[1]}}</div>
+                            <div class="job-desc">{{row[10]}}</div>
+                            <div class="jobTagsGrid">
+                                <div class="job-desc jobTags">{{row[16]}}</div>
+                                <div class="job-desc jobTags">{{row[7]}}-{{row[8]}}</div>
+                            </div>
+                            <div class="job-desc blablaLong">Job location: {{row[4]}}, starting the : {{row[2]}}</div>
+                            <div class="jobTagsGrid">
+                                <div class="job-desc blablaLong">Skills needed:</div>
+                                {% for skill in row[9].split(",") %}
+                                    <div class="job-desc skillTags blablaLong">{{skill}}</div>
+                                {% endfor %}
+                            </div>
+                        <div class="job-desc blablaLong">Job description : {{row[6]}}</div>
                         <form class="salary-box" method="POST">
                             <button type="submit" class="learn-more-btn" name={{row[0]}} value="Update">Update advertisement</button>
                             <button type="submit" class="learn-more-btn blablaLong" name={{row[0]}} value="ManageApplication">Manage Applications</button><br>
                             <button type="submit" class="redbutton" name={{row[0]}} value="Delete">Delete advertisement</button>
                         </form>
-                    </div>
+                        </div>
                     {% endfor %}
                 </div>
                 <div class="PostApplication" id="newPostMenu" class="menu-visible">
