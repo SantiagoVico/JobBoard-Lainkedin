@@ -27,7 +27,7 @@ aboutButtons.forEach((b)=>{
 
 try{
     document.querySelector(".editProfile").style.display = "none";
-    document.querySelector(".mySpaceButton").addEventListener("click", ()=>toggleProfile());
+    document.getElementById("myspace").addEventListener("click", ()=>toggleProfile());
     document.querySelector(".closePanel").addEventListener("click", ()=>toggleProfile());
 }
 catch{}
