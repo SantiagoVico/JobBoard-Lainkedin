@@ -25,10 +25,12 @@ aboutButtons.forEach((b)=>{
     });
 });
 
-document.querySelector(".editProfile").style.display = "none";
-document.querySelector(".mySpaceButton").addEventListener("click", ()=>toggleProfile());
-document.querySelector(".closePanel").addEventListener("click", ()=>toggleProfile());
-
+try{
+    document.querySelector(".editProfile").style.display = "none";
+    document.querySelector(".mySpaceButton").addEventListener("click", ()=>toggleProfile());
+    document.querySelector(".closePanel").addEventListener("click", ()=>toggleProfile());
+}
+catch{}
 function toggleProfile(){
     console.log("toggleProfile");
     isProfileOpen = !isProfileOpen;
