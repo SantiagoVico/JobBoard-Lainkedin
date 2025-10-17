@@ -70,37 +70,7 @@ def create_app(test_config=None):
             return f(current_user, *args, **kwargs)
 
         return decorated
-
-    #DOWNLOAD FILE
-    def download(user):
-        if con :
-            cursor=con.cursor()
-            user_id = user[0][0]
-            download_cv_query = """SELECT cv FROM user WHERE id=%s;"""
-            cursor.execute(download_cv_query, (user_id,))
-            cv = cursor.fetchall()
-            con.commit()
-            downloadname = str(user[0][1]) +"_"+str(user[0][2]) +".pdf"
-            return send_file(BytesIO(cv[0][0]),download_name=downloadname, as_attachment=True)
-        else :
-            return render_template('failedconnexion.html')
     
-    #GET ALL APLICANTS
-    def getapplicants(id_adv) :
-        if con :
-            cursor=con.cursor()
-            get_applicant_query ="""SELECT * FROM jobapp WHERE id_adv=%s"""
-            cursor.execute(get_applicant_query, (id_adv,))
-            id_applicants = cursor.fetchall()
-
-            get_applicants_data_query = """SELECT name,lastname,email,cv FROM user WHERE id=%s"""
-            applicants_data = []
-            for i in range(len(id_applicants[0])) :
-                cursor.execute(get_applicants_data_query, (id_applicants[0][i],))
-                applicants_data.append(cursor.fetchall()[0])
-            con.commit()
-        return applicants_data
-
     #DELETE 
     def delete(id, type):
         get_id_query = ""
@@ -218,7 +188,6 @@ def create_app(test_config=None):
                 tmp = list(fetch_job[i][0])
                 tmp[12] = comp
                 fetch_job[i][0] = tuple(tmp)
-            
         return fetch_job
 
     #HOME PAGE
