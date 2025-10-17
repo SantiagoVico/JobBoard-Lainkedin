@@ -784,9 +784,11 @@ def create_app(test_config=None):
             cursor=con.cursor()
             type_user = current_user[0][8]
             user=current_user[0][0]
-            check_job_belong_to_user_query = """SELECT id_owner FROM advertisement WHERE id_adv=%s"""
+            check_job_belong_to_user_query = """SELECT id_owner,title FROM advertisement WHERE id_adv=%s"""
             cursor.execute(check_job_belong_to_user_query,(id,))
-            id_owner_adv = cursor.fetchall()[0][0]
+            id_owner_adv = cursor.fetchall()[0]
+            title = id_owner_adv[1]
+            id_owner_adv = id_owner_adv[0]
             if type_user == 'comp' and user==id_owner_adv:
                 get_applicant = """SELECT id_people FROM jobapp WHERE id_adv=%s"""
                 cursor.execute(get_applicant,(id,))
@@ -796,8 +798,9 @@ def create_app(test_config=None):
                     user_data_query = """SELECT id,name,lastname,email,cv FROM user WHERE id=%s"""
                     for i in range(len(id_applicants)) :
                         cursor.execute(user_data_query,(id_applicants[i][0],))
-                        user_data = cursor.fetchall()
-                return render_template("application.html",user=user_data,id_adv=id)
+                        tmp = cursor.fetchall()
+                        user_data.append(tmp[0])
+                return render_template("application.html",user=user_data,id_adv=id,title=title)
             else : 
                 return redirect("http://127.0.0.1:5000/company")   
 
