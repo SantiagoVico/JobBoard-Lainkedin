@@ -4,9 +4,9 @@ services:
     container_name: jobwebsite_db
     restart: always
     environment:
-      MYSQL_HOST: 127.0.0.1
-      MYSQL_ROOT_PASSWORD: awesomepassword123  # mot de passe root
-      MYSQL_DATABASE: lainkedin
+      MYSQL_HOST: ${MYSQL_HOST}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}  # mot de passe root
+      MYSQL_DATABASE: ${MYSQL_DB}
     ports:
       - "3306:3306"
     volumes:
