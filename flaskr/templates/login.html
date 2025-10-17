@@ -22,11 +22,11 @@
                 </div>
                 <br>
                 <div class="twoBytwoCentered">
-                    <label for="firstNameInput" class="hideInSignIn">First Name</label>
-                    <label for="lastNameInput" class="hideInSignIn">Last Name</label>
+                    <label id="nameLabel" for="firstNameInput" class="hideInSignIn">First Name</label>
+                    <label for="lastNameInput" class="hideInSignIn hideInCompany">Last Name</label>
 
                     <input type="text" id="firstNameInput" class="hideInSignIn" name="firstNameInput">
-                    <input type="text" id="lastNameInput" class="hideInSignIn" name="lastNameInput">
+                    <input type="text" id="lastNameInput" class="hideInSignIn hideInCompany" name="lastNameInput">
                 </div>
                 <label for="mailInput">Email</label>
                 <input type="email" id="mailInput" , name="mailInput">
@@ -34,13 +34,15 @@
                 <input type="password" id="passwordInput" class="passwordInput" name="passwordInput">
                 <label for="confirmPasswordInput" class="hideInSignIn">Confirm password</label>
                 <input type="password" id="confirmPasswordInput" class="hideInSignIn passwordInput" name="confirmPasswordInput"><br>
-                <p><label for="subscribeNews">I'm a company</label><input type="checkbox" name="company" value="company" /></p>
+                <div class="hideInSignIn">
+                    <p><label for="subscribeNews">I'm a company</label>
+                    <input class="companyCheckbox" type="checkbox" name="company" value="company" /></p>
+                </div>
                 <button type='submit' class="learn-more-btn" id="SignUpInButton" name="SignUpInButton" value="SignIn">Sign in</button>
                 <button type='submit' class="learn-more-btn" id="SignUpInButton" name="SignUpInButton" value="SignUp">Sign up</button>
             </form>
         </div>
     </div>
-    <script src="../static/register.js"></script>
     <script src="../static/registerForm.js"></script>
 </body>
 

@@ -174,7 +174,9 @@ input:focus {
 input:not(.hideInSignIn) {
     min-width: 50vw;
 }
-
+.forcedLargeInput {
+    min-width: 50vw;
+}
 
 /*#endregion Login*/
 
