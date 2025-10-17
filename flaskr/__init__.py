@@ -116,6 +116,8 @@ def create_app(test_config=None):
                 query_delete_job_app="""DELETE FROM jobapp WHERE id_people=%s;"""
                 query_delete_adv = """DELETE FROM advertisement WHERE id_owner=%s;"""
                 cursor.execute(query_delete_adv, (id,))
+                query_delete_company = """DELETE FROM company WHERE id_owner=%s;"""
+                cursor.execute(query_delete_company, (id,))
             
             cursor.execute(query_delete, (id,))
             cursor.execute(query_delete_job_app, (id,))
@@ -494,6 +496,26 @@ def create_app(test_config=None):
                 fetch_user_query = """SELECT id,name,lastname,email,type_user,date_creation,checked FROM user;"""
                 cursor.execute(fetch_user_query, ())
                 fetch_user = cursor.fetchall()
+
+                #FETCH DATA COMPANY
+                fetch_company_query = """SELECT id_owner,field_area,size,description,name FROM company;"""
+                cursor.execute(fetch_company_query)
+                fetch_company = cursor.fetchall()
+
+                for i in range(len(fetch_user)) :
+                    if fetch_user[i][4]=="comp" :
+                        for j in range (len(fetch_company)) :
+                            if fetch_user[i][0] == fetch_company[j][0] :
+                                tmp = list(fetch_user[i])
+                                tmp.append(fetch_company[j])
+                                fetch_user[i] = tuple(tmp)
+                
+                for i in range(len(fetch_job_unchecked)) :
+                    for j in range (len(fetch_company)) :
+                        if fetch_job_unchecked[i][12]==fetch_company[j][0] :
+                            tmp = list(fetch_job_unchecked[i])
+                            tmp[12] = fetch_company[j][4]
+                            fetch_job_unchecked[i] = tuple(tmp)
                 
                 if request.method == 'POST' :
                     id_adv = ""
@@ -569,6 +591,7 @@ def create_app(test_config=None):
                         delete(id_user, "user")
                         return redirect('http://127.0.0.1:5000/admin')
                 
+
                 return render_template('admin.html',unchecked_job = fetch_job_unchecked, unchecked_skills = fetch_skills_unchecked,user = fetch_user)
             
             else :
