@@ -78,9 +78,9 @@
                 {%if row[4]!="admin"%}
                 <form method ='POST'>
                     {%if row[6]=='no'%}
-                    <button class="rejectButton" type="submit" name="{{row[0]}}_user" value="yes">V</button>
+                    <button class="validButton" type="submit" name="{{row[0]}}_user" value="yes">V</button>
                     {%endif%}
-                    <button class="validButton" type="submit" name="{{row[0]}}_user" value="no">X</button>
+                    <button class="rejectButton" type="submit" name="{{row[0]}}_user" value="no">X</button>
                 {%endif%}
                 
                 </form>
