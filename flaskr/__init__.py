@@ -391,7 +391,7 @@ def create_app(test_config=None):
                 #IF SignUp BUTTON PRESSED
                 if signinbutton=='SignUp' :
                     try:
-                        if firstname!= "" and lastname!="" and email!="" and password!="":
+                        if firstname!= "" and email!="" and password!="":
                             check_exist = """SELECT * FROM user WHERE email=%s;"""
                             cursor.execute(check_exist, (id[2],))
                             exist = cursor.fetchall()
