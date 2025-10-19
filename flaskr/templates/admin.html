@@ -63,24 +63,24 @@
             {% for row in user %}
             <div class="job-ad">
                 <div class="job-title">Name : {{row[1]}} {{row[2]}} </div>
-                <div class="job-title">email :{{row[3]}} </div>
+                <div class="job-desc">email :{{row[3]}} </div>
                 {%if row[4]=="comp"%}
-                <div class="job-title">type :Company</div>
+                <div class="job-desc">type :Company</div>
                 {%elif row[4]=="None"%}
-                <div class="job-title">type :User</div>
+                <div class="job-desc">type :User</div>
                 {%endif%}
-                <div class="job-title">Create :{{row[5]}}</div>
+                <div class="job-desc">Create :{{row[5]}}</div>
                 {%if row[4]=="comp"%}
-                <div class="job-title">Field :{{row[7][1]}}</div>
-                <div class="job-title">Company size :{{row[7][2]}}</div>
-                <div class="job-title">Company description :{{row[7][3]}}</div>
+                <div class="job-desc">Field :{{row[7][1]}}</div>
+                <div class="job-desc">Company size :{{row[7][2]}}</div>
+                <div class="job-desc">Company description :{{row[7][3]}}</div>
                 {%endif%}
                 {%if row[4]!="admin"%}
                 <form method ='POST'>
                     {%if row[6]=='no'%}
-                    <button type="submit" name="{{row[0]}}_user" value="yes">Valid</button>
+                    <button class="rejectButton" type="submit" name="{{row[0]}}_user" value="yes">V</button>
                     {%endif%}
-                    <button type="submit" name="{{row[0]}}_user" value="no">Delete</button>
+                    <button class="validButton" type="submit" name="{{row[0]}}_user" value="no">X</button>
                 {%endif%}
                 
                 </form>
